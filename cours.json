@@ -7,10 +7,12 @@
       "Le béton : constituants",
       "Le béton durci",
       "Du chantier au contrôle",
-      "Les enrobés bitumineux"
+      "Les enrobés bitumineux",
+      "L'acier de construction",
+      "L'aluminium",
+      "Le bois"
     ],
-    "sujets": 13,
-    "indisponible": true
+    "sujets": 21
   },
   "glg-1000": {
     "code": "GLG-1000",
