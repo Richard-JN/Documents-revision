@@ -21,9 +21,12 @@
       "Module 4 · Les minéraux",
       "Module 5 · Les roches",
       "Module 6 · Les ressources",
-      "Module 7 · Les continents"
+      "Module 7 · Les continents",
+      "Module 8 · Les océans",
+      "Module 9 · Cycles biogéochimiques et climat",
+      "Module 10 · L'évolution de la biosphère"
     ],
-    "sujets": 16
+    "sujets": 29
   },
   "gci-1010": {
     "code": "GCI-1010",
