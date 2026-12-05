@@ -424,6 +424,7 @@ footer{font-style:italic;border-top:1px solid var(--line);padding-top:10px}
 :root[data-partie="m8"]{--bg:#d3e0e6;--surface:#e6eff2;--ink:#15232b;--muted:#46606b;--line:#a3bcc6;--steel:#1b5876;--rebar:#8a3f2a;--sage:#3b6a5a;--alert:#9c2b20;--papier-tache:rgba(30,90,130,.18)}@media (prefers-color-scheme:dark){:root[data-partie="m8"]:not([data-theme="light"]){--bg:#10191f;--surface:#18242b;--ink:#dde9ee;--muted:#9fb6c0;--line:#314650;--steel:#6eb6db;--rebar:#e0946e;--sage:#86c0a8;--alert:#ec8274;--papier-tache:rgba(0,0,0,.35)}}:root[data-partie="m8"][data-theme="dark"]{--bg:#10191f;--surface:#18242b;--ink:#dde9ee;--muted:#9fb6c0;--line:#314650;--steel:#6eb6db;--rebar:#e0946e;--sage:#86c0a8;--alert:#ec8274;--papier-tache:rgba(0,0,0,.35)}
 :root[data-partie="m9"]{--bg:#dfe3ee;--surface:#eef0f7;--ink:#1b2030;--muted:#525a70;--line:#b3bacd;--steel:#34508a;--rebar:#9a4a1c;--sage:#4a6a3a;--alert:#9c2b20;--papier-tache:rgba(70,90,160,.16)}@media (prefers-color-scheme:dark){:root[data-partie="m9"]:not([data-theme="light"]){--bg:#14161f;--surface:#1c1f2b;--ink:#e2e5f0;--muted:#a8aec2;--line:#383d52;--steel:#8aa6e0;--rebar:#eaa070;--sage:#9cc18a;--alert:#ec8274;--papier-tache:rgba(0,0,0,.35)}}:root[data-partie="m9"][data-theme="dark"]{--bg:#14161f;--surface:#1c1f2b;--ink:#e2e5f0;--muted:#a8aec2;--line:#383d52;--steel:#8aa6e0;--rebar:#eaa070;--sage:#9cc18a;--alert:#ec8274;--papier-tache:rgba(0,0,0,.35)}
 :root[data-partie="m10"]{--bg:#ebdcc0;--surface:#f6ecd8;--ink:#2a2015;--muted:#66533c;--line:#cdb48e;--steel:#4a5d2a;--rebar:#8a5310;--sage:#4a5d2a;--alert:#9c2b20;--papier-tache:rgba(150,100,30,.18)}@media (prefers-color-scheme:dark){:root[data-partie="m10"]:not([data-theme="light"]){--bg:#1d1912;--surface:#28221a;--ink:#eee3cf;--muted:#c0ad8e;--line:#4f4330;--steel:#b0c780;--rebar:#e8aa58;--sage:#b0c780;--alert:#ec8274;--papier-tache:rgba(0,0,0,.35)}}:root[data-partie="m10"][data-theme="dark"]{--bg:#1d1912;--surface:#28221a;--ink:#eee3cf;--muted:#c0ad8e;--line:#4f4330;--steel:#b0c780;--rebar:#e8aa58;--sage:#b0c780;--alert:#ec8274;--papier-tache:rgba(0,0,0,.35)}
+:root[data-partie="m11"]{--bg:#e6d9cf;--surface:#f3ebe4;--ink:#261c18;--muted:#5f4c42;--line:#c4ada0;--steel:#5a4a7a;--rebar:#8f3a2a;--sage:#4f6a3a;--alert:#9c2b20;--papier-tache:rgba(120,70,60,.17)}@media (prefers-color-scheme:dark){:root[data-partie="m11"]:not([data-theme="light"]){--bg:#1c1715;--surface:#26201d;--ink:#ece2da;--muted:#bba89c;--line:#4a3d36;--steel:#b0a0d8;--rebar:#e8987e;--sage:#a6c18a;--alert:#ec8274;--papier-tache:rgba(0,0,0,.35)}}:root[data-partie="m11"][data-theme="dark"]{--bg:#1c1715;--surface:#26201d;--ink:#ece2da;--muted:#bba89c;--line:#4a3d36;--steel:#b0a0d8;--rebar:#e8987e;--sage:#a6c18a;--alert:#ec8274;--papier-tache:rgba(0,0,0,.35)}
 </style>
 </head>
 <body>
@@ -435,7 +436,7 @@ const COURSE = {
   nom: "Planète Terre",
   storageKey: "glg1000",
   diagAvant: true,                 // à l'entrée d'un sujet, seul le diagnostic s'affiche ; le contenu apparaît après (ou si on le passe)
-  footer: "Contenu tiré des présentations et des notes de cours GLG-1000, modules 4 à 10.",
+  footer: "Contenu tiré des présentations et des notes de cours GLG-1000, modules 4 à 11.",
   parties: [
     { id: "m4", titre: "Module 4 · Les minéraux" },
     { id: "m5", titre: "Module 5 · Les roches" },
@@ -443,7 +444,8 @@ const COURSE = {
     { id: "m7", titre: "Module 7 · Les continents" },
     { id: "m8", titre: "Module 8 · Les océans" },
     { id: "m9", titre: "Module 9 · Cycles biogéochimiques et climat" },
-    { id: "m10", titre: "Module 10 · L'évolution de la biosphère" }
+    { id: "m10", titre: "Module 10 · L'évolution de la biosphère" },
+    { id: "m11", titre: "Module 11 · Histoire des continents et géologie du Québec" }
   ],
   examenIntro: "La liste « Je retiens quoi dans tout ça ! » du prof, point par point. Chaque ligne t'amène à la notion qui la couvre ; la pastille montre où tu en es. Ce qui n'est pas sur la liste est marqué 💤 survol dans les sujets.",
   ponderation: {
@@ -615,6 +617,40 @@ const COURSE = {
       2: { niveau: "examen" },
       3: { niveau: "examen" },
       4: { niveau: "examen", examen: "Causes des extinctions du <b>Permien</b> et du <b>Crétacé</b>." }
+    },
+    "premiers-continents": {
+      0: { niveau: "utile" },
+      1: { niveau: "examen", examen: "<b>Âge de la première croûte continentale et du premier minéral</b> : zircon des Jack Hills (Australie), <b>4,4 Ga</b> ; plus vieille croûte ≈ <b>4,16 Ga</b> (nord de la baie d'Hudson).", prof: "Les notes citent aussi 4,031 Ga et une carte 4,28 Ga : retiens les chiffres de la diapo (4,4 Ga et 4,16 Ga)." },
+      2: { niveau: "examen", examen: "<b>Définition d'un craton, âge et caractéristiques</b> : partie la plus ancienne, épaisse et stable de la croûte continentale ; surtout 2,5 à 4,0 Ga ; croûte granitique à tonalitique de 35–50 km + racine mantellique (quille) de 200–250 km, froide, rigide, appauvrie." },
+      3: { niveau: "utile" }
+    },
+    "megacontinents": {
+      0: { niveau: "examen", examen: "<b>Durée du cycle des mégacontinents</b> : <b>300 à 500 Ma</b> ; un mégacontinent vit 100 à 300 Ma. Les noms et âges des mégacontinents aident à situer la séquence." },
+      1: { niveau: "examen", examen: "<b>Mécanisme de fragmentation</b> : conductivité thermique ½ → isolant → chaleur accumulée → expansion, soulèvement → tension → fragmentation." },
+      2: { niveau: "utile" },
+      3: { niveau: "examen", examen: "<b>Mécanisme d'accumulation de terranes</b> : blocs peu denses (arcs, microcontinents) qui ne subductent pas et se soudent à la bordure continentale." },
+      4: { niveau: "examen", examen: "<b>Zones d'un orogène</b> : autochtone (non déformé), parautochtone (déformé sur place, peu transporté), allochtone (plissé, faillé, transporté)." }
+    },
+    "quebec-bouclier": {
+      0: { niveau: "examen", examen: "<b>Âge et nature des grands ensembles</b> : Supérieur (archéen, craton), fosses du Labrador et de l'Ungava (2,1–1,8 Ga), Grenville (1,3–1 Ga, métamorphique), Plate-forme du Saint-Laurent (Cambrien–Dévonien, non déformée), Appalaches (Cambrien–Carbonifère, déformées)." },
+      1: { niveau: "examen" },
+      2: { niveau: "examen" },
+      3: { niveau: "examen" }
+    },
+    "appalaches": {
+      0: { niveau: "examen" },
+      1: { niveau: "examen" },
+      2: { niveau: "examen" },
+      3: { niveau: "examen" },
+      4: { niveau: "examen", examen: "<b>Séquence d'événements de Rodinia aux Appalaches</b> (diapo « En bref ») : Grenville/Rodinia 1 000 Ma → Iapetus 650 → turbidites 540 → ouverture max 510 → arc 500 → Basses-Terres 500–445 → taconienne 440 → acadienne 410 → Pangée 310 Ma." }
+    },
+    "apres-appalaches": {
+      0: { niveau: "utile" },
+      1: { niveau: "examen", examen: "<b>Dinosaures au Québec ?</b> On ne le sait pas : territoire au-dessus du niveau marin après les Appalaches, et séries mésozoïques rabotées par les glaciers." },
+      2: { niveau: "examen", examen: "<b>Formation des Montérégiennes</b> : intrusions du Crétacé (140–99 Ma) au-dessus d'un point chaud stationnaire ; la plaque se déplace vers l'ouest → alignement." },
+      3: { niveau: "utile" },
+      4: { niveau: "examen", examen: "<b>Pourquoi la sismicité dans l'est</b> : rejeu des failles normales du paléorift de Iapetus (≈ 600 Ma) + failles radiales de l'impact de Charlevoix (≈ 450 Ma) ; pas la faille Logan." },
+      5: { niveau: "survol" }
     }
   },
   examen: [
@@ -743,6 +779,20 @@ const COURSE = {
       { t: "Implication du passage sur terre des animaux", cible: ["vie-complexe-extinctions", 1] },
       { t: "Implication des grandes forêts du Carbonifère", cible: ["vie-complexe-extinctions", 2] },
       { t: "Pouvoir situer les 5 grandes extinctions", sous: ["causes de celles du Permien et du Crétacé"], cible: [["vie-complexe-extinctions", 3], ["vie-complexe-extinctions", 4]] }
+    ]},
+    { titre: "Module 11 · Histoire des continents", items: [
+      { t: "Âge de la première croûte continentale et du premier minéral", cible: ["premiers-continents", 1] },
+      { t: "Définition d'un craton : âge et caractéristique", cible: ["premiers-continents", 2] },
+      { t: "Durée du cycle mégacontinent", cible: ["megacontinents", 0] },
+      { t: "Mécanisme de fragmentation des mégacontinents et d'accumulation de terranes", cible: [["megacontinents", 1], ["megacontinents", 2], ["megacontinents", 3]] },
+      { t: "Zone d'un orogène", sous: ["autochtone", "parautochtone", "allochtone"], cible: ["megacontinents", 4] }
+    ]},
+    { titre: "Module 11 · Géologie du Québec", items: [
+      { t: "Âge et nature des grands ensembles", cible: [["quebec-bouclier", 0], ["quebec-bouclier", 1], ["quebec-bouclier", 2], ["quebec-bouclier", 3]] },
+      { t: "Séquence d'événements pour la formation des Appalaches à partir de Rodinia", cible: [["appalaches", 0], ["appalaches", 1], ["appalaches", 2], ["appalaches", 3], ["appalaches", 4]] },
+      { t: "Y a-t-il déjà eu des dinosaures à Québec ?", cible: ["apres-appalaches", 1] },
+      { t: "Formation des Montérégiennes", cible: ["apres-appalaches", 2] },
+      { t: "Pourquoi la sismicité dans l'est du pays", cible: ["apres-appalaches", 4] }
     ]}
   ],
   fiche: [
@@ -879,6 +929,22 @@ const COURSE = {
       ["Faunes", "Édiacara 600 Ma (corps mous) · Tommot 530 Ma (petites coquilles) · Burgess (Yoho) 528–510 Ma, parties molles", "examen"],
       ["Sortie de l'eau", "crossoptérygiens → amphibiens ≈ 370 Ma · 5 défis : pesanteur, O₂, dessiccation, reproduction (œuf amniote), locomotion", "examen"],
       ["Extinctions", "fin Ordovicien 443 · Dévonien 358 · Permien 252 (Sibérie) · Trias 201 · Crétacé 66 (iridium, Chicxulub ; Deccan) · masse = 75 %", "examen"]
+    ]},
+    { titre: "Histoire des continents", items: [
+      ["Premiers âges", "Terre 4,54 Ga · 1er minéral : zircon des Jack Hills 4,4 Ga · 1re croûte continentale ≈ 4,16 Ga (baie d'Hudson)", "examen"],
+      ["Craton", "noyau ancien, épais, stable · 2,5–4,0 Ga · croûte granitique-tonalitique 35–50 km + quille 200–250 km froide, appauvrie", "examen"],
+      ["Mégacontinents", "cycle 300–500 Ma · vie 100–300 Ma · Vaalbara, Kenorland, Columbia, Rodinia, Pangée", "examen"],
+      ["Fragmentation", "conductivité ½ → isolant → chaleur → soulèvement → tension · rassemblement : vieille marge passive → subduction", "examen"],
+      ["Terranes", "arcs, microcontinents peu denses : ne subductent pas, se soudent (Cordillère)", "examen"],
+      ["Orogène", "autochtone (non déformé) · parautochtone (déformé sur place) · allochtone (transporté)", "examen"]
+    ]},
+    { titre: "Géologie du Québec", items: [
+      ["Grands ensembles", "Supérieur archéen 4,16–2,6 Ga · fosses Labrador (Fe) et Ungava (Ni-Cu) 2,1–1,8 Ga · Grenville 1,3–1 Ga · Plate-forme Cambrien–Dévonien · Appalaches Cambrien–Carbonifère", "examen"],
+      ["Rodinia → Appalaches", "Grenville 1 000 · Iapetus 650 · turbidites 540 · max 510 · arc 500 · Basses-Terres 500–445 · taconienne 440 · acadienne (Avalonia) 410 · Pangée 310 Ma", "examen"],
+      ["Dinosaures ?", "on ne sait pas : hors de l'eau après les Appalaches, couches rabotées par les glaciers", "examen"],
+      ["Montérégiennes", "intrusions du Crétacé 140–99 Ma · point chaud fixe, plaque vers l'ouest", "examen"],
+      ["Sismicité de l'est", "paléorift de Iapetus (≈ 600 Ma) + failles de l'impact de Charlevoix (≈ 450 Ma) · pas Logan", "examen"],
+      ["Impacts", "Manicouagan 214 Ma · Charlevoix ≈ 450 Ma · Corossol 12 000 ans", "survol"]
     ]}
   ]
 };
@@ -2428,6 +2494,209 @@ Object.assign(QUIZ_DATA, {
     4: [
       { q: "Quelle est la cause principale avancée pour la crise Permien-Trias ?", o: ["L'impact de Chicxulub", "Les trapps de Sibérie", "Une glaciation", "L'arrivée de l'humain"], r: 1, e: "4 millions de km³ de lave en 1 à 2 Ma : CO₂ et SO₂, +8 à 10 °C, pluies acides, ozone réduit, océans pauvres en O₂." },
       { q: "Vivons-nous une 6e extinction de masse ? Nuance ta réponse.", e: "La crise actuelle est causée par Homo sapiens, et la perte de biodiversité est des dizaines à des centaines de fois plus rapide que le taux naturel de fond. Mais on est loin des 75 % d'une extinction de masse : à peine plus de 1 % des espèces ont disparu. C'est une crise qui pourrait devenir une 6e extinction si les tendances se poursuivent." }
+    ]
+  }
+});
+
+/* ===== Module 11 · Histoire des continents et géologie du Québec (ajouté le 2026-12-05) : nouvelles clés seulement ===== */
+Object.assign(QUIZ_DATA, {
+  "premiers-continents": {
+    0: [
+      { q: "Pourquoi faut-il lire les <b>continents</b> pour remonter loin dans l'histoire de la Terre ?", o: ["La croûte océanique est plus vieille, mais inaccessible", "La croûte océanique est recyclée en subduction (max ≈ 170 Ma) ; la croûte continentale, légère, est stable", "Les continents sont plus riches en fossiles", "La croûte continentale se forme aux dorsales"], r: 1, e: "Seuls quelques lambeaux de croûte océanique (ophiolites) survivent sur les continents." },
+      { q: "La formation de la Terre", forme: "vrai", vf: [
+        ["La Terre s'est formée par accrétion il y a 4,54 Ga, âge obtenu par la datation des météorites.", true],
+        ["La différenciation chimique a concentré les éléments légers au noyau.", false, "Ce sont les éléments lourds (Fe, Ni) qui descendent au noyau."],
+        ["La Lune s'est formée avant la Terre, vers 4,6 Ga.", false, "Vers 4,48 Ga, après l'impact d'un corps de la taille de Mars."],
+        ["Les supernovas ne fabriquent que de l'hydrogène.", false, "Elles créent les éléments plus lourds que le fer."]],
+        e: "Supernova → nuage → accrétion (4,54 Ga) → différenciation → Lune (4,48 Ga)." }
+    ],
+    1: [
+      { q: "Quel est l'âge du <b>premier minéral</b> connu, et où l'a-t-on trouvé ?", o: ["4,54 Ga, dans une météorite", "4,4 Ga, un zircon des Jack Hills (Australie)", "4,16 Ga, au nord de la baie d'Hudson", "3,5 Ga, dans les stromatolites"], r: 1, e: "Un zircon détritique dans une roche sédimentaire : il a survécu à l'érosion de sa roche d'origine. 4,16 Ga, c'est la plus vieille croûte (baie d'Hudson)." },
+      { q: "Donne l'âge de la première croûte continentale et du premier minéral, et explique pourquoi le premier minéral est plus vieux que la plus vieille roche.", e: "Premier minéral : zircon des Jack Hills (Australie), 4,4 Ga. Première croûte continentale : environ 4,16 Ga (roche du nord de la baie d'Hudson, Québec). Le zircon est très résistant : il a survécu à l'érosion de la roche qui l'a formé et s'est retrouvé dans une roche sédimentaire plus jeune (zircon détritique). Il prouve qu'une croûte existait déjà à 4,4 Ga, même si cette roche a disparu. (Les notes citent aussi 4,031 Ga pour les plus vieilles roches datées.)" }
+    ],
+    2: [
+      { q: "Quelle définition correspond à un <b>craton</b> ?", o: ["Une jeune chaîne de montagnes en formation", "La partie la plus ancienne, la plus épaisse et la plus stable de la croûte continentale", "Un fragment de croûte océanique charrié sur un continent", "Un bassin sédimentaire récent"], r: 1, e: "Le noyau d'un continent, surtout de 2,5 à 4,0 Ga, avec une racine mantellique de 200 à 250 km." },
+      { q: "Les caractéristiques d'un craton, <b>cochez la ou les réponses exactes</b> :", o: [
+        "La plupart ont entre 2,5 et 4,0 Ga.",
+        "Une croûte granitique à tonalitique de 35 à 50 km d'épaisseur.",
+        "Une racine mantellique de 200 à 250 km, froide et rigide.",
+        "Une racine chaude et riche en éléments fusibles, qui le fait flotter.",
+        "Des roches très déformées par des orogenèses récentes."], r: [0, 1, 2], oe: ["Cratons archéens.", "", "Péridotite appauvrie : c'est elle qui donne la stabilité.", "Elle est froide et appauvrie en éléments fusibles.", "Il est stable et peu déformé ; ce sont les chaînes plus jeunes qui s'accolent autour."],
+        e: "Ancien, épais, stable : croûte + quille mantellique." }
+    ],
+    3: [
+      { q: "Quelle part du volume actuel des continents existait à la fin de l'Archéen (2,5 Ga) ?", o: ["≈ 5 %", "≈ 30 %", "≈ 70 %", "≈ 100 %"], r: 1, e: "La croissance s'est faite surtout au Protérozoïque (2,5 Ga à 544 Ma)." },
+      { q: "Comment la jeune Terre a-t-elle produit une croûte qui résiste à la subduction, et d'où vient la racine des cratons ?", e: "La Terre, plus chaude (plus de radioactivité), produisait beaucoup de magma basaltique. En s'enfouissant, cette croûte basaltique fondait et donnait des magmas plus riches en silice, plus légers, qui s'accumulaient et résistaient à la subduction. La racine vient d'une forte fusion partielle du manteau : les magmas remontent avec les éléments fusibles, et le résidu, très pauvre en Fe, Al et Ca, s'accumule à la base de la croûte." }
+    ]
+  },
+  "megacontinents": {
+    0: [
+      { q: "Quelle est la durée d'un <b>cycle des mégacontinents</b> (formation et démembrement) ?", o: ["30 à 50 Ma", "100 à 300 Ma", "300 à 500 Ma", "1 à 2 Ga"], r: 2, e: "Et un mégacontinent vit de 100 à 300 Ma avant de se fragmenter." },
+      { q: "Associe chaque mégacontinent à son âge.", liste: { q: "Nomme les 5 mégacontinents connus, du plus ancien au plus récent.", items: [["Vaalbara", "vaal", "ur"], ["Kenorland", "kenor", "hudson"], ["Columbia", "columb", "nuna"], ["Rodinia", "rodin"], ["Pangée", "pange"]] }, a: [
+        ["Vaalbara (Ur)", "3,2 à 2,9 Ga"],
+        ["Kenorland", "2,2 à 2,1 Ga"],
+        ["Columbia (Nuna)", "1,8 à 1,5 Ga"],
+        ["Rodinia", "≈ 1 Ga à 750 Ma"],
+        ["Pangée", "≈ 300 Ma"]],
+        e: "Cycle de 300 à 500 Ma ; durée de vie de 100 à 300 Ma." }
+    ],
+    1: [
+      { q: "Pourquoi un mégacontinent finit-il par se fragmenter, selon l'hypothèse vue en classe ?", o: ["Un astéroïde le fracture", "Il agit comme un isolant : la chaleur s'accumule dessous, le soulève et crée des tensions", "Il devient trop lourd et s'enfonce dans le manteau", "Les marées le déchirent"], r: 1, e: "La croûte continentale conduit la chaleur deux fois moins bien que la croûte océanique (Nance, Worsley et Moody, 1988)." },
+      { q: "Explique le mécanisme de fragmentation d'un mégacontinent, étape par étape.", e: "1) Le mégacontinent, entouré de zones de subduction, reste immobile au-dessus du manteau. 2) Sa croûte conduit la chaleur deux fois moins bien que la croûte océanique : il agit comme un isolant. 3) La chaleur s'accumule sous lui, les matériaux prennent de l'expansion et le continent se soulève. 4) Des tensions apparaissent et fragmentent la masse. 5) Les morceaux s'éloignent, s'abaissent, et la chaleur se dissipe par la nouvelle croûte océanique." }
+    ],
+    2: [
+      { q: "Qu'est-ce qui fait que des continents dispersés se <b>rassemblent</b> de nouveau ?", o: ["Le refroidissement et la charge de sédiments d'une vieille marge passive créent une zone de subduction", "Une nouvelle dorsale s'ouvre au milieu du continent", "Le champ magnétique s'inverse", "Le niveau marin baisse"], r: 0, e: "La marge passive devient active : le mouvement s'inverse et les continents convergent." },
+      { q: "Le cycle des mégacontinents", forme: "faux", vf: [
+        ["Un mégacontinent vit de l'ordre de 100 à 300 Ma.", true],
+        ["Un cycle complet de formation et démembrement dure de 300 à 500 Ma.", true],
+        ["Les océans qui s'ouvrent autour du bloc fragmenté ont des marges actives dès le départ.", false, "Ce sont des océans de type Atlantique, à marges passives ; ils deviennent actifs en vieillissant."],
+        ["L'Afrique actuelle serait un bloc resté surélevé après une fragmentation.", true],
+        ["La croûte continentale conduit la chaleur deux fois mieux que la croûte océanique.", false, "C'est l'inverse : moitié moins bien, d'où l'effet d'isolant."]],
+        e: "Isolant → soulèvement → fragmentation ; vieillissement de la marge → subduction → rassemblement." }
+    ],
+    3: [
+      { q: "Pourquoi un <b>terrane</b> (arc insulaire, microcontinent) ne s'enfonce-t-il pas en subduction ?", o: ["Il est trop froid", "Il est moins dense que la lithosphère océanique", "Il est retenu par une faille transformante", "Il fond avant d'arriver"], r: 1, e: "Il se soude à la bordure du continent : c'est l'accrétion des terranes." },
+      { q: "Explique l'accumulation de terranes et donne un exemple de chaîne qui en résulte.", e: "Les terranes sont des blocs de croûte relativement indépendants (arcs insulaires, microcontinents, fragments de plaques) transportés par le mouvement des plaques. En arrivant à la marge d'un continent, ils résistent à la subduction (faible densité) et se soudent à la bordure continentale. Répété sur des dizaines ou des centaines de Ma, cela ajoute des fragments « exotiques » et fait grandir le continent. Exemple : la Cordillère de l'Ouest nord-américain, collage de terranes accolés depuis environ 200 Ma (la Province du Supérieur est aussi une mosaïque de terranes)." }
+    ],
+    4: [
+      { q: "Dans un orogène, comment appelle-t-on la <b>zone tampon</b> de roches de même composition que le bloc stable, mais légèrement déplacées par des failles et des plis ?", o: ["L'autochtone", "Le parautochtone", "L'allochtone", "Le craton"], r: 1, e: "Déformé sur place, sans transport significatif ; au Québec, au front des Appalaches dans la plaine de Montréal." },
+      { q: "Associe chaque zone d'un orogène à sa description.", liste: { q: "Nomme les 3 zones d'un orogène.", items: [["Autochtone", "autoch"], ["Parautochtone", "parau"], ["Allochtone", "alloch"]] }, a: [
+        ["Autochtone", "Roches non déformées, bloc stable adjacent (Plate-forme du Saint-Laurent)"],
+        ["Parautochtone", "Zone tampon : mêmes roches, déformées sur place, peu transportées"],
+        ["Allochtone", "Cœur de la chaîne : roches plissées, faillées, empilées et transportées (Appalaches)"]],
+        x: ["Croûte océanique recyclée en subduction"],
+        e: "Les Appalaches (allochtone) ont été charriées sur la plate-forme (autochtone) par la faille Logan." }
+    ]
+  },
+  "quebec-bouclier": {
+    0: [
+      { q: "Quel grand ensemble du Québec est formé de roches sédimentaires <b>non déformées</b> du Cambrien au Dévonien ?", o: ["La Province du Supérieur", "La Province de Grenville", "La Plate-forme du Saint-Laurent", "Les Appalaches"], r: 2, e: "Les Appalaches (Cambrien à Carbonifère) sont déformées ; le Supérieur est archéen ; le Grenville, métamorphique (1,3 à 1 Ga)." },
+      { q: "Associe chaque grand ensemble du Québec à son âge et à sa nature.", liste: { q: "Nomme les grands ensembles géologiques du Québec.", items: [["Province du Supérieur", "superi"], ["Fosse du Labrador / Ungava", "fosse", "labrad", "ungava", "nouveau"], ["Province de Grenville", "grenv"], ["Plate-forme du Saint-Laurent", "plate", "basse"], ["Appalaches", "appal"]] }, a: [
+        ["Province du Supérieur", "Archéen (4,16–2,6 Ga) : craton, roches vertes et granitoïdes"],
+        ["Fosses du Labrador et de l'Ungava", "Paléoprotérozoïque (2,1–1,8 Ga) : anciennes chaînes, fer et Ni-Cu"],
+        ["Province de Grenville", "1,3–1 Ga : roches métamorphiques, racines d'une chaîne"],
+        ["Plate-forme du Saint-Laurent", "Cambrien–Dévonien : sédiments non déformés"],
+        ["Appalaches", "Cambrien–Carbonifère : roches déformées, transportées"]],
+        e: "Du plus vieux au plus jeune ; les Montérégiennes (Crétacé) recoupent la plate-forme et les Appalaches." }
+    ],
+    1: [
+      { q: "Pourquoi trouve-t-on de l'<b>or</b> le long des failles de Cadillac et de Destor-Porcupine, en Abitibi ?", o: ["Des météorites riches en or y sont tombées", "Des fluides magmatiques hydrothermaux ont circulé le long de ces grandes fractures (≈ 2 700 à 2 670 Ma)", "L'or s'est déposé dans des placers glaciaires", "L'érosion du Grenville l'y a apporté"], r: 1, e: "Les sulfures massifs (cuivre) viennent, eux, de l'hydrothermalisme des premières croûtes océaniques." },
+      { q: "La Province du Supérieur", forme: "faux", vf: [
+        ["Elle couvre près de la moitié du Québec.", true],
+        ["C'est le plus important fragment de croûte archéenne de la planète.", true],
+        ["Ses roches datent surtout de 2,75 à 2,68 Ga.", true],
+        ["Elle s'est formée au Paléozoïque, en même temps que les Appalaches.", false, "Elle est archéenne (4,16 à 2,6 Ga)."],
+        ["C'est un bloc homogène qui a toujours formé une seule pièce.", false, "C'est une mosaïque de terranes aux histoires distinctes."]],
+        e: "Craton archéen, mosaïque de terranes ; Abitibi : Cu et or." }
+    ],
+    2: [
+      { q: "Quelle ressource associe-t-on surtout à la <b>Fosse du Labrador</b> ?", o: ["L'or", "Le minerai de fer", "Le pétrole", "L'uranium"], r: 1, e: "Lac Bloom, mont Wright, Fire Lake. La Fosse de l'Ungava donne du Ni-Cu-EGP (Raglan, Nunavik Nickel)." },
+      { q: "Explique comment les roches protérozoïques des fosses se sont retrouvées coincées entre des blocs archéens.", e: "Hypothèse retenue : l'Archéen formait un seul noyau continental. Il s'est fragmenté en microcontinents déplacés par la tectonique des plaques ; des matériaux protérozoïques se sont déposés dans les océans entre eux. Le rassemblement (supercontinent Columbia, 2,1 à 1,8 Ga) a coincé ces matériaux dans des chaînes de montagnes : les orogènes du Nouveau-Québec (Fosse du Labrador) et de l'Ungava." }
+    ],
+    3: [
+      { q: "La Province de Grenville, c'est…", o: ["un craton archéen non déformé", "les racines métamorphisées d'une chaîne aussi haute que l'Himalaya (≈ 1,3 à 1 Ga)", "une plate-forme de calcaires paléozoïques", "un ensemble d'intrusions du Crétacé"], r: 1, e: "Fort métamorphisme, massifs intrusifs ; pierres ornementales, fer et titane. Les Laurentides." },
+      { q: "La Province de Grenville, <b>cochez la ou les réponses exactes</b> :", o: [
+        "Sa fin complète le Bouclier canadien.",
+        "Sa formation correspond à l'assemblage de Rodinia.",
+        "On y exploite du fer et du titane, et des pierres ornementales.",
+        "Ses roches sont restées peu métamorphisées.",
+        "Elle date du Paléozoïque."], r: [0, 1, 2], oe: ["", "Vers 1 Ga.", "", "Fort métamorphisme : ce sont des racines de chaîne.", "Mésoprotérozoïque : 1,3 Ga à ≈ 1 Ga."],
+        e: "Le rift qui ouvrira Iapetus se fera au niveau du Grenville." }
+    ]
+  },
+  "appalaches": {
+    0: [
+      { q: "Entre quels continents l'<b>océan Iapetus</b> s'est-il ouvert ?", o: ["L'Afrique et l'Amérique du Sud", "Laurentia et Baltica", "L'Inde et l'Asie", "Gondwana et l'Antarctique"], r: 1, e: "Après la fragmentation de Rodinia ; ouverture vers 650 Ma, maximale vers 510 Ma (≈ 4 000 km)." },
+      { q: "L'ouverture de l'océan Iapetus", forme: "vrai", vf: [
+        ["Le rift s'est développé au niveau de l'ancienne chaîne de Grenville.", true],
+        ["Au Cambrien, la marge est de Laurentia était active, avec un arc volcanique.", false, "Elle était passive pendant tout le Cambrien ; l'arc apparaît vers 500 Ma."],
+        ["Laurentia comprenait la Floride.", false, "Laurentia = Amérique du Nord précambrienne moins la Floride, plus le Groenland et l'Écosse."],
+        ["Les turbidites des Appalaches près de Québec se sont déposées sur le plateau continental, en eau peu profonde.", false, "Dans la plaine abyssale de Iapetus, vers 540 Ma."]],
+        e: "Rodinia (≈ 1 000 Ma) → rift au Grenville → Iapetus (650 Ma), marge passive, turbidites (540 Ma)." }
+    ],
+    1: [
+      { q: "Sur quoi reposent, en discordance, les couches des Basses-Terres du Saint-Laurent (visibles à la rivière Montmorency) ?", o: ["Sur les Appalaches", "Sur le gneiss du Grenville", "Sur les Montérégiennes", "Sur la croûte océanique de Iapetus"], r: 1, e: "Grès, calcaires et shale de 500 à 445 Ma sur des roches métamorphiques d'environ 1 Ga." },
+      { q: "Décris la formation des Basses-Terres du Saint-Laurent : quand, comment, quelles roches, et pourquoi sont-elles l'autochtone ?", e: "De 500 à 445 Ma, le continent (Laurentia) s'enfonce et la mer de l'océan Iapetus monte sur sa marge. Il s'y dépose une séquence de grès (sable), de calcaires et de shale (argile), en discordance sur le gneiss du Grenville. Ces couches sont restées pratiquement non déformées : c'est le bloc stable à côté de la chaîne, l'autochtone ; les Appalaches (allochtone) ont été charriées dessus par la faille Logan." }
+    ],
+    2: [
+      { q: "L'orogenèse <b>taconienne</b> résulte de la collision entre…", o: ["Laurentia et Avalonia", "Laurentia et un arc volcanique insulaire", "Laurentia et Gondwana", "Baltica et Siberia"], r: 1, e: "Fin de l'Ordovicien (≈ 440–450 Ma) : une chaîne immature, la 1re phase des Appalaches. Avalonia, c'est l'acadienne." },
+      { q: "La 1re phase des Appalaches", forme: "faux", vf: [
+        ["Au début de l'Ordovicien, la marge passive de Laurentia devient active.", true],
+        ["La collision avec l'arc insulaire forme une chaîne immature.", true],
+        ["La chaîne taconienne a été charriée sur la plate-forme par la faille Logan.", true],
+        ["La chaîne taconienne était très haute, comme l'Himalaya.", false, "Elle était peu élevée ; par endroits, elle restait même sous l'eau."],
+        ["La taconienne est due à la collision avec Gondwana.", false, "Avec un arc insulaire ; Gondwana arrive à la fin (Pangée)."]],
+        e: "Subduction, arc (500 Ma), collision (440 Ma), obduction, faille Logan." }
+    ],
+    3: [
+      { q: "Quel microcontinent, détaché de Gondwana, entre en collision avec Laurentia pour former la chaîne <b>acadienne</b> (≈ 410 Ma) ?", o: ["Baltica", "Siberia", "Avalonia", "Columbia"], r: 2, e: "Du nom de la péninsule d'Avalon (Terre-Neuve). La chaîne acadienne se superpose à la taconienne." },
+      { q: "La 2e phase des Appalaches et la Pangée, <b>cochez la ou les réponses exactes</b> :", o: [
+        "Au Silurien, une barrière récifale de près de 1 000 km se développe en Gaspésie.",
+        "La collision Laurentia–Baltica forme les Calédonides.",
+        "L'océan Rhéïque se referme ensuite entre Laurentia-Baltica et Gondwana.",
+        "La phase finale des Appalaches (≈ 310 Ma) correspond à la naissance de la Pangée.",
+        "La chaîne acadienne se forme avant la chaîne taconienne."], r: [0, 1, 2, 3], oe: ["Le Québec est alors vers 25° sud.", "Grande-Bretagne, Scandinavie.", "", "Collision avec Gondwana.", "C'est l'inverse : taconienne (440), puis acadienne (410)."],
+        e: "Taconienne → acadienne → phase finale → Pangée." }
+    ],
+    4: [
+      { q: "Quel est le bon ordre ?", o: ["Taconienne → ouverture de Iapetus → acadienne → Pangée", "Ouverture de Iapetus → Basses-Terres → taconienne → acadienne → Pangée", "Grenville → acadienne → taconienne → Pangée", "Pangée → Iapetus → taconienne → acadienne"], r: 1, fixe: true, e: "Grenville/Rodinia 1 000 Ma → Iapetus 650 → turbidites 540 → max 510 → arc 500 → Basses-Terres 500–445 → taconienne 440 → acadienne 410 → Pangée 310 Ma." },
+      { q: "Associe chaque événement à son âge (diapo « En bref » du prof).", a: [
+        ["Formation de la Province de Grenville (Rodinia)", "1 000 Ma"],
+        ["Ouverture de l'océan Iapetus", "650 Ma"],
+        ["Dépôt des turbidites du plancher océanique", "540 Ma"],
+        ["Dépôt des Basses-Terres du Saint-Laurent", "500–445 Ma"],
+        ["Collision Laurentia–arc insulaire (taconienne)", "440 Ma"],
+        ["Collision Laurentia–Avalonia (acadienne)", "410 Ma"],
+        ["Pangée et phase finale des Appalaches", "310 Ma"]],
+        x: ["200 Ma"],
+        e: "200 Ma, c'est le début du démantèlement de la Pangée." }
+    ]
+  },
+  "apres-appalaches": {
+    0: [
+      { q: "Vers quand la Pangée commence-t-elle à se fragmenter ?", o: ["≈ 540 Ma", "≈ 310 Ma", "≈ 200 Ma", "≈ 10 Ma"], r: 2, e: "Limite Trias–Jurassique ; la rupture se fait dans les Mauritanides (Floride, sud de la Nouvelle-Écosse)." },
+      { q: "Le démantèlement de la Pangée", forme: "vrai", vf: [
+        ["Il a fallu environ 300 Ma pour passer des fragments de Rodinia à la Pangée.", true],
+        ["La rupture entre l'Afrique et l'Amérique s'est faite dans la chaîne de Grenville.", false, "Dans les Mauritanides ; c'est Rodinia qui s'était déchiré au niveau du Grenville."],
+        ["La dispersion de la Pangée est terminée depuis le Crétacé.", false, "Elle se poursuit toujours (Atlantique qui s'élargit)."],
+        ["L'Himalaya s'est formé quand l'Afrique a heurté l'Europe.", false, "Quand l'Inde a embouti l'Asie (≈ 10 Ma) ; l'Afrique a donné le système alpin et l'Atlas."]],
+        e: "Stable de 300 à 200 Ma, puis dispersion." }
+    ],
+    1: [
+      { q: "Y a-t-il déjà eu des dinosaures au Québec ?", o: ["Oui, on a trouvé de nombreux squelettes à Montréal", "Non, le Québec était sous les glaces au Mésozoïque", "On ne le sait pas : les roches mésozoïques ont été érodées (glaciers) ou ne se sont pas déposées", "Non, les dinosaures n'ont vécu qu'en Afrique"], r: 2, e: "Après les Appalaches, le territoire est au-dessus du niveau marin ; les glaciers du Pléistocène ont raboté le reste. Quelques lambeaux aux Îles-de-la-Madeleine, sans fossiles." },
+      { q: "Explique pourquoi on ne peut pas savoir s'il y a eu des dinosaures au Québec.", e: "Après la formation des Appalaches (Dévonien moyen), le Québec est une masse continentale au-dessus du niveau marin : il s'érode au lieu de recevoir des sédiments, donc peu de roches mésozoïques s'y forment. Et si des séries sédimentaires se sont formées, elles ont été détruites par le décapage des glaciers du Pléistocène (depuis 2 Ma). Il n'en reste que quelques lambeaux aux Îles-de-la-Madeleine, sans fossiles : les archives ont disparu." }
+    ],
+    2: [
+      { q: "Comment se sont formées les <b>Montérégiennes</b> ?", o: ["Par la collision de Laurentia et d'Avalonia", "Par des intrusions au-dessus d'un point chaud stationnaire, pendant que la plaque nord-américaine se déplaçait vers l'ouest", "Par l'impact d'une météorite", "Par l'érosion glaciaire des Appalaches"], r: 1, e: "Crétacé, 140 à 99 Ma ; d'où leur alignement, prolongé par le chaînon de la Nouvelle-Angleterre (≈ 83 Ma)." },
+      { q: "Les Montérégiennes", forme: "faux", vf: [
+        ["Ce sont des roches ignées intrusives.", true],
+        ["Elles datent du Crétacé (140 à 99 Ma).", true],
+        ["Ce sont d'anciens volcans de subduction des Appalaches.", false, "Elles viennent d'un point chaud, bien après les Appalaches."],
+        ["Leur alignement s'explique par le déplacement de la plaque au-dessus d'un point chaud fixe.", true],
+        ["Le point chaud s'est déplacé vers l'ouest sous une plaque immobile.", false, "C'est la plaque qui se déplace vers l'ouest ; le point chaud est stationnaire."]],
+        e: "Intrusions dans la Plate-forme et les Appalaches ; prolongement : chaînon de la Nouvelle-Angleterre." }
+    ],
+    3: [
+      { q: "Quel âge le prof donne-t-il à l'astroblème de <b>Charlevoix</b> ?", o: ["≈ 12 000 ans", "≈ 214 Ma", "≈ 450 Ma (Ordovicien)", "≈ 1,6 Ma"], r: 2, e: "Météorite d'environ 2 km ; dépression centrale de 15 km, annulaire de 45 km. 214 Ma, c'est Manicouagan ; 12 000 ans, Corossol." },
+      { q: "Associe chaque astroblème du Québec à ce qui le caractérise.", a: [
+        ["Manicouagan", "214 Ma, 5e plus grande structure d'impact, ≈ 75 km"],
+        ["Charlevoix", "≈ 450 Ma, remontée centrale au mont des Éboulements"],
+        ["Pingualuit", "L'un des cratères les mieux préservés, 252 m de profondeur"],
+        ["Corossol", "Le plus jeune, 12 000 ans, sous le fleuve"],
+        ["Uhackatik", "≈ 390 Ma, repéré sur Google Maps en 2023-2024"]],
+        e: "La vieille croûte du Québec garde bien les cicatrices d'impact ; plusieurs ont été effacées par l'érosion." }
+    ],
+    4: [
+      { q: "Pourquoi la <b>faille Logan</b> n'explique-t-elle pas les séismes de Charlevoix ?", o: ["Elle est trop récente", "Elle est superficielle et presque horizontale (chevauchement), stabilisée depuis ≈ 400 Ma", "Elle est au fond de l'Atlantique", "Elle est en mouvement constant, sans séismes"], r: 1, e: "Si elle bougeait, il y aurait des séismes tout le long du Saint-Laurent et au sud, et aucun au nord." },
+      { q: "Pourquoi y a-t-il des séismes dans l'est du Canada, loin des frontières de plaques ? Donne l'explication du prof.", e: "C'est une sismicité intraplaque, surtout à Charlevoix (≈ 200 séismes par an). L'explication du prof est une combinaison : 1) le rejeu des failles normales du paléorift de l'océan Iapetus (≈ 600 Ma), abruptes et profondes (toute la croûte), réactivées notamment par le rebond postglaciaire de la croûte depuis la fonte des glaces ; 2) le rejeu des failles radiales et concentriques de l'impact de Charlevoix (≈ 450 Ma), qui a fracturé la croûte sur environ 12 km (une partie des séismes seulement). La faille Logan, superficielle et horizontale, est écartée." }
+    ],
+    5: [
+      { q: "Quel supercontinent pourrait se former dans environ 250 Ma ?", o: ["Rodinia", "Columbia", "La Pangée Ultima", "Gondwana"], r: 2, e: "Très chaud : 8 à 16 % de la surface habitable pour les mammifères (Soleil plus chaud, plus de CO₂)." },
+      { q: "Le Quaternaire et l'avenir de la Terre", forme: "vrai", vf: [
+        ["Au Wisconsinien, la glace atteignait jusqu'à 5 000 m sur la baie d'Hudson et la mer a baissé d'environ 135 m.", true],
+        ["Le Soleil devenant plus lumineux, le CO₂ de l'atmosphère devrait augmenter à très long terme.", false, "Il devrait diminuer : l'altération des silicates s'accélère (silicates + CO₂ → carbonates)."],
+        ["Dans 5 à 6 Ga, le Soleil deviendra une naine blanche sans grossir.", false, "Il deviendra d'abord une géante rouge, qui engloutira Mercure et sans doute Vénus."]],
+        e: "Quaternaire : 4 glaciations ; futur : Pangée Ultima, baisse du CO₂, fin de l'O₂, perte des océans, géante rouge." }
     ]
   }
 });
@@ -7047,6 +7316,651 @@ MODULES.push({
   ]
 });
 
+/* ===================== Sujet 30 — Les premiers continents et les cratons (module 11) ===================== */
+MODULES.push({
+  id: "premiers-continents",
+  partie: "m11",
+  titre: "Les premiers continents et les cratons",
+  resume: "De la nébuleuse à une Terre en couches, l'âge de la première croûte continentale et du premier minéral, la définition, l'âge et la structure d'un craton, et la croissance des continents.",
+  sources: "diapos module 11 (les continents) · notes module 11 (figures 5.15 à 5.17)",
+  sections: [
+  {
+    titre: "De la supernova à une Terre en couches",
+    anim: { ratio: 0.55, alt: "Un nuage de gaz et de poussières se condense en une planète ; le fer et le nickel coulent vers le centre et forment le noyau, sous le manteau et la croûte", draw(ctx, t, w, h) {
+      const u = cyc(t, 12), cx = w * 0.5, cy = h * 0.55, R = h * 0.36;
+      if (u < 0.35) {
+        const k = seg(u, 0, 0.35);
+        for (let i = 0; i < 70; i++) { const a = i * 2.4, r = R * (1.9 - k * 0.9) * ((i * 37 % 100) / 100 + 0.15); D.circle(ctx, cx + Math.cos(a + k * 2) * r, cy + Math.sin(a + k * 2) * r * 0.55, 2, C.stone); }
+        D.circle(ctx, cx, cy, 6 + k * 10, C.alert);
+        D.text(ctx, "nuage de gaz et de poussières (reste d'une supernova)", w / 2, h * 0.1, { align: "center", size: 11, color: C.ink, weight: 600 });
+      } else {
+        const k = seg(u, 0.35, 0.8);
+        D.circle(ctx, cx, cy, R, C.clay, C.ink, 1.5);
+        D.circle(ctx, cx, cy, R * (0.96 - 0.4 * k), C.stone);
+        D.circle(ctx, cx, cy, R * 0.55 * k, C.magma, C.ink, k > 0 ? 1 : 0);
+        for (let i = 0; i < 8; i++) { const a = i * 0.8 + u * 6, r = R * (0.85 - 0.55 * k); D.circle(ctx, cx + Math.cos(a) * r, cy + Math.sin(a) * r, 3, C.ink); }
+        D.text(ctx, k < 1 ? "accrétion puis différenciation : Fe et Ni coulent au centre" : "noyau (Fe, Ni) · manteau · croûte (silicates)", w / 2, h * 0.08, { align: "center", size: 11, color: C.ink, weight: 600 });
+        D.text(ctx, "Terre 4,54 Ga · Lune 4,48 Ga", w * 0.97, h * 0.96, { align: "right", size: 10.5, color: C.alert, weight: 600 });
+      }
+    }},
+    texte: [
+      "Quand une grosse étoile n'a plus de « carburant » pour ses réactions thermonucléaires, elle explose en supernova ; ces explosions fabriquent les éléments plus lourds que le fer. Le Système solaire s'est formé par la condensation d'un nuage de gaz et de poussières de ce type. La Terre s'est construite par accrétion de matière, il y a 4,54 Ga (âge obtenu par la datation des météorites), et la Lune est née vers 4,48 Ga, de l'impact d'un corps de la taille de Mars.",
+      "Puis vient la différenciation chimique : les éléments lourds (fer, nickel) descendent vers le centre et forment le noyau ; les éléments de moins en moins lourds se concentrent dans le manteau, puis dans la croûte (la portion silicatée).",
+      "Pourquoi les continents sont-ils nos archives ? La croûte continentale est l'élément stable de la croûte terrestre : légère, elle ne s'enfonce pas en subduction. La croûte océanique, elle, est perpétuellement recyclée : la plus vieille n'a que 170 Ma, sauf quelques lambeaux charriés sur les continents (les ophiolites). Pour remonter plus loin dans l'histoire de la Terre, il faut donc lire les continents."
+    ],
+    cle: { label: "Retenir", html: "Terre : <strong>4,54 Ga</strong> (météorites) · Lune : <strong>4,48 Ga</strong> (impact) · <strong>différenciation</strong> : Fe, Ni au noyau, silicates au manteau et à la croûte · croûte océanique <strong>recyclée</strong> (max 170 Ma), croûte continentale <strong>stable</strong> = archives" }
+  },
+  {
+    titre: "La première croûte continentale et le premier minéral",
+    anim: { ratio: 0.65, alt: "Une frise du temps de 4,6 à 3,5 Ga : la Terre à 4,54 Ga, la Lune à 4,48 Ga, le zircon des Jack Hills à 4,4 Ga, la roche de la baie d'Hudson à 4,16 Ga", draw(ctx, t, w, h) {
+      const u = cyc(t, 10), x0 = w * 0.06, x1 = w * 0.94, y = h * 0.48, X = a => x0 + (4.6 - a) / 1.1 * (x1 - x0);
+      D.line(ctx, [[x0, y], [x1, y]], C.ink, 2);
+      [4.6, 4.2, 3.8].forEach(a => { D.line(ctx, [[X(a), y - 4], [X(a), y + 4]], C.ink, 1); D.text(ctx, fr(a, 1), X(a), y + 18, { align: "center", size: 10, color: C.muted }); });
+      D.text(ctx, "Ga", x1, y + 32, { align: "right", size: 10, color: C.muted });
+      const ev = [[4.54, "4,54 Ga · Terre", C.stone, -62], [4.48, "4,48 Ga · Lune", C.ice, 44], [4.4, "4,4 Ga · 1er minéral : zircon (Jack Hills)", C.alert, -30], [4.16, "4,16 Ga · 1re croûte (baie d'Hudson)", C.rebar, 74]];
+      ev.forEach(([a, lab, c, dy], i) => {
+        if (u < i * 0.2) return;
+        D.line(ctx, [[X(a), y], [X(a), y + dy + (dy > 0 ? -10 : 4)]], C.ink, 0.8);
+        D.circle(ctx, X(a), y, 6, c, C.ink, 1);
+        D.text(ctx, lab, X(a) - 4, y + dy, { size: 10.5, color: C.ink, weight: i >= 2 ? 600 : 400 });
+      });
+      if (u > 0.8) D.text(ctx, "le zircon résiste à l'érosion : il survit à sa roche d'origine", w / 2, h * 0.08, { align: "center", size: 10.5, color: C.alert });
+    }},
+    texte: [
+      "Une surface solide a dû apparaître très tôt, même instable, tant que l'accrétion n'était pas terminée. Le plus vieux témoin connu est un minéral : des grains de zircon de 4,4 Ga trouvés dans une roche sédimentaire des Jack Hills, en Australie. Le zircon, très résistant, a survécu à l'érosion de la roche qui l'avait formé : c'est un zircon détritique (sédimentaire), la preuve qu'une croûte existait déjà.",
+      "La plus vieille croûte connue a environ 4,16 Ga : une roche du nord de la baie d'Hudson, au Québec. Ces roches anciennes appartiennent à de la croûte continentale, la seule qui échappe au recyclage par subduction. Elles forment de petits noyaux au cœur des boucliers précambriens, sur une surface bien plus petite que les continents actuels.",
+      "Les sources donnent des âges différents, selon les découvertes : les notes de cours parlent de 4,031 Ga pour les plus vieilles roches datées (avant, les premiers noyaux donnaient de 3,8 à 2,5 Ga), et une carte des diapos indique 4,28 Ga pour le bouclier nord-américain. Pour l'examen, retiens les chiffres de la diapo du prof : zircon de 4,4 Ga, croûte d'environ 4,16 Ga. L'Archéen va d'environ 4 Ga à 2,5 Ga."
+    ],
+    cle: { label: "Les âges à retenir", html: "<strong>Premier minéral</strong> : zircon des <strong>Jack Hills</strong> (Australie), <strong>4,4 Ga</strong>, dans une roche sédimentaire · <strong>première croûte continentale</strong> : ≈ <strong>4,16 Ga</strong>, nord de la baie d'Hudson (Québec) · Archéen : ≈ 4 à 2,5 Ga" }
+  },
+  {
+    titre: "Le craton : définition, âge et structure",
+    anim: { ratio: 0.6, alt: "Coupe d'un continent : au centre, le craton repose sur une épaisse quille de manteau froid qui plonge jusqu'à 250 km ; sur ses bords, des chaînes de montagnes plus jeunes s'accolent", draw(ctx, t, w, h) {
+      const u = cyc(t, 10), top = h * 0.2, lit = h * 0.48;
+      D.rect(ctx, 0, top, w, h - top, C.magma + "33");
+      D.text(ctx, "asthénosphère", w * 0.04, h * 0.95, { size: 10.5, color: C.ink });
+      D.rect(ctx, 0, top + 14, w, lit - top - 14, C.stone + "88");
+      D.poly(ctx, [[w * 0.3, lit], [w * 0.7, lit], [w * 0.62, h * 0.9], [w * 0.38, h * 0.9]], C.stone + "cc", C.ink, 1.2);
+      D.text(ctx, "quille lithosphérique : 200–250 km", w * 0.5, h * 0.75, { align: "center", size: 10.5, color: C.ink, weight: 600 });
+      D.text(ctx, "froide, rigide, péridotite appauvrie", w * 0.5, h * 0.84, { align: "center", size: 10, color: C.muted });
+      D.rect(ctx, w * 0.3, top - 6, w * 0.4, 26, C.clay, C.ink, 1.2);
+      D.text(ctx, "craton 2,5–4,0 Ga", w * 0.5, top + 11, { align: "center", size: 11, color: C.ink, weight: 600 });
+      const k = ease(seg(u, 0, 0.6));
+      D.poly(ctx, [[w * 0.06 + (1 - k) * -60, top + 20], [w * 0.17 + (1 - k) * -60, top - 22], [w * 0.29 + (1 - k) * -60, top + 20]], C.sand, C.ink, 1);
+      D.poly(ctx, [[w * 0.71 + (1 - k) * 60, top + 20], [w * 0.83 + (1 - k) * 60, top - 22], [w * 0.94 + (1 - k) * 60, top + 20]], C.sand, C.ink, 1);
+      D.text(ctx, "chaînes plus jeunes accolées", w * 0.5, h * 0.06, { align: "center", size: 10.5, color: C.alert });
+      D.text(ctx, "manteau lithosphérique", w * 0.97, lit - 6, { align: "right", size: 10, color: C.muted });
+    }},
+    texte: [
+      "Un craton est la partie la plus ancienne, la plus épaisse et la plus stable de la croûte continentale : le « noyau » d'un continent actuel, peu déformé. La plupart des cratons ont entre 2,5 et 4,0 Ga ; ce sont les cratons archéens (plus de 2,5 Ga), au cœur des boucliers précambriens. Les terrains plus jeunes ou étrangers (chaînes de montagnes, terranes) viennent s'accoler autour de ce noyau.",
+      "Un craton comprend deux parties. 1) Une croûte continentale ancienne, généralement granitique à tonalitique (roches granitiques et métamorphiques peu denses), épaisse de 35 à 50 km. 2) Une racine mantellique très épaisse, la quille lithosphérique, jusqu'à 200 à 250 km de profondeur : une péridotite très appauvrie en éléments fusibles, froide et rigide. C'est cette racine, moins dense que le manteau autour, qui donne au craton sa stabilité exceptionnelle."
+    ],
+    cle: { label: "Le craton", html: "<strong>Définition</strong> : partie la plus <strong>ancienne</strong>, la plus <strong>épaisse</strong> et la plus <strong>stable</strong> de la croûte continentale, noyau d'un continent · <strong>Âge</strong> : surtout <strong>2,5 à 4,0 Ga</strong> (archéen) · <strong>Caractéristiques</strong> : croûte granitique à tonalitique de <strong>35–50 km</strong> + <strong>racine mantellique</strong> (quille) de <strong>200–250 km</strong>, péridotite appauvrie, froide et rigide" },
+    widget: box => diagrammeWidget(box, {
+      titre: "La structure d'un craton à compléter", source: "cours", vb: [600, 440],
+      consigne: "Glisse chaque nom sur la partie de la coupe qu'il désigne. Sur téléphone, touche une étiquette, puis la case.",
+      dessin: (W, H) => `<rect x="0" y="70" width="600" height="370" style="fill:var(--magma);opacity:.18"/><rect x="0" y="90" width="600" height="120" style="fill:var(--stone);opacity:.5"/><path d="M180 210 L420 210 L380 400 L220 400 Z" style="fill:var(--stone);opacity:.75;stroke:var(--ink);stroke-width:1.5"/><rect x="180" y="62" width="240" height="30" style="fill:var(--clay);stroke:var(--ink);stroke-width:1.5"/><path d="M20 92 L90 30 L165 92 Z M435 92 L510 30 L585 92 Z" style="fill:var(--sand);stroke:var(--ink);stroke-width:1.5"/><text x="12" y="430" style="font-size:16px;fill:var(--muted)">profondeur ≈ 250 km</text>`,
+      cases: {
+        craton: { x: 300, y: 32, w: 170, h: 40, rep: "Craton" },
+        chaine: { x: 92, y: 125, w: 170, h: 40, rep: "Chaîne de montagnes" },
+        manteau: { x: 505, y: 150, w: 170, h: 54, rep: "Manteau lithosphérique" },
+        quille: { x: 300, y: 300, w: 170, h: 54, rep: "Quille lithosphérique" },
+        asthe: { x: 92, y: 330, w: 160, h: 40, rep: "Asthénosphère" }
+      },
+      fleches: [],
+      leurres: ["Croûte océanique"],
+      note: "Schéma des diapos du module 11 : la quille (racine mantellique) donne au craton sa stabilité ; les chaînes de montagnes plus jeunes s'accolent sur ses bords."
+    })
+  },
+  {
+    titre: "Comment les cratons se sont formés et les continents ont grandi",
+    anim: { ratio: 0.55, alt: "Courbe de croissance du volume des continents : environ 30 % à la fin de l'Archéen (2,5 Ga), puis presque 100 % à la fin du Protérozoïque (544 Ma)", draw(ctx, t, w, h) {
+      const u = cyc(t, 10), x0 = w * 0.12, y0 = h * 0.85, W = w * 0.82, H = h * 0.68;
+      D.axes(ctx, x0, y0 - H, W, H, "âge (Ga) →  aujourd'hui", "volume des continents (%)");
+      const X = a => x0 + (4.03 - a) / 4.03 * W, Y = p => y0 - p / 100 * H;
+      const pts = [[4.03, 2], [3.5, 8], [3.0, 18], [2.5, 30], [2.0, 55], [1.5, 75], [1.0, 90], [0.544, 98], [0, 100]];
+      const n = Math.max(2, Math.ceil(pts.length * ease(seg(u, 0, 0.8))));
+      D.line(ctx, pts.slice(0, n).map(([a, p]) => [X(a), Y(p)]), C.rebar, 3);
+      D.rect(ctx, X(4.03), Y(100), X(2.5) - X(4.03), H, C.clay + "33");
+      D.text(ctx, "Archéen", (X(4.03) + X(2.5)) / 2, Y(92), { align: "center", size: 10.5, color: C.ink });
+      D.text(ctx, "Protérozoïque : la croissance", (X(2.5) + X(0.544)) / 2, Y(92), { align: "center", size: 10.5, color: C.ink, weight: 600 });
+      if (n > 3) { D.circle(ctx, X(2.5), Y(30), 5, C.alert); D.text(ctx, "≈ 30 % à 2,5 Ga", X(2.5) + 8, Y(30) + 14, { size: 10.5, color: C.alert, weight: 600 }); }
+      [4, 3, 2, 1, 0].forEach(a => D.text(ctx, String(a), X(a), y0 + 14, { align: "center", size: 10, color: C.muted }));
+    }},
+    texte: [
+      "Au début, la Terre était plus chaude (plus de radioactivité) et produisait énormément de magma basaltique. En s'enfouissant, cette croûte basaltique fondait à son tour et donnait des magmas plus riches en silice : plus légers, ils s'accumulaient et résistaient à la subduction. Les racines mantelliques se sont formées par une forte fusion partielle du manteau : les magmas remontent, les éléments fusibles partent avec eux, et le résidu, très pauvre en Fe, Al et Ca, s'accumule à la base de la croûte.",
+      "Le volume des continents n'a pas toujours été le même. À la fin de l'Archéen (2,5 Ga), les noyaux continentaux ne représentaient qu'environ 30 % du volume actuel. La croissance s'est faite surtout au Protérozoïque (de 2,5 Ga à 544 Ma, près de 2 Ga) : à sa fin, le volume des continents avait pratiquement atteint celui d'aujourd'hui.",
+      "Comment grandissent-ils ? Par l'ouverture et la fermeture répétées des bassins océaniques (le cycle de Wilson) : chaque fermeture soude à la bordure du continent des arcs volcaniques, des microcontinents et des sédiments (l'accrétion, sujet suivant)."
+    ],
+    cle: { label: "Retenir", html: "Terre jeune plus chaude → <strong>basalte</strong> → refondu en magma <strong>plus riche en silice</strong>, léger, qui résiste à la subduction · racine = <strong>résidu</strong> de fusion partielle (pauvre en Fe, Al, Ca) · ≈ <strong>30 %</strong> du volume à la fin de l'Archéen, croissance surtout au <strong>Protérozoïque</strong>" }
+  }
+  ]
+});
+
+/* ===================== Sujet 31 — Le cycle des mégacontinents et les terranes (module 11) ===================== */
+MODULES.push({
+  id: "megacontinents",
+  partie: "m11",
+  titre: "Le cycle des mégacontinents et les terranes",
+  resume: "La durée du cycle des mégacontinents, pourquoi ils se fragmentent puis se rassemblent, l'accrétion des terranes et l'anatomie d'un orogène : autochtone, parautochtone, allochtone.",
+  sources: "diapos module 11 (cycle des mégacontinents, terranes, anatomie d'un orogène) · notes module 11 (figures 5.18 à 5.20, 5.27)",
+  sections: [
+  {
+    titre: "Le cycle des mégacontinents",
+    anim: { ratio: 0.55, alt: "Des continents dispersés se rassemblent en un mégacontinent, qui reste uni de 100 à 300 Ma, puis se fragmente ; le cycle complet dure de 300 à 500 Ma", draw(ctx, t, w, h) {
+      const u = cyc(t, 12), cx = w * 0.5, cy = h * 0.55;
+      const g = u < 0.4 ? ease(seg(u, 0, 0.4)) : u < 0.65 ? 1 : 1 - ease(seg(u, 0.65, 1));
+      D.rect(ctx, 0, h * 0.18, w, h * 0.82, C.sea + "44");
+      for (let i = 0; i < 5; i++) {
+        const a = i / 5 * Math.PI * 2 + 0.3, d = (1 - g) * h * 0.32 + 18;
+        const x = cx + Math.cos(a) * d * 1.6, y = cy + Math.sin(a) * d * 0.75;
+        D.rock(ctx, x, y, h * 0.1, i + 3, C.sand, C.ink, 0.35);
+      }
+      const lab = u < 0.4 ? "rassemblement" : u < 0.65 ? "mégacontinent : vit 100 à 300 Ma" : "fragmentation et dispersion";
+      D.text(ctx, lab, w / 2, h * 0.1, { align: "center", size: 11.5, color: C.ink, weight: 600 });
+      D.text(ctx, "un cycle complet : 300 à 500 Ma", w * 0.97, h * 0.96, { align: "right", size: 10.5, color: C.alert, weight: 600 });
+    }},
+    texte: [
+      "Le cycle de Wilson est le cycle d'ouverture et de fermeture des océans. Périodiquement, il mène à la formation d'un mégacontinent (ou supercontinent) comme la Pangée : toutes les masses continentales se retrouvent soudées. Et chaque ouverture et fermeture de bassin agrandit les continents par accrétion.",
+      "Les chiffres à retenir : un cycle de formation et de démembrement des mégacontinents dure de 300 à 500 Ma, et un mégacontinent vit de l'ordre de 100 à 300 Ma avant de se fragmenter. On en connaît au moins quatre, peut-être cinq : Vaalbara (ou Ur, 3,2 à 2,9 Ga), Kenorland (2,2 à 2,1 Ga), Columbia (ou Nuna, 1,8 à 1,5 Ga), Rodinia (1 Ga à 750 Ma) et la Pangée de Wegener (300 Ma).",
+      "On soupçonne aussi un autre mégacontinent vers 2,6 Ga. Les dates de Rodinia varient selon les diapos : assemblé vers 1 000 Ma (à la fin de l'orogenèse de Grenville), il commence à se fragmenter vers 700 Ma."
+    ],
+    cle: { label: "Les durées", html: "Cycle des mégacontinents : <strong>300 à 500 Ma</strong> · durée de vie d'un mégacontinent : <strong>100 à 300 Ma</strong> · Vaalbara → Kenorland → <strong>Columbia</strong> → <strong>Rodinia</strong> → <strong>Pangée</strong>" },
+    widget: box => etapesWidget(box, {
+      titre: "Les mégacontinents des temps anciens",
+      label: "Mégacontinent",
+      etapes: [
+        { court: "Vaalbara", texte: "Ou Ur, le plus ancien : de 3,2 à 2,9 Ga. (On soupçonne un autre mégacontinent vers 2,6 Ga.)" },
+        { court: "Kenorland", texte: "Ou Hudsonia : de 2,2 à 2,1 Ga." },
+        { court: "Columbia", texte: "Ou Nuna, assez bien défini : de 1,8 à 1,5 Ga. Les orogènes du Nouveau-Québec (Fosse du Labrador) et de l'Ungava datent de son assemblage." },
+        { court: "Rodinia", texte: "De 1 Ga à 750 Ma. Son assemblage correspond à l'orogenèse de Grenville ; sa fragmentation ouvre l'océan Iapetus." },
+        { court: "Pangée", texte: "Le mégacontinent de Wegener, complet vers 300 Ma ; stable jusqu'à la fin du Trias, il se fragmente vers 200 Ma et ouvre l'Atlantique." }
+      ]
+    })
+  },
+  {
+    titre: "Pourquoi un mégacontinent se fragmente",
+    anim: { ratio: 0.55, alt: "Un mégacontinent agit comme une couverture : la chaleur du manteau s'accumule dessous, le continent gonfle et se soulève, puis se fend sous la tension", draw(ctx, t, w, h) {
+      const u = cyc(t, 12), base = h * 0.55, bomb = ease(seg(u, 0.1, 0.6)) * h * 0.12, split = ease(seg(u, 0.65, 0.95)) * w * 0.08;
+      D.rect(ctx, 0, base, w, h - base, C.magma + "44");
+      for (let i = 0; i < 18; i++) { const x = w * (0.2 + 0.6 * ((i * 41) % 100) / 100), y = base + 10 + ((i * 23 + t * 18) % (h - base - 14)); D.circle(ctx, x, h - (y - base), 2.5 + seg(u, 0, 0.6) * 2, C.alert + "cc"); }
+      const L = (dx, a, b) => [[w * a + dx, base], [w * a + dx, base - 26 - bomb * (a < 0.5 ? (a - 0.15) / 0.35 : 1)], [w * b + dx, base - 26 - bomb * (b > 0.5 ? (0.85 - b) / 0.35 : 1)], [w * b + dx, base]];
+      D.poly(ctx, L(-split, 0.15, 0.5), C.sand, C.ink, 1.3);
+      D.poly(ctx, L(split, 0.5, 0.85), C.sand, C.ink, 1.3);
+      D.rect(ctx, 0, base - 8, w * 0.15 - split, 8, C.sea, C.ink, 0.8); D.rect(ctx, w * 0.85 + split, base - 8, w * 0.15, 8, C.sea, C.ink, 0.8);
+      D.text(ctx, "croûte océanique : conduit 2 × mieux la chaleur", w * 0.97, h * 0.96, { align: "right", size: 10, color: C.muted });
+      D.text(ctx, u < 0.6 ? "le continent isole : la chaleur s'accumule, il se soulève" : "tension → fragmentation", w / 2, h * 0.1, { align: "center", size: 11, color: C.ink, weight: 600 });
+    }},
+    texte: [
+      "Une hypothèse de Nance, Worsley et Moody (1988) : un mégacontinent entouré de zones de subduction reste immobile par rapport au manteau. Or la conductivité thermique de la croûte continentale (sa capacité à transporter la chaleur) est la moitié de celle de la croûte océanique qui l'entoure : le mégacontinent agit comme un isolant. La chaleur s'accumule sous lui ; les matériaux prennent de l'expansion et soulèvent le continent.",
+      "Ce soulèvement crée des tensions dans le continent, qui finissent par fragmenter la masse continentale. Les morceaux se détachent, s'abaissent en s'éloignant, et la chaleur accumulée se dissipe par la nouvelle croûte océanique, meilleure conductrice. Un bloc immobile peut rester surélevé : l'Afrique actuelle en serait un exemple (l'Arabie et l'est du Grand Rift s'en détachent).",
+    ],
+    cle: { label: "Le mécanisme de fragmentation", html: "croûte continentale = conductivité <strong>½</strong> de celle de la croûte océanique → mégacontinent = <strong>isolant</strong> → <strong>chaleur accumulée</strong> dessous → <strong>expansion</strong> et <strong>soulèvement</strong> → <strong>tension</strong> → <strong>fragmentation</strong>" }
+  },
+  {
+    titre: "Pourquoi les morceaux se rassemblent",
+    anim: { ratio: 0.5, alt: "Un océan de type Atlantique vieillit : sa lithosphère se refroidit et s'alourdit de sédiments à la marge passive, plonge et crée une zone de subduction ; les continents se rapprochent", draw(ctx, t, w, h) {
+      const u = cyc(t, 12), sea = h * 0.4, sub = ease(seg(u, 0.35, 0.65)), close = ease(seg(u, 0.6, 1)) * w * 0.12;
+      D.rect(ctx, 0, sea, w, h - sea, C.sea + "33");
+      D.poly(ctx, [[0, sea - 20], [w * 0.25 + close, sea - 20], [w * 0.3 + close, sea + 30], [0, sea + 30]], C.sand, C.ink, 1.2);
+      D.poly(ctx, [[w, sea - 20], [w * 0.75 - close, sea - 20], [w * 0.7 - close, sea + 30], [w, sea + 30]], C.sand, C.ink, 1.2);
+      D.line(ctx, [[w * 0.3 + close, sea + 34], [w * 0.5, sea + 30], [w * 0.7 - close, sea + 34]], C.stone, 6);
+      if (sub > 0) D.line(ctx, [[w * 0.32 + close, sea + 36], [w * 0.3 + close - 10, sea + 36 + sub * h * 0.3]], C.stone, 6);
+      D.rect(ctx, w * 0.3 + close, sea + 22, 30, 8, C.clay, C.ink, 0.6);
+      D.text(ctx, u < 0.35 ? "marge passive : la lithosphère vieillit, refroidit, se charge de sédiments" : u < 0.65 ? "subsidence accélérée → nouvelle zone de subduction" : "la marge devient active : les continents convergent", w / 2, h * 0.1, { align: "center", size: 10.5, color: C.ink, weight: 600 });
+    }},
+    texte: [
+      "Pourquoi les pièces se rassemblent-elles ensuite ? Autour du bloc fragmenté s'ouvrent des océans de type Atlantique, à marges passives : toute la plaque, continent et océan, se déplace dans le même sens. En s'agrandissant, l'océan vieillit : à sa marge, la lithosphère océanique se refroidit (donc s'alourdit) et se charge de sédiments.",
+      "Cette combinaison entraîne une subsidence accélérée, qui finit par créer une zone de subduction : la marge devient active. Le mouvement de la masse continentale s'inverse, les deux morceaux de lithosphère convergent, les continents se rassemblent à nouveau… et le cycle recommence."
+    ],
+    cle: { label: "Le rassemblement", html: "océan de type Atlantique (<strong>marges passives</strong>) qui vieillit → lithosphère <strong>refroidie</strong> + <strong>charge des sédiments</strong> → <strong>subsidence</strong> → nouvelle <strong>zone de subduction</strong> (marge active) → le mouvement s'inverse, les continents <strong>convergent</strong>" }
+  },
+  {
+    titre: "L'accrétion des terranes",
+    anim: { ratio: 0.55, alt: "Un arc insulaire transporté par la plaque océanique arrive à la marge du continent ; la plaque océanique plonge en subduction, mais l'arc, trop léger, reste soudé au continent", draw(ctx, t, w, h) {
+      const u = cyc(t, 12), sea = h * 0.42, k = ease(seg(u, 0, 0.7)), ax = w * 0.85 - k * w * 0.45;
+      D.rect(ctx, 0, sea, w, h - sea, C.sea + "33");
+      D.poly(ctx, [[0, sea - 26], [w * 0.3, sea - 26], [w * 0.36, sea + 26], [0, sea + 30]], C.sand, C.ink, 1.3);
+      D.text(ctx, "continent", w * 0.04, sea - 32, { size: 10.5, color: C.ink, weight: 600 });
+      D.line(ctx, [[w, sea + 30], [w * 0.38, sea + 30], [w * 0.3, sea + 30 + h * 0.4]], C.stone, 8);
+      D.arrow(ctx, w * 0.95, sea + 52, w * 0.75, sea + 52, C.alert, 2);
+      D.poly(ctx, [[ax - 40, sea + 26], [ax - 10, sea - 22], [ax + 10, sea - 22], [ax + 40, sea + 26]], C.clay, C.ink, 1.2);
+      D.text(ctx, "arc insulaire (terrane)", ax, sea - 30, { align: "center", size: 10.5, color: C.ink, weight: 600 });
+      if (u > 0.7) D.text(ctx, "trop léger pour plonger : il se soude au continent", w / 2, h * 0.1, { align: "center", size: 11, color: C.alert, weight: 600 });
+    }},
+    texte: [
+      "Les terranes sont des blocs de croûte relativement indépendants : arcs insulaires volcaniques, microcontinents, fragments de plaques continentales. Transportés par le mouvement des plaques, ils traversent les bassins océaniques au gré de l'expansion des fonds. Quand ils atteignent la marge d'un continent, leur faible densité (comparée à celle de la lithosphère océanique) les empêche de subducter : ils se soudent à la bordure continentale et s'y accumulent.",
+      "Répété sur des dizaines ou des centaines de millions d'années, ce processus ajoute de nombreux fragments « exotiques » au continent et le fait grandir. La Cordillère de l'Ouest nord-américain en est l'exemple type : un collage de terranes d'origines variées, chacun avec sa propre histoire, accolés à la plaque nord-américaine depuis environ 200 Ma. Les Rocheuses n'en sont qu'une partie."
+    ],
+    cle: { label: "L'accrétion des terranes", html: "<strong>terranes</strong> = blocs de croûte indépendants (<strong>arcs insulaires</strong>, <strong>microcontinents</strong>) transportés par les plaques · trop <strong>peu denses</strong> pour subducter → <strong>soudés</strong> à la bordure continentale · ex. la <strong>Cordillère</strong> de l'Ouest = collage de fragments" }
+  },
+  {
+    titre: "L'anatomie d'un orogène : autochtone, parautochtone, allochtone",
+    anim: { ratio: 0.55, alt: "Coupe d'une chaîne de montagnes : à gauche, l'autochtone en couches plates ; au milieu, le parautochtone plissé sur place ; à droite, l'allochtone fait de nappes empilées et transportées sur une faille de chevauchement", draw(ctx, t, w, h) {
+      const u = cyc(t, 12), g = h * 0.78, k = ease(seg(u, 0, 0.55));
+      D.rect(ctx, 0, g, w, h - g, C.stone + "66");
+      for (let i = 0; i < 4; i++) D.rect(ctx, 0, g - 18 - i * 14, w * 0.34, 14, [C.sand, C.clay, C.sand, C.grain][i], C.ink, 0.6);
+      for (let i = 0; i < 4; i++) { const y = g - 18 - i * 14; D.line(ctx, range(0, 1, 12).map(s => [w * (0.34 + 0.2 * s), y - Math.sin(s * Math.PI * 2) * 6]), C.ink, 1.2); }
+      const off = (1 - k) * w * 0.35;
+      for (let j = 0; j < 3; j++) D.poly(ctx, [[w * 0.5 + j * 30 + off, g - 66 - j * 22], [w * 0.96, g - 66 - j * 22], [w * 0.96, g - 40 - j * 22], [w * 0.55 + j * 30 + off, g - 40 - j * 22]], [C.rebar + "88", C.magma + "66", C.clay][j], C.ink, 1);
+      D.line(ctx, [[w * 0.45, g - 4], [w * 0.98, g - 120]], C.alert, 2, [6, 4]);
+      D.text(ctx, "autochtone", w * 0.17, h * 0.12, { align: "center", size: 11, color: C.ink, weight: 600 });
+      D.text(ctx, "non déformé", w * 0.17, h * 0.22, { align: "center", size: 10, color: C.muted });
+      D.text(ctx, "parautochtone", w * 0.44, h * 0.12, { align: "center", size: 11, color: C.ink, weight: 600 });
+      D.text(ctx, "plissé sur place", w * 0.44, h * 0.22, { align: "center", size: 10, color: C.muted });
+      D.text(ctx, "allochtone", w * 0.8, h * 0.12, { align: "center", size: 11, color: C.ink, weight: 600 });
+      D.text(ctx, "transporté", w * 0.8, h * 0.22, { align: "center", size: 10, color: C.muted });
+    }},
+    texte: [
+      "Une chaîne « mature » (collisionnelle) contient des roches non déformées et des roches déformées (failles, plis), des intrusions de magma, des roches métamorphiques très déformées et des lambeaux de croûte océanique. Les roches qu'on observe aujourd'hui sont souvent les racines de la chaîne, avec des minéraux stables à de très grandes profondeurs. On y distingue trois zones.",
+      "L'autochtone : les roches non déformées par l'orogenèse, le bloc stable adjacent à la chaîne (au Québec, la Plate-forme du Saint-Laurent). L'allochtone : la partie principale de la chaîne plissée, des roches sédimentaires et ignées plissées, faillées, empilées et transportées par l'orogenèse (les Appalaches). Le parautochtone : la zone tampon, des roches de même composition que l'autochtone mais déplacées légèrement par des failles de chevauchement et des plis, sans transport significatif.",
+      "Au Québec, le parautochtone est bien représenté au front des Appalaches dans la plaine de Montréal, et une petite portion se trouve dans le nord de la Gaspésie. Les ensembles des Appalaches ont été charriés sur la plate-forme par la faille Logan."
+    ],
+    cle: { label: "Les 3 zones d'un orogène", html: "<strong>Autochtone</strong> : non déformé, bloc stable adjacent (Plate-forme du Saint-Laurent) · <strong>Parautochtone</strong> : zone tampon, mêmes roches que l'autochtone, déformées <strong>sur place</strong> (failles de chevauchement, plis), peu transportées · <strong>Allochtone</strong> : cœur de la chaîne, roches plissées, faillées, empilées et <strong>transportées</strong> (Appalaches)" },
+    widget: box => diagrammeWidget(box, {
+      titre: "L'anatomie d'un orogène à compléter", source: "cours", vb: [600, 400],
+      consigne: "Glisse chaque zone sur la partie de la coupe qu'elle désigne. Sur téléphone, touche une étiquette, puis la case.",
+      dessin: (W, H) => `<rect x="0" y="330" width="600" height="70" style="fill:var(--stone);opacity:.4"/><rect x="0" y="270" width="200" height="60" style="fill:var(--sand);stroke:var(--ink);stroke-width:1.2"/><path d="M0 290 L200 290 M0 310 L200 310" style="stroke:var(--ink);stroke-width:1"/><path d="M200 330 L200 270 Q230 250 260 270 T320 270 L320 330 Z" style="fill:var(--clay);opacity:.7;stroke:var(--ink);stroke-width:1.2"/><path d="M320 330 L600 160 L600 330 Z" style="fill:var(--rebar);opacity:.35;stroke:var(--ink);stroke-width:1.2"/><path d="M360 300 L600 200 M420 290 L600 230 M300 330 L600 150" style="stroke:var(--alert);stroke-width:2.5;stroke-dasharray:8 6;fill:none"/>`,
+      cases: {
+        auto: { x: 100, y: 200, w: 170, h: 46, rep: "Autochtone" },
+        para: { x: 270, y: 120, w: 170, h: 46, rep: "Parautochtone" },
+        allo: { x: 490, y: 60, w: 170, h: 46, rep: "Allochtone" },
+        stable: { x: 100, y: 370, w: 170, h: 46, rep: "Non déformé" },
+        place: { x: 290, y: 370, w: 170, h: 46, rep: "Déformé sur place" },
+        trans: { x: 480, y: 370, w: 170, h: 46, rep: "Transporté" }
+      },
+      fleches: [],
+      leurres: ["Craton", "Terrane"],
+      note: "Au Québec : autochtone = Plate-forme du Saint-Laurent ; allochtone = Appalaches, charriées par la faille Logan ; parautochtone au front des Appalaches (plaine de Montréal)."
+    })
+  }
+  ]
+});
+
+/* ===================== Sujet 32 — Le Québec précambrien (module 11) ===================== */
+MODULES.push({
+  id: "quebec-bouclier",
+  partie: "m11",
+  titre: "Le Québec précambrien : du Supérieur au Grenville",
+  resume: "Les grands ensembles géologiques du Québec (âge et nature), la Province du Supérieur et l'Abitibi, les orogènes paléoprotérozoïques des fosses du Labrador et de l'Ungava, et la Province de Grenville.",
+  sources: "diapos module 11 (la carte géologique du Québec, le Bouclier précambrien) · notes module 11 (figures 5.21 et 5.26)",
+  sections: [
+  {
+    titre: "Les grands ensembles géologiques du Québec",
+    anim: { ratio: 0.75, alt: "Les grands ensembles géologiques du Québec, du plus vieux au plus jeune : la Province du Supérieur archéenne, les fosses du Labrador et de l'Ungava, la Province de Grenville, la Plate-forme du Saint-Laurent non déformée et les Appalaches plissées", draw(ctx, t, w, h) {
+      const u = cyc(t, 14), zones = [
+        ["Province du Supérieur", "archéen · 4,16–2,6 Ga · craton", C.clay, 0],
+        ["Fosses du Labrador et de l'Ungava", "2,1–1,8 Ga · anciennes chaînes", C.rebar + "99", 0],
+        ["Province de Grenville", "1,3–1 Ga · racines métamorphiques", C.hydrate + "aa", 0],
+        ["Plate-forme du Saint-Laurent", "Cambrien–Dévonien · non déformée", C.sand, 1],
+        ["Appalaches", "Cambrien–Carbonifère · déformées", C.veg + "99", 2]];
+      const n = Math.min(5, Math.floor(u * 6.5)), rh = h * 0.14, x0 = w * 0.04;
+      D.text(ctx, "du plus vieux au plus jeune", w / 2, h * 0.08, { align: "center", size: 11, color: C.ink, weight: 600 });
+      zones.forEach(([nom, age, c, f], i) => {
+        if (i > n) return;
+        const y = h * 0.14 + i * (rh + 4), bw = w * 0.16;
+        if (f === 0) D.rect(ctx, x0, y, bw, rh, c, C.ink, 1);
+        else if (f === 1) { for (let j = 0; j < 3; j++) D.rect(ctx, x0, y + j * rh / 3, bw, rh / 3, j % 2 ? C.line : c, C.ink, 0.6); }
+        else D.poly(ctx, range(0, 1, 10).map(s => [x0 + s * bw, y + rh * 0.35 + Math.sin(s * 14) * rh * 0.3]).concat([[x0 + bw, y + rh], [x0, y + rh]]), c, C.ink, 1);
+        D.text(ctx, nom, x0 + bw + 10, y + rh * 0.42, { size: 11, color: C.ink, weight: 600 });
+        D.text(ctx, age, x0 + bw + 10, y + rh * 0.88, { size: 10, color: C.muted });
+      });
+    }},
+    texte: [
+      "Le prof divise la géologie du Québec en trois temps : 1) le Bouclier précambrien (roches archéennes et protérozoïques) ; 2) le système Basses-Terres et Appalaches (Paléozoïque) ; 3) l'après-Appalaches (Montérégiennes, impacts, Quaternaire). Sur la carte, on reconnaît les grands ensembles suivants, du plus vieux au plus jeune.",
+      "1) La Province du Supérieur : un socle archéen (4,16 à 2,6 Ga), craton fait de roches volcaniques, sédimentaires et granitiques. 2) Les orogènes du Nouveau-Québec (Fosse du Labrador) et de l'Ungava (Fosse de l'Ungava), qui recoupent le Supérieur : anciennes chaînes du Paléoprotérozoïque (2,1 à 1,8 Ga). 3) La Province de Grenville (1,3 à 1 Ga) : roches métamorphiques, racines d'une ancienne chaîne de montagnes. 4) La Plate-forme du Saint-Laurent (Cambrien à Dévonien) : roches sédimentaires non déformées. 5) Les Appalaches (Cambrien à Carbonifère) : roches déformées.",
+      "La carte montre aussi la Province de Rae, au nord-est. Les notes situent le Protérozoïque inférieur des fosses entre 2 et 1,6 Ga ; la diapo, entre 2,1 et 1,8 Ga. Les Montérégiennes (Crétacé) sont des intrusions plus jeunes, dans la Plate-forme et les Appalaches."
+    ],
+    cle: { label: "Les grands ensembles", html: "<strong>Supérieur</strong> : archéen (4,16–2,6 Ga), craton · <strong>Fosses du Labrador et de l'Ungava</strong> : orogènes paléoprotérozoïques (2,1–1,8 Ga) · <strong>Grenville</strong> : 1,3–1 Ga, métamorphique, racines de chaîne · <strong>Plate-forme du Saint-Laurent</strong> : Cambrien–Dévonien, <strong>non déformée</strong> · <strong>Appalaches</strong> : Cambrien–Carbonifère, <strong>déformées</strong>" },
+    widget: box => triWidget(box, {
+      titre: "De quel âge est cet ensemble ?",
+      cats: ["Archéen", "Protérozoïque", "Paléozoïque", "Mésozoïque"],
+      items: [
+        { nom: "Province du Supérieur", rep: "Archéen", pourquoi: "4,16 à 2,6 Ga, surtout 2,75 à 2,68 Ga : le craton." },
+        { nom: "Fosse du Labrador (orogène du Nouveau-Québec)", rep: "Protérozoïque", pourquoi: "Paléoprotérozoïque, 2,1 à 1,8 Ga." },
+        { nom: "Province de Grenville", rep: "Protérozoïque", pourquoi: "Mésoprotérozoïque, 1,3 Ga à ≈ 1 Ga." },
+        { nom: "Plate-forme du Saint-Laurent", rep: "Paléozoïque", pourquoi: "Cambrien à Dévonien (Basses-Terres : 500 à 445 Ma)." },
+        { nom: "Appalaches", rep: "Paléozoïque", pourquoi: "Cambrien à Carbonifère." },
+        { nom: "Montérégiennes", rep: "Mésozoïque", pourquoi: "Intrusions du Crétacé, 140 à 99 Ma." }
+      ]
+    })
+  },
+  {
+    titre: "La Province du Supérieur et l'Abitibi",
+    anim: { ratio: 0.55, alt: "Une mosaïque de terranes archéens : ceintures de roches vertes, granitoïdes et bassins ; en Abitibi, des fluides chauds remontent le long de grandes failles et déposent de l'or", draw(ctx, t, w, h) {
+      const u = cyc(t, 10), cols = [C.veg + "99", C.clay, C.sand, C.hydrate + "99"];
+      for (let i = 0; i < 6; i++) for (let j = 0; j < 3; j++) D.rock(ctx, w * (0.1 + i * 0.16), h * (0.32 + j * 0.24), h * 0.13, i * 7 + j, cols[(i + j) % 4], C.ink, 0.5);
+      D.line(ctx, [[0, h * 0.62], [w * 0.4, h * 0.56], [w, h * 0.6]], C.alert, 3);
+      D.text(ctx, "faille de Cadillac", w * 0.97, h * 0.66, { align: "right", size: 10, color: C.alert, weight: 600 });
+      for (let k = 0; k < 6; k++) { const s = (u * 1.5 + k / 6) % 1, x = w * (0.15 + k * 0.14); D.circle(ctx, x, h * 0.95 - s * h * 0.35, 3, C.magma); if (s > 0.85) D.circle(ctx, x, h * 0.58, 4, C.grain, C.ink, 0.8); }
+      D.text(ctx, "mosaïque de terranes · 4,16–2,6 Ga (surtout 2,75–2,68 Ga)", w / 2, h * 0.1, { align: "center", size: 11, color: C.ink, weight: 600 });
+    }},
+    texte: [
+      "La Province du Supérieur couvre près de la moitié de la superficie du Québec. Ses roches vont de 4,16 à 2,6 Ga, la majeure partie entre 2,75 et 2,68 Ga : c'est le plus important fragment de croûte archéenne de la planète. Ce craton est une mosaïque de terranes, des fragments de croûte qui ont chacun leur histoire géologique : ceintures de roches vertes volcaniques et sédimentaires, domaines de granitoïdes, terrains métamorphiques de haut grade, bassins sédimentaires archéens et quelques noyaux de croûte très ancienne, dépassant localement 4 Ga.",
+      "La sous-province de l'Abitibi, riche en mines, garde les traces des premières croûtes océaniques. L'hydrothermalisme actif à cette époque a formé des sulfures massifs (cuivre), comme les fumeurs noirs actuels. Les gisements d'or (2 700 à 2 670 Ma) viennent de fluides magmatiques hydrothermaux qui ont circulé le long de grandes fractures de la croûte : les failles de Cadillac et de Destor-Porcupine."
+    ],
+    cle: { label: "Le Supérieur", html: "<strong>archéen</strong> : 4,16–2,6 Ga (surtout <strong>2,75–2,68 Ga</strong>) · près de la <strong>moitié du Québec</strong> · plus grand fragment de croûte archéenne au monde · <strong>mosaïque de terranes</strong> (roches vertes, granitoïdes, haut grade) · <strong>Abitibi</strong> : sulfures massifs (Cu) et <strong>or</strong> le long des failles de Cadillac et Destor-Porcupine" }
+  },
+  {
+    titre: "Les orogènes paléoprotérozoïques : fosses du Labrador et de l'Ungava",
+    anim: { ratio: 0.55, alt: "Deux microcontinents archéens s'écartent, des sédiments protérozoïques se déposent dans l'océan entre eux, puis ils se rapprochent et coincent ces sédiments dans une chaîne de montagnes", draw(ctx, t, w, h) {
+      const u = cyc(t, 12), sea = h * 0.55, d = u < 0.4 ? ease(seg(u, 0, 0.4)) : 1 - ease(seg(u, 0.55, 0.9)), gap = w * 0.06 + d * w * 0.2;
+      D.rect(ctx, 0, sea, w, h - sea, C.sea + "33");
+      D.rect(ctx, w * 0.05, sea - 30, w * 0.45 - gap / 2, 60, C.clay, C.ink, 1.2);
+      D.rect(ctx, w * 0.5 + gap / 2, sea - 30, w * 0.45 - gap / 2, 60, C.clay, C.ink, 1.2);
+      const sed = seg(u, 0.2, 0.55);
+      if (sed > 0) D.rect(ctx, w * 0.5 - gap / 2, sea + 30 - sed * 30, gap, sed * 30, C.rebar + "aa", C.ink, 0.8);
+      if (u > 0.85) D.poly(ctx, [[w * 0.44, sea - 30], [w * 0.5, sea - 75], [w * 0.56, sea - 30]], C.rebar + "aa", C.ink, 1.2);
+      D.text(ctx, "Archéen", w * 0.2, sea + 6, { align: "center", size: 10.5, color: C.ink }); D.text(ctx, "Archéen", w * 0.8, sea + 6, { align: "center", size: 10.5, color: C.ink });
+      D.text(ctx, u < 0.4 ? "le noyau archéen se fragmente" : u < 0.6 ? "sédiments protérozoïques entre les microcontinents" : "le rassemblement les coince : une chaîne (2,1–1,8 Ga)", w / 2, h * 0.1, { align: "center", size: 11, color: C.ink, weight: 600 });
+    }},
+    texte: [
+      "Au Paléoprotérozoïque (2,1 à 1,8 Ga), des chaînes de montagnes se forment autour du Supérieur : l'orogène du Nouveau-Québec (la Fosse du Labrador) et celui de l'Ungava (la Fosse de l'Ungava), un segment de la chaîne transhudsonienne. Leur assemblage correspond au supercontinent Columbia. L'hypothèse retenue : l'Archéen formait un seul noyau continental, fragmenté en microcontinents déplacés par la tectonique des plaques ; des matériaux protérozoïques se sont déposés dans les océans entre eux, puis le rassemblement les a coincés en chaînes de montagnes, formant un nouveau continent.",
+      "Ces anciennes chaînes sont riches en ressources. La Fosse du Labrador renferme d'énormes réserves de minerai de fer (lac Bloom, mont Wright, Fire Lake). La Fosse de l'Ungava, au nord du 61e parallèle, contient du nickel, du cuivre et des éléments du groupe du platine (EGP : platine, palladium) : mines Raglan et Nunavik Nickel."
+    ],
+    cle: { label: "Les fosses", html: "orogènes <strong>paléoprotérozoïques</strong> (<strong>2,1–1,8 Ga</strong>) · noyau archéen <strong>fragmenté</strong>, sédiments entre les microcontinents, puis <strong>coincés</strong> au rassemblement (Columbia) · <strong>Fosse du Labrador</strong> : <strong>fer</strong> · <strong>Fosse de l'Ungava</strong> : <strong>Ni-Cu-EGP</strong> (Raglan)" }
+  },
+  {
+    titre: "La Province de Grenville",
+    anim: { ratio: 0.55, alt: "Une chaîne aussi haute que l'Himalaya s'érode pendant des centaines de millions d'années ; il n'en reste que les racines, des roches très métamorphisées et des massifs intrusifs, qui forment les Laurentides", draw(ctx, t, w, h) {
+      const u = cyc(t, 12), g = h * 0.62, er = ease(seg(u, 0.15, 0.8));
+      D.rect(ctx, 0, g, w, h - g, C.hydrate + "88", C.ink, 1);
+      for (let i = 0; i < 7; i++) D.line(ctx, range(0, 1, 20).map(s => [s * w, g + 10 + i * 8 + Math.sin(s * 14 + i) * 4]), C.ink, 0.8);
+      D.circle(ctx, w * 0.3, g + 30, 18, C.rebar + "99", C.ink, 1); D.circle(ctx, w * 0.7, g + 34, 14, C.rebar + "99", C.ink, 1);
+      const top = (1 - er) * h * 0.5;
+      D.poly(ctx, [[w * 0.05, g], [w * 0.3, g - top * 0.7 - 6], [w * 0.5, g - top - 6], [w * 0.72, g - top * 0.8 - 6], [w * 0.95, g]], C.stone, C.ink, 1.2);
+      D.text(ctx, er < 0.5 ? "chaîne ≈ Himalaya (1,3 Ga à ≈ 1 Ga)" : "érosion : il ne reste que les racines", w / 2, h * 0.08, { align: "center", size: 11, color: C.ink, weight: 600 });
+      D.text(ctx, "fort métamorphisme · massifs intrusifs · Fe-Ti", w * 0.97, h * 0.96, { align: "right", size: 10, color: C.alert });
+    }},
+    texte: [
+      "La Province de Grenville est le reste d'une chaîne de montagnes aussi haute que l'Himalaya, formée au Mésoprotérozoïque (environ 1,3 Ga à 1 Ga ; la diapo dit jusqu'à 900 Ma). Il n'en reste que les racines, mises à nu par l'érosion : des roches de fort métamorphisme (gneiss) avec de grands massifs intrusifs, sur une bande de 300 à 600 km de large. Ce sont les Laurentides.",
+      "On y exploite des pierres ornementales et du minerai de fer et de titane. Quand l'orogenèse de Grenville s'est terminée, le Bouclier canadien était complet. Cette collision correspond à l'assemblage du mégacontinent Rodinia, vers 1 Ga : la chaîne de Grenville sera ensuite le lieu où Rodinia se déchirera pour ouvrir l'océan Iapetus."
+    ],
+    cle: { label: "Grenville", html: "<strong>1,3 Ga à ≈ 1 Ga</strong> (Mésoprotérozoïque) · <strong>racines</strong> d'une chaîne ≈ <strong>Himalaya</strong> · roches de <strong>fort métamorphisme</strong> + grands <strong>massifs intrusifs</strong> · pierres ornementales, <strong>fer et titane</strong> · complète le Bouclier canadien · assemblage de <strong>Rodinia</strong>" }
+  }
+  ]
+});
+
+/* ===================== Sujet 33 — De Rodinia aux Appalaches (module 11) ===================== */
+MODULES.push({
+  id: "appalaches",
+  partie: "m11",
+  titre: "De Rodinia aux Appalaches",
+  resume: "La séquence d'événements qui mène de Rodinia aux Appalaches : l'ouverture de l'océan Iapetus, les Basses-Terres du Saint-Laurent, les orogenèses taconienne et acadienne, puis la Pangée.",
+  sources: "diapos module 11 (la grande valse des continents, Basses-Terres, phases des Appalaches, « En bref ») · notes module 11 (figures 5.22 à 5.24, 5.27, 5.28)",
+  sections: [
+  {
+    titre: "Rodinia se fragmente : l'océan Iapetus s'ouvre",
+    anim: { ratio: 0.55, alt: "Rodinia se déchire le long de la chaîne de Grenville ; Laurentia et Baltica s'écartent et l'océan Iapetus s'ouvre entre elles, avec une dorsale au milieu ; des turbidites se déposent sur la plaine abyssale", draw(ctx, t, w, h) {
+      const u = cyc(t, 12), sea = h * 0.5, o = ease(seg(u, 0.1, 0.75)) * w * 0.3;
+      D.rect(ctx, 0, sea, w, h - sea, C.sea + "33");
+      D.poly(ctx, [[0, sea - 26], [w * 0.5 - o, sea - 26], [w * 0.5 - o + 10, sea + 24], [0, sea + 24]], C.sand, C.ink, 1.3);
+      D.poly(ctx, [[w, sea - 26], [w * 0.5 + o, sea - 26], [w * 0.5 + o - 10, sea + 24], [w, sea + 24]], C.sand, C.ink, 1.3);
+      D.text(ctx, "Laurentia", w * 0.04, sea - 32, { size: 11, color: C.ink, weight: 600 }); D.text(ctx, "Baltica", w * 0.96, sea - 32, { align: "right", size: 11, color: C.ink, weight: 600 });
+      if (o > 20) {
+        D.line(ctx, [[w * 0.5 - o + 10, sea + 24], [w * 0.5 + o - 10, sea + 24]], C.stone, 6);
+        D.poly(ctx, [[w * 0.48, sea + 22], [w * 0.5, sea + 6], [w * 0.52, sea + 22]], C.magma, C.ink, 1);
+        D.text(ctx, "océan Iapetus (jusqu'à ≈ 4 000 km)", w / 2, sea - 8, { align: "center", size: 10.5, color: C.ink, weight: 600 });
+        const tb = seg(u, 0.5, 0.9); if (tb > 0) D.rect(ctx, w * 0.5 - o + 10, sea + 14, (o - 20) * 0.6 * tb + 4, 8, C.clay, C.ink, 0.6);
+      }
+      D.text(ctx, u < 0.2 ? "Rodinia (≈ 1 000 Ma) se déchire au niveau de Grenville" : u < 0.55 ? "ouverture de Iapetus (650 Ma) · marge passive de Laurentia" : "turbidites sur la plaine abyssale (540 Ma)", w / 2, h * 0.1, { align: "center", size: 11, color: C.ink, weight: 600 });
+    }},
+    texte: [
+      "Vers 1 000 Ma, à la fin de l'orogenèse de Grenville, le mégacontinent Rodinia rassemble toutes les masses continentales. À la fin du Précambrien (Néoprotérozoïque), la chaleur accumulée sous Rodinia le soulève et crée des tensions au niveau de la chaîne de Grenville : un rift continental s'y développe. Rodinia se fragmente (vers 700 Ma) et l'océan Iapetus s'ouvre (650 Ma) entre Laurentia et Baltica, grâce à une dorsale médio-océanique et au « tapis roulant » des fonds océaniques.",
+      "Laurentia correspond aux masses précambriennes de l'Amérique du Nord, moins la Floride, plus le Groenland et l'Écosse ; Baltica, à la Scandinavie, la Russie, la Pologne et au nord de l'Allemagne ; Siberia, au bouclier sibérien ; le reste de Rodinia forme Gondwana. Au Cambrien, la marge de Laurentia est passive : sables, boues et calcaires avec une faune abondante sur le plateau, et, au large, d'épaisses turbidites venues de l'érosion du Grenville (540 Ma). Iapetus atteint son ouverture maximale vers 510 Ma, environ 4 000 km.",
+      "Les roches sédimentaires des Appalaches près de Québec se sont formées dans la plaine abyssale de l'océan Iapetus il y a 540 Ma. On les date grâce à leurs fossiles : les graptolites (colonies d'animaux marins disparus) et les trilobites."
+    ],
+    cle: { label: "Retenir", html: "Rodinia (<strong>≈ 1 000 Ma</strong>, fin de Grenville) → <strong>rift</strong> au niveau du Grenville → ouverture de <strong>Iapetus</strong> (<strong>650 Ma</strong>) entre <strong>Laurentia</strong> et <strong>Baltica</strong> · marge <strong>passive</strong> au Cambrien · <strong>turbidites</strong> (540 Ma) · ouverture maximale <strong>510 Ma</strong> (≈ 4 000 km)" }
+  },
+  {
+    titre: "Les Basses-Terres du Saint-Laurent",
+    anim: { ratio: 0.55, alt: "Le continent s'enfonce et la mer monte : des couches de grès, de calcaire et de shale se déposent à plat sur le gneiss plissé du Grenville, en discordance", draw(ctx, t, w, h) {
+      const u = cyc(t, 12), base = h * 0.66;
+      D.rect(ctx, 0, base, w, h - base, C.hydrate + "88");
+      for (let i = 0; i < 5; i++) D.line(ctx, range(0, 1, 24).map(s => [s * w, base + 8 + i * 9 + Math.sin(s * 18 + i * 2) * 5]), C.ink, 0.8);
+      D.line(ctx, range(0, 1, 30).map(s => [s * w, base + Math.sin(s * 9) * 3]), C.alert, 2.5);
+      const lay = [["grès (sable)", C.sand], ["calcaire", C.line], ["shale (argile)", C.stone], ["calcaire", C.line]];
+      const n = Math.min(4, Math.floor(seg(u, 0.1, 0.8) * 4.99));
+      for (let i = 0; i < n; i++) { D.rect(ctx, 0, base - (i + 1) * 18, w, 18, lay[i][1], C.ink, 0.6); D.text(ctx, lay[i][0], w * 0.03, base - i * 18 - 5, { size: 10, color: C.ink }); }
+      D.rect(ctx, 0, h * 0.1, w, base - n * 18 - h * 0.1, C.sea + "44");
+      D.text(ctx, "discordance sur le gneiss du Grenville", w * 0.97, base + 26, { align: "right", size: 10.5, color: C.alert, weight: 600 });
+      D.text(ctx, "500 à 445 Ma : le continent s'enfonce, la mer monte", w / 2, h * 0.07, { align: "center", size: 11, color: C.ink, weight: 600 });
+    }},
+    texte: [
+      "De 500 à 445 Ma, le continent s'enfonce et la mer de l'océan Iapetus monte sur le bord de Laurentia. Il s'y dépose une séquence sédimentaire de grès (sable), de calcaires et de shale (argile) : les Basses-Terres du Saint-Laurent, ou Plate-forme du Saint-Laurent (Cambrien à Dévonien dans l'ensemble). Ces couches reposent en discordance sur le gneiss du Grenville, vieux d'un milliard d'années : on le voit sur la rivière Montmorency, en amont des chutes.",
+      "Ces roches sont restées pratiquement non déformées : c'est l'autochtone, le bloc stable à côté de la chaîne des Appalaches. Avant leur érosion, elles couvraient sans doute tout le sud-est du Grenville ; il en reste des lambeaux sur la rive nord, au Saguenay–Lac-Saint-Jean, à Anticosti (Ordovicien et Silurien) et aux îles Mingan (Ordovicien)."
+    ],
+    cle: { label: "Les Basses-Terres", html: "<strong>500 à 445 Ma</strong> · le continent s'enfonce, la mer (Iapetus) monte · <strong>grès, calcaires, shale</strong> · en <strong>discordance</strong> sur le gneiss du <strong>Grenville</strong> (Montmorency) · <strong>non déformées</strong> = l'<strong>autochtone</strong>" }
+  },
+  {
+    titre: "1re phase des Appalaches : l'orogenèse taconienne",
+    anim: { ratio: 0.55, alt: "Au début de l'Ordovicien, une zone de subduction et un arc volcanique se forment au large de Laurentia ; l'arc entre en collision avec la marge et forme une chaîne immature, charriée sur la plate-forme par la faille Logan", draw(ctx, t, w, h) {
+      const u = cyc(t, 12), sea = h * 0.5, k = ease(seg(u, 0.35, 0.8)), ax = w * 0.78 - k * w * 0.3;
+      D.rect(ctx, 0, sea, w, h - sea, C.sea + "33");
+      D.poly(ctx, [[0, sea - 24], [w * 0.38, sea - 24], [w * 0.42, sea + 24], [0, sea + 24]], C.sand, C.ink, 1.2);
+      D.text(ctx, "Laurentia (plate-forme)", w * 0.03, sea - 30, { size: 10.5, color: C.ink, weight: 600 });
+      D.line(ctx, [[w, sea + 28], [w * 0.5, sea + 28], [w * 0.44, sea + 28 + h * 0.36]], C.stone, 7);
+      D.poly(ctx, [[ax - 36, sea + 22], [ax - 10, sea - 26], [ax + 10, sea - 26], [ax + 36, sea + 22]], C.magma + "aa", C.ink, 1.2);
+      D.text(ctx, "arc volcanique insulaire", ax, sea - 34, { align: "center", size: 10.5, color: C.ink });
+      if (k > 0.95) { D.poly(ctx, [[w * 0.3, sea - 24], [w * 0.42, sea - 60], [w * 0.52, sea - 24]], C.clay, C.ink, 1.2); D.line(ctx, [[w * 0.26, sea - 22], [w * 0.55, sea + 20]], C.alert, 2, [6, 4]); D.text(ctx, "faille Logan", w * 0.24, sea + 4, { align: "right", size: 10, color: C.alert, weight: 600 }); }
+      D.text(ctx, u < 0.35 ? "début de l'Ordovicien : la marge passive devient active (500 Ma)" : u < 0.8 ? "Iapetus se ferme : l'arc approche" : "collision (≈ 450–440 Ma) : chaîne immature", w / 2, h * 0.08, { align: "center", size: 11, color: C.ink, weight: 600 });
+    }},
+    texte: [
+      "Au début de l'Ordovicien, le mouvement s'inverse : Iapetus commence à se fermer. La croûte océanique s'enfonce au large de Laurentia : une zone de subduction et un prisme d'accrétion se forment, avec un arc volcanique insulaire (vers 500 Ma), dont il reste des vestiges dans les Appalaches du Québec et de Terre-Neuve. La marge continentale passive est devenue active : l'océan est passé du type Atlantique (en ouverture) au type Pacifique (en fermeture).",
+      "À la fin de l'Ordovicien (440 Ma selon la diapo « En bref », vers 450 Ma dans les notes), l'arc insulaire entre en collision avec la marge de Laurentia : collision de lithosphère océanique contre lithosphère continentale, avec obduction d'une partie de la lithosphère océanique. Il en sort une chaîne immature, peu élevée, la chaîne taconienne : la première phase des Appalaches. Elle est charriée sur la plate-forme du Saint-Laurent par une grande faille à faible inclinaison, la faille Logan.",
+      "Une nouvelle marge active se développe ensuite, avec une subduction qui plonge dans l'autre direction. La chaîne taconienne est si basse qu'une partie de la plate-forme (Mingan-Anticosti) continue à se construire en mer peu profonde ; la région de Montréal-Québec, elle, est au-dessus du niveau marin."
+    ],
+    cle: { label: "La taconienne", html: "Ordovicien : <strong>marge passive → active</strong>, subduction et <strong>arc insulaire</strong> (500 Ma) · fin de l'Ordovicien (<strong>≈ 440–450 Ma</strong>) : collision <strong>Laurentia–arc insulaire</strong> → chaîne <strong>immature</strong>, obduction · charriée sur la plate-forme par la <strong>faille Logan</strong>" }
+  },
+  {
+    titre: "2e phase : l'orogenèse acadienne, puis la Pangée",
+    anim: { ratio: 0.55, alt: "Le microcontinent Avalonia, détaché de Gondwana, entre en collision avec Laurentia : la chaîne acadienne se superpose à la chaîne taconienne ; puis Gondwana arrive et la Pangée est formée", draw(ctx, t, w, h) {
+      const u = cyc(t, 14), sea = h * 0.5, a = ease(seg(u, 0.05, 0.45)), g = ease(seg(u, 0.55, 0.9));
+      D.rect(ctx, 0, sea, w, h - sea, C.sea + "33");
+      D.poly(ctx, [[0, sea - 24], [w * 0.4, sea - 24], [w * 0.42, sea + 24], [0, sea + 24]], C.sand, C.ink, 1.2);
+      D.poly(ctx, [[w * 0.25, sea - 24], [w * 0.33, sea - 52], [w * 0.4, sea - 24]], C.clay, C.ink, 1);
+      const ax = w * 0.75 - a * w * 0.31;
+      D.rect(ctx, ax, sea - 20, w * 0.12, 40, C.veg + "99", C.ink, 1.2); D.text(ctx, "Avalonia", ax + w * 0.06, sea + 4, { align: "center", size: 10, color: C.ink, weight: 600 });
+      if (a > 0.95) D.poly(ctx, [[w * 0.34, sea - 24], [w * 0.44, sea - 70 - g * 10], [w * 0.56, sea - 20]], C.rebar + "99", C.ink, 1.2);
+      const gx = w * 1.02 - g * w * 0.44;
+      D.rect(ctx, gx, sea - 24, w * 0.45, 48, C.stone + "cc", C.ink, 1.2); D.text(ctx, "Gondwana", gx + 10, sea + 4, { size: 10.5, color: C.ink, weight: 600 });
+      D.text(ctx, a < 0.95 ? "Silurien : Avalonia approche, barrière récifale en Gaspésie" : g < 0.9 ? "≈ 410 Ma : chaîne acadienne (sur la taconienne) · Rhéique se ferme" : "≈ 310–300 Ma : la Pangée est née", w / 2, h * 0.08, { align: "center", size: 11, color: C.ink, weight: 600 });
+    }},
+    texte: [
+      "Au Silurien, une petite masse détachée de Gondwana, le microcontinent Avalonia (du nom de la péninsule d'Avalon, à Terre-Neuve), migre vers le nord. Entre la jeune chaîne taconienne et Avalonia, Iapetus reçoit les sédiments de l'érosion. Le Québec est alors vers 25° sud : en Gaspésie se développe une barrière récifale de près de 1 000 km, exhumée plus tard par l'orogenèse (baie des Chaleurs, nord de Murdochville, sud de Rimouski, Cantons-de-l'Est).",
+      "Vers 410 Ma (diapo « En bref » ; de 420 à 380 Ma dans les notes), Laurentia entre en collision avec Avalonia : la chaîne acadienne, deuxième phase des Appalaches, se superpose à la chaîne taconienne. Au nord, la collision Laurentia–Baltica forme les Calédonides (Grande-Bretagne, Scandinavie). L'océan Rhéïque, entre ce nouveau continent et Gondwana, se referme à son tour. Vers 310 Ma, la collision avec Gondwana termine les Appalaches (et forme les Mauritanides, en Afrique du Nord) : la Pangée est née, complète vers 300 Ma.",
+      "Au Dévonien (375 Ma), des calcaires riches en fossiles se déposent. La collision du nouveau grand continent avec Siberia forme l'Oural, en Russie. Les Appalaches et les Mauritanides se trouvent alors au milieu de la Pangée."
+    ],
+    cle: { label: "L'acadienne et la Pangée", html: "Silurien : <strong>barrière récifale</strong> de Gaspésie (≈ 1 000 km, Québec à 25° S) · <strong>≈ 410 Ma</strong> : collision <strong>Laurentia–Avalonia</strong> → chaîne <strong>acadienne</strong> superposée à la taconienne · océan <strong>Rhéïque</strong> se ferme · <strong>≈ 310 Ma</strong> : collision avec <strong>Gondwana</strong>, phase finale → <strong>Pangée</strong>" }
+  },
+  {
+    titre: "La séquence en bref et les trois ensembles des Appalaches",
+    anim: { ratio: 0.7, alt: "Coupe à la hauteur de Québec : le gneiss du Grenville, les couches plates de la plate-forme, puis les Appalaches très plissées charriées par la faille Logan, en trois ensembles de moins en moins déformés", draw(ctx, t, w, h) {
+      const u = cyc(t, 12), g = h * 0.8;
+      D.rect(ctx, 0, g, w, h - g, C.hydrate + "88", C.ink, 0.8); D.text(ctx, "Grenville (1 Ga)", 8, g + 16, { size: 10, color: C.ink });
+      for (let i = 0; i < 3; i++) D.rect(ctx, 0, g - (i + 1) * 14, w * 0.4, 14, i % 2 ? C.line : C.sand, C.ink, 0.6);
+      D.text(ctx, "plate-forme : non déformée", w * 0.02, g - 50, { size: 10, color: C.ink, weight: 600 });
+      D.line(ctx, [[w * 0.36, g], [w * 0.98, g - h * 0.55]], C.alert, 2.5, [7, 4]);
+      D.text(ctx, "faille Logan", w * 0.58, g - h * 0.12, { size: 10, color: C.alert, weight: 600 });
+      const ens = [["Cambro-Ordovicien : très déformé", C.clay, 3], ["Siluro-Dévonien : moins déformé", C.veg + "88", 1.6], ["Carbonifère : à peu près pas", C.rebar + "66", 0.2]];
+      ens.forEach(([lab, c, amp], i) => {
+        if (u < i * 0.25) return;
+        const y = g - h * (0.25 + i * 0.17);
+        D.poly(ctx, range(0, 1, 16).map(s => [w * (0.45 + 0.55 * s), y + Math.sin(s * 20) * amp * 3]).concat([[w, y + 24], [w * 0.45, y + 24]]), c, C.ink, 0.8);
+        D.text(ctx, lab, w * 0.98, y + 18, { align: "right", size: 10, color: C.ink, weight: 600 });
+      });
+    }},
+    texte: [
+      "La séquence du prof (« En bref ») : 1) formation de la Province de Grenville, 1 000 Ma (Rodinia) ; 2) ouverture de l'océan Iapetus, 650 Ma ; 3) dépôt des turbidites du plancher océanique, 540 Ma ; 4) ouverture maximale de Iapetus, 510 Ma ; 5) arc insulaire au large de Laurentia, 500 Ma ; 6) dépôt des Basses-Terres, 500 à 445 Ma ; 7) collision Laurentia–arc insulaire, orogenèse taconienne, 440 Ma ; 8) collision Laurentia–Avalonia, 410 Ma ; 9) Pangée et phase finale des Appalaches, 310 Ma.",
+      "Les Appalaches comptent trois ensembles séparés par des discordances angulaires : le Cambro-Ordovicien, très plissé et faillé (anciens dépôts d'un bassin océanique, rive sud de Québec à Cap-des-Rosiers) ; le Siluro-Dévonien, moins déformé (cœur de la Gaspésie, Cantons-de-l'Est) ; le Carbonifère, à peu près pas déformé, déposé en milieu terrestre (couches rouges de Percé et de la baie des Chaleurs).",
+      "Une histoire farfelue ? Elle repose sur le paléomagnétisme, les dépôts glaciaires ordoviciens du Maroc (alors au pôle Sud), les récifs siluriens de Gaspésie et les lambeaux de croûte océanique dans les chaînes. On n'a pu proposer une histoire plausible de cette chaîne, étudiée depuis 200 ans, qu'une fois la tectonique des plaques comprise."
+    ],
+    cle: { label: "De Rodinia aux Appalaches", html: "<strong>Grenville / Rodinia</strong> 1 000 Ma → ouverture de <strong>Iapetus</strong> 650 → <strong>turbidites</strong> 540 → ouverture max 510 → <strong>arc insulaire</strong> 500 → <strong>Basses-Terres</strong> 500–445 → <strong>taconienne</strong> 440 → <strong>acadienne</strong> (Avalonia) 410 → <strong>Pangée</strong> 310 Ma" },
+    widget: box => etapesWidget(box, {
+      titre: "Rejoue la séquence du prof",
+      label: "Étape",
+      etapes: [
+        { court: "1 000 Ma", texte: "Formation de la Province de Grenville : assemblage de Rodinia." },
+        { court: "650 Ma", texte: "Rift au niveau du Grenville : ouverture de l'océan Iapetus entre Laurentia et Baltica." },
+        { court: "540 Ma", texte: "Dépôt des sédiments du plancher océanique (turbidites) ; marge passive de Laurentia." },
+        { court: "510 Ma", texte: "Ouverture maximale de Iapetus (≈ 4 000 km)." },
+        { court: "500 Ma", texte: "Subduction et arc insulaire au large de Laurentia : la marge devient active." },
+        { court: "500–445 Ma", texte: "Dépôt des Basses-Terres du Saint-Laurent (grès, calcaires, shale)." },
+        { court: "440 Ma", texte: "Collision Laurentia–arc insulaire : orogenèse taconienne, 1re phase des Appalaches ; faille Logan." },
+        { court: "410 Ma", texte: "Collision Laurentia–Avalonia : orogenèse acadienne, 2e phase des Appalaches." },
+        { court: "310 Ma", texte: "Collision avec Gondwana : phase finale des Appalaches, la Pangée est née." }
+      ]
+    })
+  }
+  ]
+});
+
+/* ===================== Sujet 34 — Après les Appalaches (module 11) ===================== */
+MODULES.push({
+  id: "apres-appalaches",
+  partie: "m11",
+  titre: "Après les Appalaches : dinosaures, Montérégiennes, impacts et séismes",
+  resume: "Le démantèlement de la Pangée, la question des dinosaures au Québec, la formation des Montérégiennes, les astroblèmes, la sismicité de l'est du Canada, puis le Quaternaire et l'avenir de la Terre.",
+  sources: "diapos module 11 (démantèlement de la Pangée, l'après-Appalaches, Montérégiennes, impacts, sismicité, Quaternaire, « Et après… ») · notes module 11 (figures 5.25, 5.29 à 5.34, fiche 5.4)",
+  sections: [
+  {
+    titre: "Le démantèlement de la Pangée",
+    anim: { ratio: 0.65, alt: "La Pangée se fend vers 200 Ma dans la chaîne des Mauritanides ; l'Atlantique s'ouvre, et des morceaux de la chaîne restent accrochés à l'Amérique du Nord", draw(ctx, t, w, h) {
+      const u = cyc(t, 12), o = ease(seg(u, 0.15, 0.85)) * w * 0.22, sea = h * 0.56;
+      D.rect(ctx, 0, h * 0.15, w, h * 0.85, C.sea + "33");
+      D.poly(ctx, [[w * 0.05, sea - 60], [w * 0.5 - o, sea - 60], [w * 0.47 - o, sea + 60], [w * 0.05, sea + 60]], C.sand, C.ink, 1.3);
+      D.poly(ctx, [[w * 0.95, sea - 60], [w * 0.5 + o, sea - 60], [w * 0.47 + o, sea + 60], [w * 0.95, sea + 60]], C.sand, C.ink, 1.3);
+      D.rect(ctx, w * 0.45 - o, sea - 10, 14, 34, C.clay, C.ink, 1); D.rect(ctx, w * 0.5 + o, sea - 30, 14, 40, C.clay, C.ink, 1);
+      D.text(ctx, "Amérique du Nord", w * 0.09, sea - 40, { size: 10.5, color: C.ink, weight: 600 }); D.text(ctx, "Afrique (Maroc)", w * 0.91, sea - 40, { align: "right", size: 10.5, color: C.ink, weight: 600 });
+      if (o > 20) { D.line(ctx, [[w * 0.485, sea - 60], [w * 0.47, sea + 60]], C.magma, 2, [5, 4]); D.text(ctx, "Atlantique", w * 0.48, sea + 76, { align: "center", size: 10.5, color: C.ink }); }
+      D.text(ctx, "≈ 200 Ma : rupture dans les Mauritanides", w / 2, h * 0.07, { align: "center", size: 11, color: C.ink, weight: 600 });
+      D.text(ctx, "des morceaux restent en Floride et en Nouvelle-Écosse", w / 2, h * 0.15, { align: "center", size: 10, color: C.muted });
+    }},
+    texte: [
+      "La Pangée reste stable de 300 à 200 Ma environ. Vers 200 Ma (limite Trias–Jurassique), elle commence à se morceler : des rifts, puis des mers linéaires, séparent l'Amérique du Nord et du Sud, l'Afrique, l'Antarctique, l'Inde et l'Australie. La rupture entre l'Afrique et l'Amérique se fait dans la chaîne des Mauritanides : une partie est restée du côté nord-américain (la Floride, la moitié sud de la Nouvelle-Écosse), l'autre au Maroc.",
+      "En bref : il a fallu quelque 300 Ma pour disperser les fragments de Rodinia et les regrouper sous la forme de la Pangée ; depuis 200 Ma, la Pangée se disperse pour donner les continents actuels, et ce n'est pas fini. Pendant cette migration naissent les chaînes « modernes » : la Cordillère nord-américaine et les Andes (marge active à l'ouest), les Pyrénées, le système alpin et l'Atlas (fermeture de la Téthys), et l'Himalaya (l'Inde emboutit l'Asie il y a environ 10 Ma)."
+    ],
+    cle: { label: "Retenir", html: "Pangée stable <strong>300–200 Ma</strong> · fragmentation dès <strong>≈ 200 Ma</strong> (Trias–Jurassique), rupture dans les <strong>Mauritanides</strong> (Floride, sud de la Nouvelle-Écosse) · ≈ 300 Ma de Rodinia à la Pangée · chaînes modernes : Cordillère, Andes, Pyrénées, Alpes, Atlas, Himalaya" }
+  },
+  {
+    titre: "Y a-t-il déjà eu des dinosaures au Québec ?",
+    anim: { ratio: 0.55, alt: "Après les Appalaches, le Québec reste hors de l'eau : rien ne se dépose ; les rares couches mésozoïques sont ensuite rabotées par les glaciers, et avec elles les fossiles éventuels", draw(ctx, t, w, h) {
+      const u = cyc(t, 12), g = h * 0.62;
+      D.rect(ctx, 0, g, w, h - g, C.stone + "88", C.ink, 0.8);
+      D.text(ctx, "socle paléozoïque et précambrien", 8, h * 0.94, { size: 10, color: C.ink });
+      const layer = 1 - ease(seg(u, 0.4, 0.8));
+      if (layer > 0.02) { D.rect(ctx, 0, g - 26 * layer, w, 26 * layer, C.sand, C.ink, 0.8); if (layer > 0.6) D.text(ctx, "couches mésozoïques ? (dinosaures ?)", w / 2, g - 9, { align: "center", size: 10, color: C.ink }); }
+      if (u > 0.35) { const gx = -w * 0.6 + ease(seg(u, 0.35, 0.85)) * w * 1.5; D.poly(ctx, [[gx, g - 30], [gx + w * 0.6, g - 70], [gx + w * 0.6, g], [gx, g]], C.ice, C.ink, 1.2); D.text(ctx, "glaciers du Pléistocène", gx + w * 0.3, g - 40, { align: "center", size: 10.5, color: C.ink, weight: 600 }); }
+      D.text(ctx, u > 0.85 ? "les archives ont disparu : on ne le sait pas" : "Mésozoïque : le Québec est au-dessus du niveau marin", w / 2, h * 0.1, { align: "center", size: 11, color: u > 0.85 ? C.alert : C.ink, weight: 600 });
+    }},
+    texte: [
+      "La réponse du prof : on ne le sait pas, les archives ont disparu. Après la formation des Appalaches (Dévonien moyen), le territoire du Québec est une masse continentale au-dessus du niveau marin : il s'érode plutôt que de recevoir des sédiments. Et si des séries sédimentaires s'y sont formées au Mésozoïque (l'ère des dinosaures), elles ont été détruites par le décapage des glaciers du Pléistocène (depuis 2 Ma).",
+      "L'histoire géologique mésozoïque du Québec est donc mal connue. Il en reste seulement quelques lambeaux aux Îles-de-la-Madeleine, sans fossiles. Les dinosaures ont pu marcher sur le Québec, mais aucune roche de cet âge ne l'a enregistré : c'est un bel exemple de biais du registre fossile."
+    ],
+    cle: { label: "Des dinosaures au Québec ?", html: "<strong>On ne le sait pas</strong> : après les Appalaches, territoire <strong>au-dessus du niveau marin</strong> (érosion, pas de dépôt) · séries mésozoïques éventuelles <strong>rabotées par les glaciers</strong> du Pléistocène · quelques restes aux <strong>Îles-de-la-Madeleine</strong>, sans fossiles" }
+  },
+  {
+    titre: "La formation des Montérégiennes",
+    anim: { ratio: 0.55, alt: "La plaque nord-américaine glisse vers l'ouest au-dessus d'un point chaud fixe ; chaque pulsation du point chaud injecte une intrusion dans la croûte, ce qui laisse un alignement de collines, puis les monts sous-marins de la Nouvelle-Angleterre", draw(ctx, t, w, h) {
+      const u = cyc(t, 14), top = h * 0.3, base = h * 0.62, sh = u * w * 0.5;
+      D.rect(ctx, 0, top, w, base - top, C.sand + "cc", C.ink, 1);
+      D.rect(ctx, 0, base, w, h - base, C.magma + "33");
+      D.text(ctx, "plaque nord-américaine → vers l'ouest", w * 0.03, top - 8, { size: 10.5, color: C.ink, weight: 600 });
+      const px = w * 0.72;
+      D.poly(ctx, [[px - 22, h], [px - 8, base], [px + 8, base], [px + 22, h]], C.magma + "aa");
+      D.text(ctx, "point chaud fixe", px, h * 0.96, { align: "center", size: 10, color: C.ink });
+      for (let i = 0; i < 6; i++) {
+        const born = i * 0.16; if (u < born) continue;
+        const x = px - (u - born) * w * 0.5;
+        if (x < 0) continue;
+        D.poly(ctx, [[x - 14, base], [x - 10, top + 8], [x - 4, top - 14], [x + 4, top - 14], [x + 10, top + 8], [x + 14, base]], C.rebar + "aa", C.ink, 1);
+      }
+      D.text(ctx, "Montérégiennes : 140 à 99 Ma (Crétacé)", w * 0.97, h * 0.08, { align: "right", size: 10.5, color: C.alert, weight: 600 });
+    }},
+    texte: [
+      "Les Montérégiennes (le mont Royal, par exemple) sont des roches ignées intrusives du Crétacé, mises en place entre 140 et 99 Ma (de 140 à 97 Ma selon les notes) dans les couches sédimentaires de la Plate-forme du Saint-Laurent et des Appalaches. Ce sont des magmas qui se sont figés en profondeur dans la croûte continentale ; l'érosion des couches plus tendres autour les a fait ressortir en collines.",
+      "Leur cause : un point chaud stationnaire sous la plaque nord-américaine, qui a fonctionné périodiquement pendant que la plaque se déplaçait vers l'ouest. D'où leur alignement. Le point chaud a continué son activité plus loin : le chaînon de la Nouvelle-Angleterre (des monts sous-marins dans l'Atlantique) en est le prolongement vers le sud-est, avec des âges plus jeunes (≈ 83 Ma) formés sur la croûte océanique."
+    ],
+    cle: { label: "Les Montérégiennes", html: "<strong>intrusions</strong> (roches ignées intrusives) du <strong>Crétacé</strong>, <strong>140–99 Ma</strong> · dans la Plate-forme du Saint-Laurent et les Appalaches · plaque nord-américaine qui se déplace vers l'<strong>ouest</strong> au-dessus d'un <strong>point chaud stationnaire</strong> → <strong>alignement</strong> · prolongement : chaînon de la <strong>Nouvelle-Angleterre</strong> (≈ 83 Ma)" }
+  },
+  {
+    titre: "Les astroblèmes du Québec",
+    anim: { ratio: 0.55, alt: "Une météorite frappe la croûte ; l'onde de choc creuse un cratère, la croûte rebondit et forme une remontée centrale entourée d'une dépression annulaire ; des impactites remplissent le fond", draw(ctx, t, w, h) {
+      const u = cyc(t, 10), g = h * 0.55, k = seg(u, 0.25, 0.6), r = ease(seg(u, 0.6, 0.95));
+      D.rect(ctx, 0, g, w, h - g, C.stone + "88");
+      if (u < 0.25) { const p = seg(u, 0, 0.25); D.circle(ctx, w * 0.5 + (1 - p) * w * 0.4, g - (1 - p) * g * 0.9, 9, C.ink); D.line(ctx, [[w * 0.5 + (1 - p) * w * 0.4 + 8, g - (1 - p) * g * 0.9 - 8], [w * 0.5 + (1 - p) * w * 0.4 + 40, g - (1 - p) * g * 0.9 - 40]], C.alert, 3); }
+      else {
+        const R = w * 0.18 * ease(k);
+        D.poly(ctx, range(0, 1, 30).map(s => [w * 0.5 + (s - 0.5) * 2 * R * 1.6, g + Math.sin(s * Math.PI) * R * 0.45 - r * Math.exp(-Math.pow((s - 0.5) * 8, 2)) * R * 0.35]), C.bg, C.ink, 1.2);
+        if (r > 0.3) { D.text(ctx, "remontée centrale", w * 0.5, g - 10, { align: "center", size: 10, color: C.ink }); D.text(ctx, "dépression annulaire", w * 0.5 + R * 1.2, g + R * 0.5 + 14, { align: "center", size: 10, color: C.muted }); }
+        for (let i = 0; i < 10 * (1 - r); i++) D.circle(ctx, w * 0.5 + Math.cos(i) * R * (1.2 + k), g - Math.abs(Math.sin(i * 3)) * R * k, 3, C.clay);
+      }
+      D.text(ctx, "10 à 15 km/s : onde de compression, puis de décompression", w / 2, h * 0.08, { align: "center", size: 10.5, color: C.ink, weight: 600 });
+    }},
+    texte: [
+      "Les plus grandes météorites (de plusieurs centaines à quelques milliers de mètres) frappent le sol à 10 à 15 km/s et se vaporisent. L'onde de choc comprime la croûte, puis une onde de décompression projette une énorme quantité de matériel ; une partie retombe pendant que la croûte se réajuste. Il en reste un astroblème : un cratère bien plus grand que la météorite, une dépression annulaire et des impactites (roches déformées, bréchifiées ou fondues, avec des minéraux de très haute pression). Forme et impactites permettent de reconnaître un impact.",
+      "La croûte du Québec, parmi les plus vieilles du monde, garde bien ces cicatrices. Manicouagan (214 Ma, fin du Trias), « l'œil du Québec », est la 5e plus grande structure d'impact sur Terre : un graben annulaire d'environ 75 km, pour une météorite d'environ 5 km. Charlevoix (≈ 450 Ma, Ordovicien) : dépression centrale de 15 km, dépression annulaire de 45 km, remontée centrale au mont des Éboulements, météorite d'environ 2 km.",
+      "Les autres : le cratère des Pingualuit (Nouveau-Québec), l'un des mieux préservés au monde, profond de 252 m (la diapo indique 1,6 Ma et « 34 km », sans doute 3,4 km de diamètre) ; Corossol, découvert par un levé bathymétrique dans le fleuve, le plus jeune (12 000 ans) ; Uhackatik (≈ 390 Ma, Dévonien, ≈ 25 km), repéré sur Google Maps en 2023-2024 par un astronome amateur. Les notes de cours datent une fois l'impact de Charlevoix à 350 Ma ; la diapo et la figure 5.34 disent 450 Ma."
+    ],
+    cle: { label: "Retenir", html: "astroblème = <strong>cratère</strong> + <strong>dépression annulaire</strong> + <strong>impactites</strong> · <strong>Manicouagan</strong> 214 Ma (≈ 75 km, 5e au monde) · <strong>Charlevoix</strong> ≈ <strong>450 Ma</strong> (15 et 45 km, météorite ≈ 2 km), croûte fracturée jusqu'à ≈ 12 km" }
+  },
+  {
+    titre: "Pourquoi la terre tremble dans l'est du Canada",
+    anim: { ratio: 0.6, alt: "Coupe sous le Saint-Laurent : les anciennes failles normales abruptes du paléorift de Iapetus traversent toute la croûte ; la faille Logan, plate et superficielle, n'est pas en cause ; la croûte remonte depuis la fonte des glaces et rejoue ces failles", draw(ctx, t, w, h) {
+      const u = cyc(t, 10), top = h * 0.22, bot = h * 0.9, up = Math.sin(u * Math.PI * 2) * 3;
+      D.rect(ctx, 0, top + up, w, bot - top, C.hydrate + "66", C.ink, 0.8);
+      D.text(ctx, "Bouclier (Grenville)", 8, top + 16 + up, { size: 10, color: C.ink });
+      D.rect(ctx, w * 0.3, top - 14 + up, w * 0.25, 14, C.sea + "aa"); D.text(ctx, "Saint-Laurent", w * 0.425, top - 18 + up, { align: "center", size: 10, color: C.ink });
+      D.line(ctx, [[w * 0.55, top + up], [w * 0.98, top + 40 + up]], C.muted, 2, [6, 4]); D.text(ctx, "Logan : plate, superficielle", w * 0.97, top + 56 + up, { align: "right", size: 10, color: C.muted });
+      [[0.3, 0.22], [0.55, 0.47]].forEach(([a, b]) => D.line(ctx, [[w * a, top + up], [w * b, bot]], C.alert, 2.5));
+      D.text(ctx, "paléorift de Iapetus (≈ 600 Ma) : toute la croûte", w * 0.5, bot + 14, { align: "center", size: 10, color: C.alert, weight: 600 });
+      if (u % 0.5 < 0.15) { const y = top + (bot - top) * 0.5; D.circle(ctx, w * 0.4, y, 6 + (u % 0.5) * 120, null, C.alert, 1.5); }
+      D.arrow(ctx, w * 0.12, bot - 10, w * 0.12, top + 50, C.ink, 2);
+      D.text(ctx, "rebond postglaciaire", w * 0.14, top + 70, { size: 10, color: C.ink });
+      D.text(ctx, "~ 200 séismes par an à Charlevoix", w / 2, h * 0.06, { align: "center", size: 11, color: C.ink, weight: 600 });
+    }},
+    texte: [
+      "La plupart des séismes ont lieu aux frontières des plaques, mais l'est de l'Amérique du Nord connaît une sismicité intraplaque. Elle se concentre dans cinq zones : les Grands Bancs de Terre-Neuve, l'estuaire du Saint-Laurent, Charlevoix, la vallée de l'Outaouais et Niagara. Charlevoix est la plus active (environ 200 séismes par an). Les plus importants : Charlevoix 1663 (M ≈ 7 à 7,5), Grand Banc 1929 (7,2), Charlevoix-Kamouraska 1925 (6,2), Saguenay 1988 (5,9 à 6), Montréal 1732 (≈ 5,8 à 6).",
+      "Pourquoi ici ? L'explication du prof est une combinaison : 1) le rejeu des failles normales du paléorift de l'océan Iapetus, formées il y a environ 600 Ma : abruptes, elles traversent toute la croûte (profondeur et angle appropriés), et la croûte qui remonte depuis la fonte des glaces (rebond postglaciaire) les réactive ; 2) le rejeu des failles radiales et concentriques de l'impact de Charlevoix (≈ 450 Ma), qui a fracturé la croûte sur environ 12 km. L'impact explique une partie des séismes, pas tous.",
+      "Hypothèses écartées : la faille Logan, malgré la croyance populaire. Elle est superficielle et presque horizontale (faille de chevauchement), stabilisée depuis environ 400 Ma : si elle bougeait, il y aurait des séismes tout le long du Saint-Laurent jusqu'en Nouvelle-Angleterre, et aucun au nord. Le rift mésozoïque du Saint-Laurent (hypothèse de 1966) n'est pas démontré. Aucune hypothèse ne fait encore consensus ; les séismes de Charlevoix se produisent dans le Bouclier, entre la surface et 30 km, sous la ligne de Logan."
+    ],
+    cle: { label: "La sismicité de l'est", html: "sismicité <strong>intraplaque</strong> · Charlevoix ≈ 200 séismes/an (1663, M ≈ 7) · cause = <strong>combinaison</strong> : <strong>rejeu des failles normales du paléorift de Iapetus</strong> (≈ 600 Ma, toute la croûte), réactivées par le <strong>rebond postglaciaire</strong>, + <strong>failles radiales de l'impact de Charlevoix</strong> (≈ 450 Ma) · <strong>pas la faille Logan</strong> (superficielle, horizontale)" },
+    widget: box => triWidget(box, {
+      titre: "Hypothèse retenue ou écartée ?",
+      cats: ["Retenue", "Écartée"],
+      items: [
+        { nom: "Rejeu des failles normales du paléorift de Iapetus (≈ 600 Ma)", rep: "Retenue", pourquoi: "Failles abruptes qui traversent toute la croûte : profondeur et angle appropriés." },
+        { nom: "Failles radiales et concentriques de l'impact de Charlevoix (≈ 450 Ma)", rep: "Retenue", pourquoi: "Elles expliquent une partie des séismes, mais pas ceux hors de l'astroblème (Saguenay 1988)." },
+        { nom: "La faille Logan", rep: "Écartée", pourquoi: "Superficielle et presque horizontale ; stabilisée depuis ≈ 400 Ma." },
+        { nom: "Un rift mésozoïque du Saint-Laurent (1966)", rep: "Écartée", pourquoi: "Son existence n'est pas démontrée : les failles datent de l'ouverture de Iapetus." }
+      ]
+    })
+  },
+  {
+    titre: "Le Quaternaire et l'avenir de la Terre",
+    anim: { ratio: 0.5, alt: "Une frise vers le futur : rift est-africain et fermeture de la Méditerranée d'ici 50 Ma, Pangée Ultima dans 250 Ma, baisse du CO₂ vers 500 Ma, fin de l'oxygène vers 1 Ga, perte des océans, puis le Soleil en géante rouge dans 5 à 6 Ga", draw(ctx, t, w, h) {
+      const u = cyc(t, 14), y = h * 0.55, x0 = w * 0.05, x1 = w * 0.95;
+      const ev = [["50 Ma", "rift africain"], ["250 Ma", "Pangée Ultima"], ["500 Ma", "CO₂ ↓"], ["1 Ga", "fin de l'O₂"], ["1–3 Ga", "plus d'océans"], ["5–6 Ga", "géante rouge"]];
+      D.line(ctx, [[x0, y], [x1, y]], C.ink, 2);
+      ev.forEach(([a, lab], i) => {
+        const x = x0 + (i + 0.5) / ev.length * (x1 - x0);
+        if (u < i / ev.length * 0.9) return;
+        D.circle(ctx, x, y, 6, i === 5 ? C.alert : C.sea, C.ink, 1);
+        D.text(ctx, a, x, y - 14, { align: "center", size: 10.5, color: C.ink, weight: 600 });
+        D.text(ctx, lab, x, y + (i % 2 ? 44 : 24), { align: "center", size: 10, color: C.muted });
+      });
+      D.text(ctx, "Et après…", w / 2, h * 0.1, { align: "center", size: 11.5, color: C.ink, weight: 600 });
+    }},
+    texte: [
+      "Le Quaternaire (depuis environ 2 Ma) est marqué par quatre grandes glaciations du Pléistocène : une grande partie de l'Amérique du Nord est recouverte périodiquement par une calotte, avec des épisodes glaciaires et interglaciaires. Le dernier, le Wisconsinien, comptait quatre inlandsis, jusqu'à 5 000 m d'épaisseur sur la baie d'Hudson, et abaissait la mer de 135 m. Le Québec en garde surtout des dépôts glaciaires : moraines, dépôts fluvioglaciaires, glaciolacustres et glaciomarins (revoir le module 7).",
+      "Et après ? D'ici 1 à 50 Ma : ouverture du rift est-africain, fermeture de la Méditerranée, collision Australie–Asie du Sud-Est, glissement de la Californie le long de San Andreas, Atlantique qui s'élargit et Pacifique qui rétrécit. Dans 250 Ma : un nouveau supercontinent, la Pangée Ultima, très chaud (8 à 16 % de surface habitable pour les mammifères). Vers 500 Ma, le Soleil plus lumineux accélère l'altération des silicates (silicates + CO₂ → carbonates) : le CO₂ baisse et les plantes en manquent.",
+      "Vers 1 Ga (1,08 ± 0,14 Ga), l'oxygène tomberait sous 1 % de sa teneur actuelle : fin du monde oxygéné, retour à une atmosphère archéenne. De 1 à 3 Ga, un effet de serre humide ferait perdre l'eau : l'hydrogène s'échappe dans l'espace, la Terre évolue vers un état semblable à Vénus. Dans 5 à 6 Ga, le Soleil devient une géante rouge : Mercure et sans doute Vénus sont englouties, la surface de la Terre est fondue ou vaporisée."
+    ],
+    cle: { label: "Retenir", html: "<strong>Quaternaire</strong> : 4 glaciations du Pléistocène, <strong>Wisconsinien</strong> (5 000 m, mer −135 m) · futur : <strong>Pangée Ultima</strong> (250 Ma) · CO₂ ↓ (500 Ma) · fin de l'O₂ (≈ 1 Ga) · perte des océans (1–3 Ga) · <strong>géante rouge</strong> (5–6 Ga)" }
+  }
+  ]
+});
+
 /* ============================ Thème « planche » : décor générique ============================
    Page de dictionnaire ancien : en-tête à mots-guides, onglets du pouce (parties), tache d'aquarelle,
    vignettes encrées. Fonctionne sans rien d'autre ; un cours peut ajouter ses vignettes avec decor.js :
@@ -7418,9 +8332,39 @@ const DECOR = (() => {
       T("M100 22 C134 24 150 40 152 60 L148 118 C140 136 120 144 100 144 C80 144 60 136 52 118 L48 60 C50 40 66 24 100 22Z") +
       T("M86 54 L88 140 M114 54 L112 140 M48 60 C70 58 130 58 152 60", 1) +
       T("M52 74 L148 74 M52 86 L148 86 M52 98 L148 98 M54 110 L146 110 M58 122 L142 122", 1) +
-      rond(74, 44, 6, "ice") + rond(126, 44, 6, "ice")
+      rond(74, 44, 6, "ice") + rond(126, 44, 6, "ice"),
+    // un craton et sa quille
+    "premiers-continents": () =>
+      L("sand", "M30 60 L170 60 L170 76 L30 76Z", .8) + T("M30 60 L170 60 L170 76 L30 76Z") +
+      L("stone", "M60 76 L140 76 L124 146 L76 146Z", .6) + T("M60 76 L140 76 L124 146 L76 146Z") +
+      H("M66 90 L134 90 L122 140 L78 140Z") +
+      L("magma", "M10 150 L190 150 L190 160 L10 160Z", .35) + rond(100, 40, 8, "alert"),
+    // deux continents qui se rassemblent
+    "megacontinents": () =>
+      L("sea", "M14 80 C40 60 160 60 186 80 C160 104 40 104 14 80Z", .3) +
+      L("sand", "M30 60 C50 44 84 48 92 66 C96 84 80 104 54 102 C34 98 22 80 30 60Z", .85) + T("M30 60 C50 44 84 48 92 66 C96 84 80 104 54 102 C34 98 22 80 30 60Z") +
+      L("clay", "M108 62 C126 46 162 50 172 70 C178 92 156 108 132 102 C112 96 102 80 108 62Z", .85) + T("M108 62 C126 46 162 50 172 70 C178 92 156 108 132 102 C112 96 102 80 108 62Z") +
+      T("M60 128 L90 128 M84 122 L92 128 L84 134 M140 128 L110 128 M116 122 L108 128 L116 134", 1),
+    // une coupe nord-sud du Québec
+    "quebec-bouclier": () =>
+      L("clay", "M14 70 L74 70 L74 110 L14 110Z", .8) + L("hydrate", "M74 70 L124 70 L124 110 L74 110Z", .7) +
+      L("sand", "M124 80 L158 80 L158 110 L124 110Z", .8) + L("veg", "M158 110 L158 74 L172 58 L186 70 L186 110Z", .6) +
+      T("M14 70 L124 70 M124 80 L158 80 M14 110 L186 110 M74 70 L74 110 M124 70 L124 110 M158 74 L158 110 M158 74 L172 58 L186 70 L186 110") +
+      H("M80 76 L118 76 L118 104 L80 104Z"),
+    // des plis et une faille de chevauchement
+    "appalaches": () =>
+      L("sand", "M14 120 L186 120 L186 140 L14 140Z", .8) + T("M14 120 L186 120 L186 140 L14 140Z") +
+      L("clay", "M60 120 C76 70 96 70 110 100 C124 130 140 60 186 50 L186 120Z", .75) +
+      T("M60 120 C76 70 96 70 110 100 C124 130 140 60 186 50") + T("M76 120 C88 90 100 90 112 108 C124 126 146 80 186 70", 1) +
+      `<path class="v-l" style="fill:none;stroke:var(--alert);stroke-width:3;stroke-dasharray:6 4" d="M40 140 L186 36"/>`,
+    // une colline montérégienne au-dessus d'un point chaud
+    "apres-appalaches": () =>
+      L("sand", "M10 100 L190 100 L190 124 L10 124Z", .7) + T("M10 100 L190 100 M10 124 L190 124") +
+      L("rebar", "M70 100 C76 60 90 42 100 42 C112 42 124 60 130 100Z", .7) + T("M70 100 C76 60 90 42 100 42 C112 42 124 60 130 100") +
+      L("magma", "M88 160 L94 124 L106 124 L112 160Z", .7) + T("M88 160 L94 124 L106 124 L112 160", 1) +
+      T("M30 70 L50 70 M44 64 L30 70 L44 76", 1)
   };
-  const TEINTE = { "atome-mineral": "sea", "proprietes-mineraux": "sand", "classification-silicates": "sea", "formation-mineraux": "sea", "cycle-roches": "clay", "roches-ignees": "rebar", "magmatisme-volcans": "magma", "roches-sedimentaires": "sand", "roches-metamorphiques": "hydrate", "eaux-souterraines": "water", "hydrocarbures": "grain", "gites-metalliferes": "sand", "cours-eau": "sea", "glaciers": "ice", "champlain": "sea", "deserts-sols": "sand", "oceans-sel": "sea", "relief-littoral": "sea", "sedimentation-marine": "sand", "hydrothermal-circulation": "magma", "atmosphere-eau": "ice", "cycle-carbone": "stone", "cycles-o-n-p": "veg", "climat-passe": "ice", "rechauffement": "alert", "vie-fossiles": "sand", "origine-vie": "sea", "horloge-vie": "veg", "vie-complexe-extinctions": "stone" };
+  const TEINTE = { "atome-mineral": "sea", "proprietes-mineraux": "sand", "classification-silicates": "sea", "formation-mineraux": "sea", "cycle-roches": "clay", "roches-ignees": "rebar", "magmatisme-volcans": "magma", "roches-sedimentaires": "sand", "roches-metamorphiques": "hydrate", "eaux-souterraines": "water", "hydrocarbures": "grain", "gites-metalliferes": "sand", "cours-eau": "sea", "glaciers": "ice", "champlain": "sea", "deserts-sols": "sand", "oceans-sel": "sea", "relief-littoral": "sea", "sedimentation-marine": "sand", "hydrothermal-circulation": "magma", "atmosphere-eau": "ice", "cycle-carbone": "stone", "cycles-o-n-p": "veg", "climat-passe": "ice", "rechauffement": "alert", "vie-fossiles": "sand", "origine-vie": "sea", "horloge-vie": "veg", "vie-complexe-extinctions": "stone", "premiers-continents": "clay", "megacontinents": "sand", "quebec-bouclier": "hydrate", "appalaches": "clay", "apres-appalaches": "rebar" };
   const PAGE = { fiche: boussole, examen: marteau, quiz: loupe };
 
   // colonnes de dictionnaire en filigrane, géode, boussole, marteau, loupe et gemmes
