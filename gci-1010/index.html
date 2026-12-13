@@ -153,6 +153,15 @@ table.res th:first-child,table.res td:first-child{text-align:left}
 table.res th{font-weight:500;color:var(--muted)}
 table.res td.bad{color:var(--alert)}
 table.res td.ok{color:var(--sage)}
+table.synth{font:.86rem/1.45 var(--body)}
+table.synth th,table.synth td{text-align:left;white-space:normal;vertical-align:top;padding:8px 10px}
+table.synth td:first-child{font:600 .95rem var(--mono);color:var(--steel);white-space:nowrap}
+table.synth td:last-child{font-family:var(--mono);font-size:.8rem}
+table.synth tbody tr:nth-child(odd){background:color-mix(in srgb,var(--bg) 55%,transparent)}
+table.synth .ico-profil{display:inline-block;vertical-align:middle;margin-right:8px;color:var(--steel)}
+@media (max-width:600px){table.synth thead{display:none}table.synth,table.synth tbody,table.synth tr,table.synth td{display:block}
+  table.synth tr{padding:8px 4px;border-bottom:1px solid var(--line)}table.synth td{border:0;padding:3px 6px}table.synth td:first-child{white-space:normal}
+  table.synth td:not(:first-child)::before{content:attr(data-l) " : ";color:var(--muted);font:500 .72rem var(--mono)}}
 .btn{background:var(--bg);border:1px solid var(--line);border-radius:3px;padding:5px 12px;font-size:.82rem;color:var(--ink);cursor:pointer}
 .btn:hover{border-color:var(--steel)}
 .btn:disabled{opacity:.5;cursor:default}
@@ -310,6 +319,9 @@ details.plus p{margin-top:8px;font-size:.92rem;color:var(--ink);max-width:62ch}
 .exam th,.exam td{border-bottom:1px solid var(--line);padding:4px 6px;text-align:left;vertical-align:top}
 .exam th{font:500 .72rem var(--mono);color:var(--muted)}
 .note.ajout{color:var(--steel)}
+.renvoi{border-left:3px solid var(--steel);padding:6px 12px;background:var(--surface);font-size:.88rem;max-width:78ch;display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline}
+.renvoi .lab{flex-basis:100%;font:500 .7rem var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--steel)}
+.renvoi .link{text-align:left}
 .fiche-bloc dt.f-survol,.fiche-bloc dd.f-survol{opacity:.6}
 .fiche-bloc dt.f-examen{color:var(--rebar)}
 .exam-list li{align-items:flex-start}
@@ -1258,7 +1270,7 @@ const QUIZ_DATA = {
       { q: "Les livraisons « juste-à-temps » et la planification « Last Planner » sont des usages de la…", o: ["4D", "5D", "6D", "7D"], r: 0, e: "Lean scheduling : la planification dans le temps, donc 4D." }
     ],
     2: [
-      { q: "Associe chaque niveau de maturité du BIM à sa description.", a: [["Niveau 0", "CAO sur papier : traits, arcs, texte"], ["Niveau 1", "2D et 3D, collaboration par fichiers"], ["Niveau 2", "BIM par discipline, fichiers et bibliothèques"], ["Niveau 3", "iBIM : données intégrées et interopérables, serveur commun"]], x: ["niveau 4 : XD"],
+      { retiree: true, /* 2026-12-13 : doublon de maturite (cours 6, tableau unique) */ q: "Associe chaque niveau de maturité du BIM à sa description.", a: [["Niveau 0", "CAO sur papier : traits, arcs, texte"], ["Niveau 1", "2D et 3D, collaboration par fichiers"], ["Niveau 2", "BIM par discipline, fichiers et bibliothèques"], ["Niveau 3", "iBIM : données intégrées et interopérables, serveur commun"]], x: ["niveau 4 : XD"],
         e: "Schéma de Bew et Richards (2008), diapo 60. Il n'y a pas de niveau 4 ; la XD est une dimension « à inventer »." },
       { q: "Au niveau 3 de maturité (iBIM), les données sont…", o: ["intégrées et interopérables, dans des services Web communs", "sur papier", "échangées par courriel en PDF", "propres à chaque discipline, sans échange"], r: 0, e: "Integrated, interoperable data ; Integrated Web Services, BIM Hub ; IFC, ISO BIM ; gestion du cycle de vie." }
     ],
@@ -2046,7 +2058,7 @@ const EXAMEN_DATA = {
     "dimensions-bim": {
       0: { niveau: "examen", examen: "Nommer les dimensions <b>3D à 7D</b> et ce que chacune ajoute." },
       1: { niveau: "utile", prof: "Diapo 57 en anglais : retenir quelle famille d'usage va avec quelle dimension." },
-      2: { niveau: "examen" },
+      2: { niveau: "utile", prof: "Mêmes 4 niveaux qu'au cours 6 : révise-les dans le tableau du sujet « Niveaux de maturité »." },
       3: { niveau: "examen", examen: "Nommer les <b>6 avantages</b> du BIM." },
       4: { niveau: "examen", examen: "Nommer les <b>5 analyses</b> possibles avec le BIM." }
     },
@@ -2060,7 +2072,7 @@ const EXAMEN_DATA = {
     },
     "donnees-3d": { 0: { niveau: "examen" }, 1: { niveau: "examen" }, 2: { niveau: "examen" }, 3: { niveau: "examen", examen: "Les <b>4 différences</b> bloc DAO / objet BIM (relations, LOD, IFC, calcul métrique)." }, 4: { niveau: "examen" } },
     "lod": { 0: { niveau: "examen" }, 1: { niveau: "examen" }, 2: { niveau: "examen", examen: "Les <b>6 LOD</b> : 100, 200, 300, 350, 400, 500." }, 3: { niveau: "examen" } },
-    "maturite": { 0: { niveau: "examen", examen: "Les <b>4 niveaux de maturité</b> et la stratégie britannique de mai 2011." }, 1: { niveau: "examen" }, 2: { niveau: "examen" }, 3: { niveau: "examen" }, 4: { niveau: "utile", prof: "Tableau de synthèse : utile pour réviser les formats et les limites." } },
+    "maturite": { 0: { niveau: "examen", examen: "Les <b>4 niveaux de maturité</b> (nom, collaboration, formats, limites) et la stratégie britannique de mai 2011." }, 1: { niveau: "examen" }, 2: { niveau: "examen" }, 3: { niveau: "examen" }, 4: { niveau: "utile", prof: "La synthèse est maintenant le tableau de la notion 1 ; garde les questions pour t'entraîner." } },
     "conception-bim": { 0: { niveau: "examen" }, 1: { niveau: "examen" }, 2: { niveau: "examen", examen: "Familles <b>système</b>, <b>chargeables</b> (.rfa), <b>in situ</b>." } },
     "clash": { 0: { niveau: "examen" }, 1: { niveau: "examen" }, 2: { niveau: "examen", examen: "Les <b>3 types de conflits</b> : dur, mou (dégagement), 4D (temporel)." }, 3: { niveau: "examen" } },
     "analyses-avenir": { 0: { niveau: "examen" }, 1: { niveau: "examen" }, 2: { niveau: "examen" }, 3: { niveau: "examen" } },
@@ -3674,9 +3686,9 @@ MODULES.push({
       D.text(ctx, eu ? "Norme européenne" : "Norme américaine (celle du cours)", 10, 18, { color: eu ? C.muted : C.rebar, weight: 500 });
     }},
     texte: [
-      "Des normes fixent la disposition des vues autour de la vue de face. En <b>norme américaine</b> (celle utilisée dans le cours), chaque vue est placée <b>du côté d'où on la regarde</b> : la vue de <b>dessus au-dessus</b>, la vue de <b>dessous en dessous</b>, la vue de <b>droite à droite</b>, la vue de <b>gauche à gauche</b>, et la vue arrière au bout, à droite de la vue de droite (D = D, G = G, Dessus = Dessus…).",
-      "En <b>norme européenne</b>, c'est l'inverse : la vue de droite est dessinée à gauche, la vue de dessus en dessous, et ainsi de suite (D = G, Dessus = Dessous, Face = Arrière)."
+      "La vue de face sert de référence ; une norme fixe où placer les autres. <b>Américaine</b> (celle du cours) : chaque vue est dessinée <b>du côté d'où on la regarde</b>. <b>Européenne</b> : du <b>côté opposé</b>. Les deux normes sont à connaître."
     ],
+    tableau: {"titre": "Où placer chaque vue, autour de la vue de face", "entetes": ["Vue", "Norme américaine (le cours)", "Norme européenne"], "lignes": [["Dessus", "au-dessus", "en dessous"], ["Dessous", "en dessous", "au-dessus"], ["Droite", "à droite", "à gauche"], ["Gauche", "à gauche", "à droite"], ["Arrière", "au bout, à droite de la vue de droite", "inversée aussi (« Face = Arrière » au tableau du prof)"]], "note": "Tableau du prof : américaine D = D, G = G, Dessus = Dessus… · européenne D = G, G = D, Dessus = Dessous, Face = Arrière."},
     cle: { label: "À retenir", html: "Américaine (le cours) : <strong>dessus en haut, droite à droite</strong> · Européenne : inversée (droite à gauche, dessus en bas)." },
     widget: box => diagrammeWidget(box, {
       titre: "Place les vues selon la norme américaine", source: "cours", vb: [600, 460], etiquette: [130, 44],
@@ -3747,10 +3759,11 @@ MODULES.push({
       D.text(ctx, eu ? "Européenne : dessus en bas, droite à gauche" : "Américaine : dessus en haut, droite à droite", 10, 16, { color: eu ? C.rebar : C.steel, weight: 500 });
     }},
     texte: [
-      "Le prof compare les deux normes de disposition. <b>Américaine</b> (celle du cours) : D = D, G = G, Dessus = Dessus, Dessous = Dessous, Face = Face, Arrière = Arrière : chaque vue est dessinée <b>du côté d'où on la regarde</b>. <b>Européenne</b> : D = G, G = D, Dessus = Dessous, Dessous = Dessus, Face = Arrière, Arrière = Face : chaque vue est dessinée <b>du côté opposé</b>. La vue de dessus se retrouve donc <b>sous</b> la vue de face, et la vue de droite <b>à gauche</b>.",
-      "Pour <b>identifier une vue</b> sur une feuille : repère d'abord la vue de face (souvent la plus détaillée, au centre), puis demande-toi de quel côté chaque autre vue est placée et quelle norme s'applique. Les lignes d'une vue <b>se correspondent</b> avec la vue voisine (même hauteur à gauche et à droite, même largeur au-dessus et au-dessous).",
-      "Ce qui est caché est en <b>pointillés courts</b>. C'est l'exercice du cours : « Identifiez les vues de la maison selon la norme américaine », puis « Vue de… » sur une vue isométrique (dessus, face, droite)."
+      "Pour <b>identifier</b> une vue sur une feuille : repère d'abord la vue de face (souvent la plus détaillée, au centre), puis demande-toi de quel côté chaque autre vue est placée et quelle norme s'applique. Les lignes d'une vue se correspondent avec la vue voisine : même hauteur à gauche et à droite, même largeur au-dessus et au-dessous.",
+      "Ce qui est caché est en pointillés courts. C'est l'exercice du cours : « Identifiez les vues de la maison selon la norme américaine », puis « Vue de… » sur une vue isométrique (dessus, face, droite)."
     ],
+    renvoi: [["vues", 2]],
+    renvoiTexte: "Le tableau des deux normes",
     cle: { label: "À retenir", html: "Américaine : vue placée <strong>du côté regardé</strong> · Européenne : <strong>du côté opposé</strong> (dessus en bas, droite à gauche) · hauteurs alignées à gauche et à droite, largeurs alignées en haut et en bas." },
     widget: box => diagrammeWidget(box, {
       titre: "Place les vues selon la norme européenne", source: "cours", vb: [600, 460], etiquette: [130, 44],
@@ -3807,6 +3820,8 @@ MODULES.push({
       "Parmi les vues en plan : 1) le <b>plan de masse</b> (ou d'implantation) : vue aérienne de tout le terrain, qui situe le bâtiment par rapport aux <b>limites de propriété</b>, aux voies d'accès et aux réseaux ; 2) le <b>plan de niveau</b> (rez-de-chaussée, étages) : distribution des pièces, épaisseur des murs, portes, fenêtres et escaliers ; 3) le <b>plan de toiture</b> : pentes du toit, noues, faîtages, gouttières et cheminées.",
       "Le plan de coupe horizontal détaille les pièces niveau par niveau : c'est ce qu'on appelle couramment la vue en plan."
     ],
+    renvoi: [["types-plans", 1]],
+    renvoiTexte: "Plan de situation contre plan de masse : cours 4",
     cle: { label: "À retenir", html: "Masse = bâtiment sur son <strong>terrain</strong> · Niveau = <strong>pièces</strong>, murs, ouvertures · Toiture = <strong>pentes</strong>, noues, faîtages." }
   },
   {
@@ -3824,10 +3839,11 @@ MODULES.push({
       D.text(ctx, "La façade du haut regarde le " + o, 10, 18, { color: C.rebar, weight: 500 });
     }},
     texte: [
-      "Les <b>vues en façade</b> (ou élévations) montrent l'<b>extérieur</b> : portes, fenêtres, revêtement, forme du toit, balcons. Elles ne comportent <b>aucune coupe</b>. On distingue la façade principale (l'entrée ou la rue), les façades latérales droite et gauche (vues de profil, pignons) et la façade arrière. Elles montrent aussi des éléments verticaux difficiles à voir en plan : contreventements, entremises, murs structuraux, étages.",
-      "Les façades sont nommées de deux façons. Par le <b>nord géographique</b> (vrai nord, rose des vents) : façades nord, sud, est, ouest. Par le <b>nord architectural</b> (ou <b>nord projet</b>), une direction fictive choisie par l'architecte pour aligner le bâtiment sur la feuille : le <b>haut de la feuille</b> est le nord projet (souvent la façade arrière), le bas le sud projet (souvent l'avant, côté rue), la droite l'est projet et la gauche l'ouest projet. Sur 95 % des plans, il n'a pas de logo ; on écrit « <b>N.P.</b> » ou « <b>N.A.</b> » près de la rose des vents.",
-      "Pour savoir à quel point cardinal correspond vraiment une façade, on repère la flèche du nord géographique sur le plan de masse : si elle pointe vers le haut à droite à 45°, la façade du haut de la feuille est orientée <b>nord-est</b>, pas plein nord. Dans Revit ou Archicad, les caméras des façades sont placées aux quatre points cardinaux du nord projet."
+      "Les façades (élévations) montrent l'extérieur, <b>sans aucune coupe</b> : portes, fenêtres, revêtement, toit, balcons, et des éléments verticaux difficiles à voir en plan (contreventements, murs structuraux, étages). On distingue la façade principale (entrée ou rue), les façades latérales (profil, pignons) et la façade arrière.",
+      "Elles se nomment de deux façons, selon le nord choisi :",
+      "Pour savoir à quel point cardinal correspond vraiment une façade, on repère la flèche du nord géographique sur le plan de masse : si elle pointe vers le haut à droite à 45°, la façade du haut de la feuille est orientée nord-est, pas plein nord. Dans Revit ou Archicad, les caméras des façades sont placées aux quatre points cardinaux du nord projet."
     ],
+    tableau: {"titre": "Deux nords pour nommer les façades", "entetes": ["", "Nord géographique", "Nord architectural (projet)"], "lignes": [["Ce que c'est", "le vrai nord", "une direction fictive choisie par l'architecte pour aligner le bâtiment sur la feuille"], ["Symbole", "rose des vents", "« N.P. » ou « N.A. » près de la rose des vents (pas de logo sur 95 % des plans)"], ["Façades", "nord, sud, est, ouest", "haut de la feuille = nord projet (souvent l'arrière) · bas = sud projet (souvent l'avant, côté rue) · droite = est · gauche = ouest"]]},
     cle: { label: "À retenir", html: "Nord géographique = vrai nord (rose des vents) · Nord architectural = <strong>haut de la feuille</strong> (N.P. / N.A.) · haut = arrière, bas = avant (rue)." },
     widget: box => diagrammeWidget(box, {
       titre: "Nomme les façades selon le nord architectural", source: "cours", vb: [600, 420], etiquette: [150, 44],
@@ -3862,6 +3878,8 @@ MODULES.push({
       "Une <b>coupe</b> est une représentation imaginaire où le bâtiment est coupé par un plan pour révéler sa <b>structure interne</b>. Deux types de coupes verticales : la <b>coupe longitudinale</b>, sur la <b>plus grande longueur</b>, et la <b>coupe transversale</b>, sur la <b>largeur</b> (la plus petite dimension). Elles montrent hauteurs sous plafond, composition des planchers, fondations, charpente, épaisseur des dalles et des murs, toiture et escaliers vus de côté ; on les complète par des coupes de <b>détail</b> (armature, assemblages).",
       "<b>Coupe contre façade</b> : la coupe est verticale et <b>interne</b> (le bâtiment est fictivement coupé en deux) et montre l'organisation intérieure ; les éléments coupés sont dessinés en <b>traits plus épais ou pochés</b>. La façade est verticale et <b>externe</b>, sans coupure, et montre l'aspect extérieur, les matériaux et les volumes, souvent avec des jeux d'ombres."
     ],
+    renvoi: [["lecture", 2]],
+    renvoiTexte: "La ligne de coupe et sa cotation : cours 4",
     cle: { label: "À retenir", html: "Longitudinale = <strong>longueur</strong> · Transversale = <strong>largeur</strong> · Coupe = interne, éléments coupés en trait épais · Façade = externe, sans coupure." }
   }
   ]
@@ -4158,6 +4176,8 @@ MODULES.push({
       "Le <b>statut</b> d'un plan indique la <b>finalité</b> pour laquelle il est produit ; tous les plans doivent le préciser dans le cartouche. Statuts : <b>plan préliminaire (PP)</b>, <b>plan émis pour soumission (SO)</b>, <b>addenda</b>, <b>plan émis pour construction (CO)</b>, <b>plan final</b> (qui a remplacé « tel que construit », TC). Les plans publiés avec l'un de ces statuts doivent être <b>authentifiés (signés et scellés)</b>.",
       "Les plans <b>SO ne sont pas destinés à la construction</b> : <b>seuls les plans CO</b> doivent être utilisés pour construire un ouvrage. Le numéro de plan suit une procédure du client (ex. PR-16036 du Ministère)."
     ],
+    renvoi: [["types-plans", 0]],
+    renvoiTexte: "Statuts et types de plans dans un seul tableau",
     cle: { label: "À retenir", html: "PP · SO · addenda · CO · plan final (ex-TC) · <strong>seul CO</strong> pour construire · signés et scellés." }
   }
   ]
@@ -4180,9 +4200,11 @@ MODULES.push({
         D.text(ctx, (i + 1) + ". " + n, x + 10, y + (h - 30) / 6, { color: i === k ? C.surface : on ? C.ink : C.muted, weight: 500 }); });
     }},
     texte: [
-      "On consulte plusieurs types de plans, chacun avec un objectif différent : 1) <b>plans de situation</b>, 2) <b>plan de masse</b>, 3) <b>plan d'esquisse</b>, 4) <b>plans préliminaires</b>, 5) <b>plans émis pour soumission</b>, 6) <b>addenda</b>, 7) <b>plans émis pour coordination</b>, 8) <b>plans émis pour construction</b>, 9) <b>plans finaux</b> (ou relevés).",
-      "Le cours 4 (suite) insiste sur les types de plans et leur <b>ordre chronologique</b> : de la localisation du terrain jusqu'aux plans qui reflètent l'ouvrage livré."
+      "Les 9 types de plans, dans l'<b>ordre chronologique</b> : de la localisation du terrain jusqu'aux plans de l'ouvrage livré. La dernière colonne fait le lien avec les <b>statuts</b> inscrits au cartouche : un seul tableau pour les deux."
     ],
+    tableau: {"titre": "Les types de plans et leur statut", "entetes": ["#", "Type de plan", "À quoi il sert", "Statut au cartouche"], "lignes": [["1", "Situation", "le terrain dans sa région, 1:5 000 à 1:25 000", "—"], ["2", "Masse", "la parcelle vue du ciel, 1:100 à 1:500", "—"], ["3", "Esquisse", "premier dessin : les besoins du client prennent forme", "—"], ["4", "Préliminaires", "émissions à 30, 50, 75, 90 % : le client commente", "PP"], ["5", "Émis pour soumission", "les entrepreneurs estiment les coûts", "SO (pas pour construire)"], ["6", "Addenda", "modifier ou compléter avant le contrat", "addenda"], ["7", "Émis pour coordination", "informer les autres professionnels (BIM, collisions)", "—"], ["8", "Émis pour construction", "réaliser les travaux, après l'octroi du contrat", "CO (le seul pour construire)"], ["9", "Finaux (ou relevés)", "plan final : conception + changements, signé et scellé · relevé : signé, pas scellé", "plan final (ex-« tel que construit », TC)"]]},
+    renvoi: [["cartouche", 2]],
+    renvoiTexte: "Les statuts du cartouche",
     cle: { label: "Dans l'ordre", html: "situation · masse · esquisse · préliminaires · soumission · addenda · coordination · construction · finaux" },
     widget: box => etapesWidget(box, {
       titre: "Les 9 types de plans, un à un", label: "Type",
@@ -4215,6 +4237,8 @@ MODULES.push({
       "Le <b>plan de situation</b> donne une <b>vue d'ensemble</b> du projet et du territoire environnant (voies d'accès, grands axes, services) : il situe un terrain ou un bâtiment dans sa <b>région, son quartier, sa ville</b>. Il montre le <b>nord géographique</b> (rose des vents ou flèche) et est produit entre <b>1:5 000</b> (1 cm = 50 m) et <b>1:25 000</b> (1 cm = 250 m).",
       "Le <b>plan de masse</b> représente le bâtiment dans son environnement, <b>vu du ciel</b>, essentiel en urbanisme : la parcelle entière, les bâtiments existants et à construire (dimensions et emplacement exacts), les parties du terrain à creuser, les arbres existants (gardés ou coupés) et ceux à planter. Échelles de <b>1:100 à 1:500</b>."
     ],
+    renvoi: [["vues-batiment", 1]],
+    renvoiTexte: "Les vues en plan d'un bâtiment : cours 3",
     cle: { label: "À retenir", html: "Situation = le terrain dans son <strong>quartier</strong>, 1:5 000 à 1:25 000 · Masse = la <strong>parcelle vue du ciel</strong>, 1:100 à 1:500." }
   },
   {
@@ -4273,9 +4297,12 @@ MODULES.push({
       ["Toit", "Niveau 2", "Niveau 1", "Fondation"].forEach((n, j) => { const y = 50 + j * (h - 70) / 3; D.line(ctx, [[m + 16, y], [w - 70, y]], C.rebar, 1.2); D.text(ctx, n, w - 66, y + 4, { color: C.rebar, size: 10 }); });
     }},
     texte: [
-      "Les <b>axes</b> (le quadrillage) sont dessinés sur les <b>vues en plan</b> (fondation, 1er étage, 2e étage…) : dans une vue en plan, <b>seuls les axes</b> sont disponibles. Les <b>niveaux</b> ne le sont pas : ils apparaissent dans une <b>vue en élévation</b>, où l'on voit à la fois les axes et tous les niveaux. On repère les axes d'une élévation à l'autre (élévation nord, ouest…).",
-      "Dans <b>Revit</b>, un niveau est associé à une vue en plan : ajouter un niveau génère une vue en plan, à partir du point 0 (plan de référence) du projet. Les axes servent à se repérer dans le bâtiment, les niveaux de plans de référence pour les vues en plan."
+      "Le cours 3 a présenté les axes et les niveaux ; le cours 4 précise <b>dans quelle vue</b> on les trouve : en vue en plan, <b>seulement les axes</b> ; en élévation, les axes <b>et</b> tous les niveaux. On repère les axes d'une élévation à l'autre (nord, ouest…).",
+      "Dans Revit, un niveau est associé à une vue en plan : ajouter un niveau génère une vue en plan, à partir du point 0 (plan de référence) du projet."
     ],
+    tableau: {"titre": "Axes, niveaux, cotes de niveau", "entetes": ["Élément", "Où on le voit", "À retenir"], "lignes": [["Axes (quadrillage)", "vues en plan (et élévations)", "A/1 en haut à gauche · colonnes à l'intersection de deux axes · alignés d'un niveau à l'autre"], ["Niveaux", "élévations (pas en vue en plan)", "bulles de niveau · sur le dessus de la structure · géodésiques ou arbitraires (ex. RDC = 10 000)"], ["Cotes de niveau", "coupes et élévations", "0,00 = plancher fini du RDC · en m · + au-dessus, − en dessous (notion suivante)"]]},
+    renvoi: [["caracteristiques", 2]],
+    renvoiTexte: "Axes et niveaux : cours 3",
     cle: { label: "À retenir", html: "Vue en plan : <strong>axes seulement</strong> · Élévation : <strong>axes et niveaux</strong> · Revit : un niveau = une vue en plan." }
   },
   {
@@ -4347,6 +4374,8 @@ MODULES.push({
       "Une vue en plan est une coupe horizontale à mi-hauteur qui montre la disposition d'un niveau. <b>Cotation intérieure</b> : 1) cotes intérieures des pièces, 2) cotes des murs et cloisons, 3) cotes des portes, 4) cotes de niveau. <b>Cotation extérieure</b> : 1) <b>cote totale</b> de la façade, 2) <b>cotes partielles</b> des décrochés, 3) <b>cotes d'axes des baies</b>, 4) <b>cotes des baies et des trumeaux</b>. Une <b>baie</b> est une ouverture dans un mur (porte, fenêtre) ; un <b>trumeau</b> est le mur plein entre deux baies ; un <b>décrochement</b> est un changement de niveau ou de plan dans un mur.",
       "Les <b>symboles de renvoi</b> relient les feuilles : la <b>bulle d'axe</b> (le croisement de deux axes perpendiculaires indique le centre d'un lieu précis), le renvoi de <b>coupe</b> (numéro du plan où l'on trouve la coupe) et le renvoi de <b>détail</b> (information complémentaire sur un dessin de détail)."
     ],
+    renvoi: [["caracteristiques", 3]],
+    renvoiTexte: "Éléments et règles d'une cote : cours 3",
     cle: { label: "À retenir", html: "Extérieur : totale · partielles · axes des baies · <strong>baies et trumeaux</strong> · Baie = ouverture · Trumeau = mur plein entre deux baies · Décrochement = changement de plan." }
   }
   ]
@@ -4613,10 +4642,9 @@ MODULES.push({
       }
     }},
     texte: [
-      "<b>Revit</b> (Autodesk, CAO) : « si vous pouvez l'imaginer, vous pouvez le concevoir ». Il sert à <b>modéliser en 3D</b> des formes, des structures et des systèmes avec une <b>précision paramétrique</b> ; à gérer le projet avec des <b>révisions instantanées</b> des plans, élévations, calendriers (nomenclatures), coupes, feuilles et vues 3D ; et à <b>unir les équipes multidisciplinaires</b>, au bureau ou au chantier.",
-      "<b>Navisworks</b> (Autodesk) : logiciel de <b>révision de projet et de coordination 3D</b>. Quatre fonctions : 1) <b>agrégation de modèles</b> : rassembler des maquettes de nombreux logiciels (Revit, AutoCAD, MicroStation, ArchiCAD, SolidWorks, IFC…) dans un seul <b>modèle fédéré</b> ; 2) <b>détection des conflits</b> (<i>clash detection</i>) entre corps de métier (structure, électricité, plomberie, CVCA) <b>avant le chantier</b> ; 3) <b>simulation 4D</b> : le modèle 3D lié au <b>calendrier</b> du projet ; 4) <b>révision et collaboration</b> : inspecter en temps réel, commentaires, mesures, annotations (<i>redlines</i>).",
-      "<b>BIMvision</b> : une <b>visionneuse gratuite de modèles IFC</b>. Elle affiche les modèles de Revit, Archicad, Tekla, Bentley, Allplan et bien d'autres <b>sans licence commerciale</b> de ces logiciels. Elle lit les formats <b>IFC 2×3 et 4.0</b> et c'est la <b>première visionneuse dotée d'une interface pour plugiciels</b> (plugins)."
+      "Trois logiciels à connaître par leur rôle : on <b>modélise</b> dans Revit, on <b>coordonne</b> dans Navisworks, on <b>regarde</b> gratuitement dans BIMvision."
     ],
+    tableau: {"titre": "Revit, Navisworks, BIMvision", "entetes": ["Logiciel", "Rôle", "À retenir"], "lignes": [["Revit (Autodesk)", "CAO : modélisation 3D paramétrique", "« Si vous pouvez l'imaginer, vous pouvez le concevoir » · plans, élévations, coupes, nomenclatures et vues 3D révisés ensemble · unit les équipes multidisciplinaires, au bureau ou au chantier"], ["Navisworks (Autodesk)", "révision de projet et coordination 3D", "4 fonctions : 1) <b>agrégation</b> des maquettes (Revit, AutoCAD, MicroStation, ArchiCAD, IFC…) en un modèle fédéré · 2) <b>détection des conflits</b> avant le chantier · 3) <b>simulation 4D</b> (modèle + calendrier) · 4) <b>révision et collaboration</b> (commentaires, mesures, redlines)"], ["BIMvision", "visionneuse de modèles IFC", "gratuite, sans licence des logiciels d'origine · lit IFC 2×3 et 4.0 · première visionneuse avec interface pour plugiciels"]]},
     cle: { label: "À retenir", html: "<strong>Revit</strong> = modéliser (paramétrique) · <strong>Navisworks</strong> = <strong>agréger</strong> (modèle fédéré), <strong>détecter les conflits</strong>, <strong>simuler en 4D</strong>, <strong>réviser</strong> · <strong>BIMvision</strong> = visionneuse <strong>gratuite</strong> de fichiers <strong>IFC</strong> (2×3 et 4.0)." },
     widget: box => triWidget(box, {
       titre: "Quel logiciel ?", consigne: "Associe chaque fonction au logiciel que le cours lui donne.",
@@ -4645,10 +4673,13 @@ MODULES.push({
       D.text(ctx, (k + 1) + " / " + L.length, w - 10, h - 8, { align: "right" });
     }},
     texte: [
-      "<b>MicroStation</b> (<b>Bentley</b>) : ingénierie et architecture. <b>SOLIDWORKS DraftSight</b> : CAO 2D et 3D professionnelle pour concepteurs, ingénieurs et architectes. <b>Sogelink</b> : outils interconnectés pour les <b>projets d'infrastructure</b>, « du terrain au numérique, sans rupture », à chaque étape : <b>conception et étude</b> (relevés topographiques, LiDAR, modélisation 3D, voirie et réseaux divers), <b>déclaration et conformité</b> (travaux près des réseaux), <b>réalisation et suivi de chantier</b> (plans d'exécution, récolement numérique), <b>exploitation et maintenance</b> (gestion patrimoniale, SIG métier).",
-      "<b>Libres de droit</b> : <b>QCAD</b>, CAO 2D professionnelle et accessible à tous, qui lit les formats <b>DXF et DWG</b> ; <b>LibreCAD</b>, CAO 2D <b>libre, gratuite et open source</b> (Windows, Apple, Linux), soutenue par sa communauté, pour produire des dessins techniques surtout en 2D.",
-      "La diapo 20 montre les <b>logiciels BIM les plus utilisés</b> : Autodesk <b>Revit</b> (modélisation BIM 3D), <b>AutoCAD</b> (dessin 2D), <b>Navisworks</b> (coordination, détection des conflits), <b>Civil 3D</b> (routes, nivellement, réseaux), <b>InfraWorks</b> (conception préliminaire d'infrastructures), <b>Tekla Structures</b> (structure acier et béton, dessins de fabrication), <b>Synchro 4D</b> (planification liée au modèle 3D) et Bentley <b>OpenBuildings Designer</b>. Son message : « le BIM n'est pas qu'une affaire de logiciels, mais de personnes, de processus et de technologie »."
+      "Les autres logiciels présentés au cours 5 : retiens surtout l'éditeur et les deux <b>libres de droit</b> (QCAD, LibreCAD).",
+      "La diapo 20 ajoute Civil 3D (routes, nivellement, réseaux), InfraWorks (conception préliminaire d'infrastructures), Tekla Structures, Synchro 4D et Bentley OpenBuildings Designer. Son message : « le BIM n'est pas qu'une affaire de logiciels, mais de personnes, de processus et de technologie ».",
+      "Sogelink, en détail : « du terrain au numérique, sans rupture » : conception et étude (relevés topographiques, LiDAR, modélisation 3D, voirie et réseaux divers), déclaration et conformité (travaux près des réseaux), réalisation et suivi de chantier (plans d'exécution, récolement numérique), exploitation et maintenance (gestion patrimoniale, SIG métier)."
     ],
+    tableau: {"titre": "Les autres logiciels (cours 5)", "entetes": ["Logiciel", "Éditeur ou type", "À retenir"], "lignes": [["MicroStation", "Bentley", "ingénierie et architecture"], ["DraftSight", "SOLIDWORKS", "CAO 2D et 3D professionnelle"], ["Sogelink", "infrastructures", "outils interconnectés, du terrain (relevés) à l'exploitation"], ["QCAD", "libre de droit", "CAO 2D accessible à tous, lit DXF et DWG"], ["LibreCAD", "libre de droit, open source", "CAO 2D gratuite (Windows, Apple, Linux), soutenue par sa communauté"]]},
+    renvoi: [["rappels-bim6", 3]],
+    renvoiTexte: "Tous les logiciels BIM classés par rôle : cours 6",
     cle: { label: "À retenir", html: "<strong>MicroStation</strong> = Bentley · <strong>DraftSight</strong> = SOLIDWORKS · <strong>Sogelink</strong> = infrastructures, du terrain à l'exploitation · libres de droit : <strong>QCAD</strong> (DXF, DWG) et <strong>LibreCAD</strong> (open source)." },
     widget: box => triWidget(box, {
       titre: "D'où vient-il ?", consigne: "Classe chaque logiciel selon les diapos 15 à 21.",
@@ -4839,9 +4870,9 @@ MODULES.push({
       D.text(ctx, "visualisation tout au long", cx, cy - R - 14 < 10 ? 12 : cy - R - 14, { align: "center", color: C.muted, size: 10 });
     }},
     texte: [
-      "Le BIM, c'est une <b>maquette numérique qui gère l'ouvrage tout au long de son cycle de vie</b>, de la <b>planification et la conception</b> à la <b>construction</b> et à l'<b>exploitation</b>. Le modèle BIM <b>facilite la prise de décisions</b> et la <b>collaboration</b>, et améliore les phases de construction de façon plus <b>efficace et économique</b>. Il offre une grande <b>facilité de collaboration entre les intervenants</b> et permet d'<b>optimiser la conception, la réalisation et l'exploitation en réduisant au maximum les erreurs</b>.",
-      "C'est un <b>processus de conception intelligent basé sur un modèle 3D</b> ; un modèle à la fois <b>visuel et quantitatif</b> des composantes et du cycle de vie du projet ; il permet la <b>gestion, la coordination et la simulation</b> de documents. Et le BIM <b>peut être produit dans plusieurs logiciels autres qu'Autodesk</b>.",
-      "Le « principe de fonctionnement du BIM » (diapo 46, en anglais) place le modèle au centre d'un anneau : <i>programming</i> (programmation), <i>conceptual design</i> (conception sommaire), <i>detailed design</i> (conception détaillée), <i>analysis</i>, <i>documentation</i>, <i>fabrication</i>, <i>construction 4D/5D</i>, <i>construction logistics</i>, <i>operation and maintenance</i> (exploitation et entretien), <i>renovation</i>, <i>demolition</i>, avec la <i>visualization</i> tout au long."
+      "Le BIM, c'est une maquette numérique qui gère l'ouvrage sur <b>tout son cycle de vie</b> : planification, conception, construction, exploitation. Elle facilite les décisions et la collaboration entre intervenants et réduit au maximum les erreurs.",
+      "C'est un modèle à la fois <b>visuel et quantitatif</b> des composantes et du cycle de vie ; il permet la gestion, la coordination et la simulation de documents. Le BIM peut être produit dans d'autres logiciels qu'Autodesk.",
+      "Le « principe de fonctionnement du BIM » (diapo 46, en anglais) place le modèle au centre d'un anneau : programming (programmation), conceptual design (conception sommaire), detailed design (conception détaillée), analysis, documentation, fabrication, construction 4D/5D, construction logistics, operation and maintenance (exploitation et entretien), renovation, demolition, avec la visualization tout au long."
     ],
     cle: { label: "À retenir", html: "Une <strong>maquette numérique</strong> pour <strong>tout le cycle de vie</strong> : planification, conception → construction → exploitation (jusqu'à la rénovation et la démolition) · modèle <strong>visuel et quantitatif</strong> · moins d'erreurs, plus de collaboration · pas seulement Autodesk." },
     widget: box => etapesWidget(box, {
@@ -4946,9 +4977,9 @@ MODULES.push({
       });
     }},
     texte: [
-      "Le BIM, c'est un modèle 3D, une maquette qui inclut des données, l'utilisation des outils récents… et surtout <b>90 % processus et 10 % technologique</b>. Définition retenue par le cours (<b>Eastman, 2011</b>) : « une <b>technologie et des processus associés</b> pour <b>produire, communiquer et analyser des modèles de construction</b> ». Le processus BIM englobe la <b>géométrie</b>, les <b>relations spatiales</b>, les <b>informations géographiques</b>, les <b>quantités</b> et les <b>propriétés des éléments</b> de construction.",
-      "Les définitions sont très nombreuses (numérique, basé sur des objets, collaboration, partage de données, interopérabilité, coordination, détection d'interférences, données paramétriques liées, « machine à voyager dans le temps virtuelle »…), <b>mais toutes désignent le BIM comme un processus régissant l'utilisation de la technologie, et non comme la technologie en soi</b>.",
-      "Du dessin au modèle numérique : une <b>évolution stratégique du dessin 2D traditionnel (DAO) vers un modèle d'information intégré</b> ; une <b>transmission de données sans perte d'information</b> entre intervenants ; une <b>synergie</b> nouvelle entre architectes, ingénieurs et autres intervenants. « <b>Le BIM n'est pas un logiciel, c'est un processus collaboratif appuyé par la technologie.</b> »"
+      "Le BIM, c'est surtout <b>90 % processus et 10 % technologique</b>. Définition retenue par le cours (<b>Eastman, 2011</b>) : « une technologie et des processus associés pour produire, communiquer et analyser des modèles de construction ».",
+      "« Le BIM n'est pas un logiciel, c'est un processus collaboratif appuyé par la technologie » : les données passent d'un intervenant à l'autre <b>sans perte d'information</b>, ce qui crée une synergie entre architectes, ingénieurs et autres intervenants.",
+      "Le processus BIM englobe la géométrie, les relations spatiales, les informations géographiques, les quantités et les propriétés des éléments. Les définitions sont très nombreuses (numérique, basé sur des objets, collaboration, partage de données, interopérabilité, coordination, détection d'interférences, données paramétriques liées, « machine à voyager dans le temps virtuelle »…), mais toutes désignent le BIM comme un processus qui régit la technologie, et non la technologie en soi."
     ],
     cle: { label: "À retenir", html: "<strong>90 % processus, 10 % technologie</strong> · Eastman (2011) : technologie + processus pour <strong>produire, communiquer et analyser</strong> des modèles · un <strong>processus</strong> qui régit la technologie, pas la technologie en soi · transmission <strong>sans perte d'information</strong>." },
     widget: box => triWidget(box, {
@@ -5049,10 +5080,11 @@ MODULES.push({
       D.text(ctx, N[k], w / 2, h - 8, { align: "center", color: C.rebar, weight: 500, size: 13 });
     }},
     texte: [
-      "Un projet BIM réunit plusieurs <b>modèles 3D</b>, un par discipline : le <b>modèle 3D en architecture</b>, le <b>modèle 3D en structure</b>, le <b>modèle 3D en mécanique</b>, et le <b>modèle 3D de coordination</b>, qui les superpose.",
-      "Le modèle de coordination, c'est le <b>modèle fédéré</b> de Navisworks : en réunissant les disciplines, il permet la <b>détection des conflits</b> (un conduit qui traverse une poutre) <b>avant le chantier</b>, d'où la « diminution de conflits en chantier » parmi les avantages du BIM.",
+      "Un projet BIM réunit plusieurs modèles 3D, un par discipline : architecture, structure, mécanique, et le modèle de <b>coordination</b>, qui les superpose (le modèle fédéré) pour détecter les conflits avant le chantier.",
       "Les diapos 53 à 56 sont des images de maquettes ; les éléments de l'animation (colonnes, murs, conduits) illustrent ce qu'on trouve d'habitude dans chaque modèle."
     ],
+    renvoi: [["clash", 0]],
+    renvoiTexte: "La détection des conflits : cours 6",
     cle: { label: "À retenir", html: "Quatre modèles 3D : <strong>architecture</strong>, <strong>structure</strong>, <strong>mécanique</strong>, et <strong>coordination</strong> (tous superposés → <strong>détection des conflits</strong>)." },
     widget: box => triWidget(box, {
       titre: "Dans quel modèle 3D ?", consigne: "Classe chaque élément dans le modèle où on le trouve d'habitude (exemples pour s'exercer).",
@@ -5090,9 +5122,10 @@ MODULES.push({
       D.text(ctx, S[k][0] + " = " + (k ? S[k - 1][0] + " " : "") + S[k][1], w / 2, 18, { align: "center", color: C.rebar, weight: 500, size: 13 });
     }},
     texte: [
-      "Progression dans les niveaux BIM (diapo 59) : <b>2D</b> = connu en (X, Y) ; <b>3D</b> = connu en (X, Y, Z) ; <b>4D = 3D + temps</b> : le modèle s'inscrit dans un processus daté (<b>calendrier</b>) ; <b>5D = 4D + coût</b> : données pour le <b>calcul des coûts et le budget</b> ; <b>6D = 5D + durabilité</b> : données <b>écologiques, énergétiques</b>… ; <b>7D = 6D + gestion des installations</b> : données de <b>durées de vie</b>, <b>FDES</b> (fiches de déclaration environnementale et sanitaire), <b>maintenance</b>… jusqu'à la <b>déconstruction</b> ; <b>XD</b> = reste à inventer.",
-      "En résumé (diapo 58) : <b>3D</b> modélisation et coordination spatiale · <b>4D</b> temps : phasage et ordonnancement · <b>5D</b> estimation et analyse des coûts · <b>6D</b> optimisation de la durabilité (ex. énergétique) · <b>7D</b> gestion du bâtiment et analyse du cycle de vie. « À nous de fixer conjointement les objectifs : quel niveau, à quelle date ? »"
+      "Chaque dimension <b>s'ajoute</b> à la précédente : on part du modèle 3D (X, Y, Z) et on lui greffe des données. Le tableau réunit le cours 5 (diapos 57 à 59), le cours 6 (diapo 7) et la conférence du MTQ : c'est la <b>seule place</b> où les dimensions sont expliquées en entier ; les autres sujets y renvoient.",
+      "<b>Piège d'examen</b> : la conférence du MTQ dit 6D = exploitation et 7D = éco-conception, et la diapo 5 du cours 6 écrit « BIM + Exploitation = 6D », « BIM + Gestion actif = 7D ». La version du cours à retenir : <b>6D durabilité, 7D gestion des installations</b>. « À nous de fixer conjointement les objectifs : quel niveau, à quelle date ? »"
     ],
+    tableau: {"titre": "Les dimensions du BIM en un coup d'œil", "entetes": ["Dim.", "Ce qu'on ajoute (cours 5)", "Avantage principal (cours 6)", "Usages typiques (diapo 57)", "MTQ"], "lignes": [["2D", "connu en X, Y (DAO-SIG)", "—", "—", "—"], ["3D", "X, Y, Z : modélisation et coordination spatiale", "visualisation, détection des conflits, coordination", "conditions existantes (balayage laser, géoradar), rendus, visites virtuelles, préfabrication, implantation au laser", "3D"], ["4D", "+ temps : calendrier, phasage, ordonnancement", "planification du site, réduction des délais", "simulation du phasage, planification « lean » (Last Planner, juste-à-temps), validation visuelle des paiements", "temps"], ["5D", "+ coûts : estimation, budget", "suivi des coûts en temps réel, contrôle budgétaire", "quantités extraites du modèle, coûts en temps réel, ingénierie de la valeur (« et si ? »)", "coût"], ["6D", "+ durabilité : données écologiques, énergétiques", "efficacité énergétique, développement durable", "analyses énergétiques, suivi des éléments durables, suivi LEED", "⚠️ exploitation"], ["7D", "+ gestion des installations : durées de vie, FDES, maintenance… jusqu'à la déconstruction", "exploitation efficace du bâtiment sur sa durée de vie", "modèle tel que construit (as-built), manuels d'exploitation et d'entretien, données COBie", "⚠️ éco-conception"], ["8D à 10D", "cours 6 seulement : 8D sécurité · 9D construction allégée · 10D industrialisation", "sécurité du site · moins de déchets · livraison plus rapide", "—", "—"]], "note": "FDES = fiches de déclaration environnementale et sanitaire. XD = reste à inventer. Les logiciels de la diapo 57 (DProfiler, EcoTech) ne sont que des exemples."},
     cle: { label: "À retenir", html: "<strong>3D</strong> modèle · <strong>4D</strong> + temps · <strong>5D</strong> + coûts · <strong>6D</strong> + durabilité (énergie) · <strong>7D</strong> + gestion des installations (cycle de vie) · <strong>XD</strong> à inventer. Chaque dimension <strong>s'ajoute</strong> à la précédente." },
     widget: box => diagrammeWidget(box, {
       titre: "Les dimensions du BIM à compléter (diapo 58)", source: "cours", vb: [600, 430], etiquette: [400, 44],
@@ -5124,10 +5157,12 @@ MODULES.push({
       L[k][1].forEach((s, i) => D.alpha(ctx, seg(f, 0.05 + i * 0.15, 0.15 + i * 0.15), () => D.text(ctx, "• " + s, w * 0.25, h * (0.22 + i * 0.2), { color: C.ink, size: 11 })));
     }},
     texte: [
-      "La diapo 57 (en anglais) détaille les usages. <b>3D</b> : modèles des <b>conditions existantes</b> (<b>balayage laser</b>, conversions de <b>géoradar</b> GPR), modèles de <b>sécurité et de logistique</b>, <b>animations, rendus et visites virtuelles</b>, <b>préfabrication</b> pilotée par le BIM, <b>implantation au chantier</b> précise au laser. <b>4D</b> (<i>scheduling</i>) : <b>simulations du phasage</b> du projet, planification <b>« lean »</b> (Last Planner, livraisons <b>juste-à-temps</b>), simulation détaillée de l'installation, <b>validation visuelle pour approuver les paiements</b>.",
-      "<b>5D</b> (<i>estimating</i>) : modélisation conceptuelle et <b>planification des coûts en temps réel</b>, <b>extraction des quantités</b> pour l'estimation détaillée, vérifications à partir des modèles de fabrication (acier de structure, armature, mécanique et plomberie, électricité), <b>ingénierie de la valeur</b> (scénarios « et si ? », visualisations, quantités), solutions de préfabrication. <b>6D</b> (<i>sustainability</i>) : <b>analyses énergétiques</b> conceptuelle et détaillée, suivi des éléments durables, <b>suivi LEED</b>. <b>7D</b> (<i>facility management</i>) : stratégies BIM sur le <b>cycle de vie</b>, modèle <b>tel que construit</b> (<i>as-built</i>), <b>manuels d'exploitation et d'entretien</b> intégrés, données <b>COBie</b>, plans d'entretien et soutien technique.",
-      "Les noms de logiciels de la diapo (DProfiler, EcoTech) ne sont que des exemples ; retiens surtout quelle famille d'usage va avec quelle dimension. Le cours 2 parlait déjà du balayage laser et du géoradar (radiodétection) : en BIM, ils alimentent la 3D des conditions existantes."
+      "La diapo 57 (en anglais) donne des usages pour chaque dimension : ils sont maintenant dans la colonne « Usages typiques » du tableau de la notion 1. Retiens surtout quelle famille d'usage va avec quelle dimension.",
+      "Le balayage laser et le géoradar du cours 2 alimentent la 3D des conditions existantes.",
+      "Détail de la diapo 57. 3D : modèles des conditions existantes (balayage laser, conversions de géoradar GPR), modèles de sécurité et de logistique, animations, rendus et visites virtuelles, préfabrication pilotée par le BIM, implantation au chantier précise au laser. 4D (scheduling) : simulations du phasage, planification « lean » (Last Planner, livraisons juste-à-temps), simulation détaillée de l'installation, validation visuelle pour approuver les paiements. 5D (estimating) : planification des coûts en temps réel, extraction des quantités, vérifications à partir des modèles de fabrication, ingénierie de la valeur, préfabrication. 6D (sustainability) : analyses énergétiques conceptuelle et détaillée, suivi des éléments durables, suivi LEED. 7D (facility management) : stratégies sur le cycle de vie, tel que construit (as-built), manuels d'exploitation et d'entretien intégrés, données COBie, plans d'entretien."
     ],
+    renvoi: [["dimensions-bim", 0]],
+    renvoiTexte: "Les usages sont dans le tableau",
     cle: { label: "À retenir", html: "3D : <strong>balayage laser</strong>, rendus, préfabrication · 4D : <strong>phasage</strong>, juste-à-temps · 5D : <strong>quantités</strong>, coûts · 6D : <strong>énergie</strong>, LEED · 7D : <strong>tel que construit</strong>, entretien, COBie." },
     widget: box => triWidget(box, {
       titre: "Quelle dimension ?", consigne: "Classe chaque usage selon la diapo 57.",
@@ -5162,10 +5197,12 @@ MODULES.push({
       D.text(ctx, "maturité →", x1, yb + 32 > h - 2 ? h - 4 : yb + 32, { align: "right", color: C.muted, size: 10 });
     }},
     texte: [
-      "La diapo 60 reprend le schéma de maturité de <b>Bew et Richards (2008)</b> : la maturité monte du niveau 0 au niveau 3. <b>Niveau 0</b> : la <b>CAO</b> (<i>CAD</i>) sur <b>papier</b>, des dessins faits de traits, d'arcs et de texte. <b>Niveau 1</b> : la <b>2D et la 3D</b>, avec une <b>collaboration par fichiers</b> encadrée par des guides et normes (CPIC, Avanti, BS 1192:2007).",
-      "<b>Niveau 2</b> : des <b>BIM par discipline</b> (« BIMs ») faits de <b>modèles, d'objets et de collaboration</b>, échangés par fichiers avec une <b>gestion des bibliothèques</b>. <b>Niveau 3</b> : l'<b>iBIM</b> (BIM intégré), des <b>données intégrées et interopérables</b> (IFC, IFD, IDM, ISO BIM) dans un <b>serveur Web commun</b> (<i>BIM Hub</i>), jusqu'à la <b>gestion du cycle de vie</b>. Une ligne rouge sépare le niveau 3 des autres.",
-      "Le schéma est en anglais et la diapo ne le commente pas : les traductions et le résumé par niveau sont les nôtres. Les sigles du niveau 2 (AIM, SIM, FIM, BSIM, BrIM) désignent des modèles par discipline."
+      "Le cours 5 montre le schéma de Bew et Richards (2008) : <b>0</b> CAO sur papier · <b>1</b> 2D et 3D, collaboration par fichiers · <b>2</b> BIM par discipline · <b>3</b> iBIM, données intégrées et interopérables (IFC).",
+      "Le cours 6 reprend les <b>mêmes 4 niveaux</b> en détail, dans un seul tableau (noms, collaboration, formats, limites) : révise-les là plutôt qu'ici.",
+      "Détails du schéma (en anglais, sans commentaire du prof ; traductions : les nôtres) : niveau 1 encadré par des guides et normes (CPIC, Avanti, BS 1192:2007) ; niveau 2 : « BIMs » par discipline (AIM, SIM, FIM, BSIM, BrIM), échangés par fichiers avec gestion des bibliothèques ; niveau 3 : IFC, IFD, IDM, ISO BIM dans un serveur Web commun (BIM Hub), jusqu'à la gestion du cycle de vie. Une ligne rouge sépare le niveau 3 des autres."
     ],
+    renvoi: [["maturite", 0]],
+    renvoiTexte: "Le tableau complet : cours 6",
     cle: { label: "À retenir", html: "<strong>0</strong> CAO, papier · <strong>1</strong> 2D/3D, collaboration par fichiers · <strong>2</strong> BIM par discipline, fichiers + bibliothèques · <strong>3</strong> <strong>iBIM</strong> : données <strong>intégrées et interopérables</strong> (IFC), serveur commun, cycle de vie." },
     widget: box => etapesWidget(box, {
       titre: "Les quatre niveaux de maturité (diapo 60)", label: "Niveau",
@@ -5187,9 +5224,10 @@ MODULES.push({
         D.text(ctx, (i + 1) + ". " + a, x + 10, y + h * 0.09, { color: on ? C.ink : C.muted, size: 12, weight: on ? 500 : 400 }); });
     }},
     texte: [
-      "Parmi les <b>avantages du BIM</b> (diapo 61) : 1) la <b>coordination facile et régulière des plans</b> (maquettes) d'architecture, de structure, de mécanique-électrique, etc. ; 2) une <b>représentation plus réaliste de l'ouvrage</b> à réaliser <b>pour le client</b> ; 3) la <b>diminution des conflits en chantier</b>.",
-      "4) l'<b>augmentation de l'efficacité</b> ; 5) la <b>diminution de la grosseur des équipes</b> ; 6) la <b>possibilité de plusieurs autres analyses</b> (la diapo suivante)."
+      "Les <b>6 avantages</b> de la diapo 61 : 1) coordination facile et régulière des plans (architecture, structure, mécanique-électrique…) ; 2) représentation plus réaliste de l'ouvrage pour le client ; 3) diminution des conflits en chantier ; 4) augmentation de l'efficacité ; 5) diminution de la grosseur des équipes ; 6) possibilité de plusieurs autres analyses (notion suivante)."
     ],
+    renvoi: [["avantages-bim6", 0]],
+    renvoiTexte: "Ne pas mêler avec les autres listes d'avantages (cours 6)",
     cle: { label: "À retenir", html: "Six avantages : <strong>coordination</strong> des plans · représentation <strong>réaliste</strong> pour le client · <strong>moins de conflits</strong> en chantier · plus d'<strong>efficacité</strong> · équipes <strong>plus petites</strong> · d'autres <strong>analyses</strong>." },
     widget: box => triWidget(box, {
       titre: "Avantage du cours ?", consigne: "Lesquels sont des avantages du BIM selon la diapo 61 ?",
@@ -5225,9 +5263,11 @@ MODULES.push({
       D.text(ctx, (k + 1) + ". " + N[k], w / 2, 18, { align: "center", color: C.rebar, weight: 500, size: 13 });
     }},
     texte: [
-      "Parmi les <b>analyses possibles avec le BIM</b> (diapo 62) : les <b>analyses d'éclairage et d'ensoleillement</b> ; les <b>analyses d'efficacité énergétique</b> ; les <b>analyses structurales</b> ; l'<b>estimation de quantités</b> ; la <b>détection d'interférences</b> ; etc.",
-      "Elles découlent de ce qui précède : le modèle est <b>quantitatif</b> (quantités, 5D), ses éléments sont <b>paramétrés</b> (analyse structurale, comme la CAO), il est <b>géoréférencé</b> (ensoleillement selon la position), il porte des données énergétiques (6D) et il superpose les disciplines (détection d'interférences, le « clash detection » de Navisworks). Les chiffres de l'animation sont des exemples."
+      "Les analyses de la diapo 62 : éclairage et ensoleillement ; efficacité énergétique ; analyses structurales ; estimation de quantités ; détection d'interférences ; etc.",
+      "Chacune vient d'une propriété du modèle : géoréférencé (ensoleillement), données énergétiques (6D), éléments paramétrés (structure), quantitatif (5D), disciplines superposées (interférences). Les chiffres de l'animation sont des exemples."
     ],
+    renvoi: [["usages-bim", 0], ["clash", 0]],
+    renvoiTexte: "Estimation et conflits, en détail",
     cle: { label: "À retenir", html: "Cinq analyses : <strong>éclairage et ensoleillement</strong> · <strong>efficacité énergétique</strong> · <strong>structurale</strong> · <strong>estimation de quantités</strong> · <strong>détection d'interférences</strong>." },
     widget: box => triWidget(box, {
       titre: "Quelle analyse ?", consigne: "Pour chaque question qu'on pose au modèle, l'analyse BIM qui y répond.",
@@ -5298,9 +5338,10 @@ MODULES.push({
       else D.text(ctx, "maquettes coordonnées et géoréférencées", w / 2, h - 12, { align: "center", color: C.muted, size: 11 });
     }},
     texte: [
-      "La <b>détection d'interférences</b> (<b>clash detection</b> en anglais) est <b>un des principaux avantages du BIM</b>. Comme les maquettes sont <b>coordonnées et géoréférencées</b>, on peut les superposer et vérifier si des éléments entrent en conflit.",
-      "Les logiciels BIM (<b>Revit</b>, <b>BIMvision</b>, etc.) permettent d'analyser les maquettes d'<b>architecture</b>, de <b>structure</b> et de <b>mécanique</b>, et d'identifier si des éléments entrent en conflit. Le cours 6 détaille les types de conflits et la démarche (sujet « La détection des conflits »)."
+      "La détection d'interférences (clash detection) est <b>un des principaux avantages</b> du BIM : comme les maquettes sont <b>coordonnées et géoréférencées</b>, on peut les superposer et vérifier si des éléments entrent en conflit (Revit, BIMvision : architecture, structure, mécanique)."
     ],
+    renvoi: [["clash", 0], ["clash", 2]],
+    renvoiTexte: "Définition, types de conflits et démarche : cours 6",
     cle: { label: "À retenir", html: "Détection d'interférences = <strong>un des principaux avantages</strong> du BIM, possible parce que les maquettes sont <strong>coordonnées et géoréférencées</strong> · Revit, BIMvision : architecture + structure + mécanique." },
     widget: box => etapesWidget(box, {
       titre: "Les analyses possibles avec le BIM (diapos 63 à 74)", label: "Analyse",
@@ -5349,6 +5390,8 @@ MODULES.push({
       "<b>Interopérabilité</b> : <b>capacité qu'ont des outils BIM de différents fournisseurs d'échanger des données et de fonctionner avec ces données transférées</b> (c'est le rôle du format ouvert <b>IFC</b>, vu au cours 5).",
       "<b>GéoBIM</b> (application Web d'<b>ESRI</b>) permet de <b>réunir et de connecter les deux plateformes nuagiques Autodesk et ESRI</b> : on visualise les données du projet et on les intègre dans une solution <b>cloud to cloud</b>, donc une <b>meilleure coordination</b> au sein des équipes."
     ],
+    renvoi: [["avantages-bim6", 2]],
+    renvoiTexte: "IFC, BCF et CDE : cours 6",
     cle: { label: "À retenir", html: "Interopérabilité = des outils de <strong>fournisseurs différents</strong> qui <strong>échangent</strong> des données et <strong>travaillent avec</strong> · <strong>GéoBIM</strong> (ESRI) relie les nuages <strong>Autodesk</strong> (BIM) et <strong>ESRI</strong> (SIG)." },
     widget: box => triWidget(box, {
       titre: "Vrai ou faux ?", consigne: "Diapos 79 à 81.",
@@ -5381,6 +5424,8 @@ MODULES.push({
       "Le <b>BIM</b> (modélisation des données du bâtiment) est un <b>processus dynamique de création de maquettes riches en informations pour l'ensemble du cycle de vie</b> d'un projet de construction.",
       "La maquette BIM est composée de <b>cas d'usage</b> : <b>chaque étape d'avancement</b> du projet est un cas d'usage, et <b>chaque dimension BIM</b> (3D, 4D, 5D, 6D, 7D et +) en est un aussi. Ces dimensions ont une <b>finalité spécifique</b> : <b>estimer le coût</b>, <b>planifier le calendrier</b>, <b>fixer la date d'achèvement</b>, <b>gérer la durabilité future</b>."
     ],
+    renvoi: [["bim", 1], ["bim", 4]],
+    renvoiTexte: "La définition du BIM : cours 5",
     cle: { label: "À retenir", html: "BIM = <strong>processus dynamique</strong>, maquettes <strong>riches en informations</strong>, <strong>tout le cycle de vie</strong> · cas d'usage = chaque <strong>étape</strong> + chaque <strong>dimension</strong> · finalités : coût, calendrier, date d'achèvement, durabilité." },
     widget: box => triWidget(box, {
       titre: "Est-ce un cas d'usage de la maquette ?", consigne: "Diapo 4.",
@@ -5398,10 +5443,12 @@ MODULES.push({
       G.echelle(ctx, t, w, h, { titre: "Les couches de données = les dimensions BIM", niveaux: [["2D", "X et Y : DAO-SIG"], ["3D", "X, Y, Z : géométrie, conflits"], ["4D", "BIM + temps : calendrier"], ["5D", "BIM + coûts : budget"], ["6D", "durabilité (énergétique)"], ["7D", "gestion des installations"]] });
     }},
     texte: [
-      "Les <b>couches de données</b> s'appellent les <b>dimensions BIM</b> : <b>2D</b> = X et Y (DAO-SIG) ; <b>3D</b> = X, Y et Z (DAO-SIG-<b>IFC</b>) ; <b>4D</b> = BIM + <b>temps</b> (planification des tâches et des équipes) ; <b>5D</b> = BIM + <b>coûts</b> (estimation et analyse) ; <b>6D</b> = <b>optimisation de la durabilité (énergétique)</b> ; <b>7D</b> = <b>gestion du bâtiment et analyse du cycle de vie</b>.",
-      "Avantage principal de chacune (diapo 7) : <b>3D géométrie</b> → visualisation, <b>détection des conflits</b>, coordination ; <b>4D temps</b> → planification du site, réduction des délais ; <b>5D coût</b> → <b>suivi des coûts en temps réel</b>, contrôle budgétaire ; <b>6D durabilité</b> → efficacité énergétique, développement durable ; <b>7D gestion des installations</b> → exploitation efficace du bâtiment sur sa durée de vie.",
-      "Attention : la diapo 5 écrit aussi « BIM + Exploitation = 6D » et « BIM + Gestion actif = 7D », et la conférence du MTQ dit 6D = exploitation, 7D = éco-conception. Le tableau de la diapo 7 (6D durabilité, 7D gestion des installations) est celui du cours 5 : c'est la version à retenir, en reconnaissant les autres formulations."
+      "Le cours 6 reprend les dimensions du cours 5 et ajoute l'<b>avantage principal</b> de chacune (diapo 7) : 3D visualisation et conflits · 4D délais · 5D suivi des coûts en temps réel · 6D efficacité énergétique · 7D exploitation sur la durée de vie. Tout est réuni dans le tableau du cours 5.",
+      "Ce qu'il faut surtout savoir ici : <b>trois formulations</b> circulent pour la 6D et la 7D. Retiens celle du cours, et reconnais les autres."
     ],
+    tableau: {"titre": "6D et 7D : trois versions (piège d'examen)", "entetes": ["Source", "6D", "7D"], "lignes": [["Cours 5 et cours 6, diapo 7 : <b>à retenir</b>", "durabilité (énergie)", "gestion des installations (cycle de vie)"], ["Cours 6, diapo 5", "BIM + exploitation", "BIM + gestion d'actifs"], ["Conférence MTQ (M. Dion)", "exploitation", "éco-conception"]], "note": "Rappel : 2D = X, Y (DAO-SIG) · 3D = X, Y, Z (DAO-SIG-IFC) · 4D = BIM + temps · 5D = BIM + coûts."},
+    renvoi: [["dimensions-bim", 0]],
+    renvoiTexte: "Le tableau complet des dimensions : cours 5",
     cle: { label: "À retenir", html: "<strong>3D</strong> géométrie · <strong>4D</strong> temps · <strong>5D</strong> coût · <strong>6D</strong> durabilité · <strong>7D</strong> gestion des installations (cycle de vie)." },
     widget: box => etapesWidget(box, {
       titre: "Dimension → apport → avantage (diapo 7)", label: "Dimension",
@@ -5420,9 +5467,9 @@ MODULES.push({
       G.cartes(ctx, t, w, h, { titre: "Traditionnellement 2D à 7D… puis", cols: 3, cumul: true, items: [["8D", "sécurité"], ["9D", "construction allégée"], ["10D", "industrialisation"]] });
     }},
     texte: [
-      "Traditionnellement, les dimensions BIM vont de <b>2D à 7D</b>. L'évolution des exigences pousse plusieurs organisations à étendre le BIM à <b>8D, 9D et 10D</b>, pour intégrer la <b>sécurité</b>, la <b>construction allégée</b> (économique, « lean ») et l'<b>industrialisation</b>.",
-      "<b>8D sécurité</b> : évaluations des risques, planification de la sécurité → meilleure sécurité du site. <b>9D construction allégée</b> : productivité, flux de travail, optimisation des ressources → <b>réduction des déchets</b>. <b>10D industrialisation</b> : <b>préfabrication, modulaire</b>, automatisation → livraison plus rapide, standardisation."
+      "Traditionnellement, les dimensions vont de 2D à 7D ; l'évolution des exigences pousse plusieurs organisations à aller jusqu'à la 10D."
     ],
+    tableau: {"titre": "8D, 9D, 10D", "entetes": ["Dim.", "On intègre", "Ce qu'on y gagne"], "lignes": [["8D", "sécurité : évaluation des risques, planification de la sécurité", "meilleure sécurité du site"], ["9D", "construction allégée (« lean ») : productivité, flux de travail, optimisation des ressources", "réduction des déchets"], ["10D", "industrialisation : préfabrication, modulaire, automatisation", "livraison plus rapide, standardisation"]]},
     cle: { label: "À retenir", html: "<strong>8D sécurité</strong> · <strong>9D construction allégée</strong> (lean, moins de déchets) · <strong>10D industrialisation</strong> (préfabrication, modulaire)." },
     widget: box => triWidget(box, {
       titre: "Quelle dimension ?", consigne: "Diapos 6 et 7.",
@@ -5442,9 +5489,11 @@ MODULES.push({
       G.cartes(ctx, t, w, h, { titre: "Quatre familles de logiciels BIM", cols: 2, items: [["Modélisation 3D", "Revit, ArchiCAD, Tekla…"], ["Coordination et 4D", "Navisworks, Dynamo, Synchro"], ["Plateformes (CDE)", "Forma, Trimble Connect, Procore"], ["Visionneuses gratuites", "BIMvision, Solibri, BIMx"]] });
     }},
     texte: [
-      "<b>Modélisation (conception 3D et paramétrique)</b> : <b>Revit</b> (Autodesk, la référence pour les grands projets multidisciplinaires), <b>ArchiCAD</b> (Graphisoft, pionnier apprécié des architectes, OpenBIM), <b>Tekla Structures</b> (Trimble, structures : béton armé, charpente métallique), <b>Allplan</b> (Nemetschek, répandu en Europe), <b>Vectorworks Architect</b> (petits et moyens studios), <b>BricsCAD BIM</b> (basé sur le DWG, pour passer de la CAO au BIM).",
-      "<b>Coordination, 4D et simulation</b> : <b>Navisworks Manage</b> (détection des conflits, simulations 4D), <b>Dynamo</b> (programmation visuelle libre, couplée à Revit, automatise les tâches), <b>Synchro Pro</b> (phasage 4D). <b>Plateformes collaboratives et CDE</b> (environnement de données commun) : <b>Autodesk Forma</b> (anciennement ACC / BIM 360), <b>Trimble Connect</b>, <b>Procore</b>. <b>Visionneuses gratuites</b> : <b>BIMvision</b> (IFC légère), <b>Solibri Viewer</b> (lecture et vérification IFC), <b>BIMx</b> (maquettes d'Archicad)."
+      "Le cours 6 classe les logiciels BIM selon leur <b>rôle</b> : c'est la bonne façon de les apprendre pour l'examen. La pyramide DAO / SIG / SIG Web et les logiciels libres de droit sont au cours 5."
     ],
+    tableau: {"titre": "Les logiciels BIM par rôle", "entetes": ["Rôle", "Logiciels", "À retenir"], "lignes": [["Modélisation (3D paramétrique)", "Revit · ArchiCAD · Tekla Structures · Allplan · Vectorworks Architect · BricsCAD BIM", "Revit (Autodesk) = référence des grands projets multidisciplinaires · ArchiCAD (Graphisoft) = pionnier, architectes, OpenBIM · Tekla (Trimble) = structures béton armé et acier · Allplan (Nemetschek) = Europe · Vectorworks = petits et moyens studios · BricsCAD = basé sur le DWG, pour passer de la CAO au BIM"], ["Coordination, 4D, simulation", "Navisworks Manage · Dynamo · Synchro Pro", "Navisworks = conflits + simulations 4D · Dynamo = programmation visuelle couplée à Revit, automatise · Synchro = phasage 4D"], ["Plateformes collaboratives (CDE)", "Autodesk Forma (ex-ACC / BIM 360) · Trimble Connect · Procore", "CDE = environnement de données commun"], ["Visionneuses gratuites", "BIMvision · Solibri Viewer · BIMx", "BIMvision = IFC légère · Solibri = lecture et vérification IFC · BIMx = maquettes d'ArchiCAD"]]},
+    renvoi: [["logiciels", 0], ["logiciels", 3]],
+    renvoiTexte: "Les logiciels du cours 5",
     cle: { label: "À retenir", html: "Modélisation : <strong>Revit</strong>, ArchiCAD, <strong>Tekla</strong> (structures)… · Coordination/4D : <strong>Navisworks</strong> (conflits + 4D), Dynamo, Synchro · CDE : <strong>Autodesk Forma</strong> (ex-ACC/BIM 360), Trimble Connect, Procore · Visionneuses : <strong>BIMvision</strong>, Solibri, BIMx." },
     widget: box => triWidget(box, {
       titre: "Quel rôle pour ce logiciel ?", consigne: "Diapos 8 et 9.",
@@ -5555,10 +5604,11 @@ MODULES.push({
       D.text(ctx, "on déplace le mur →", w / 2, 18, { align: "center", color: C.muted, size: 11 });
     }},
     texte: [
-      "1) <b>Contraintes et relations intelligentes</b> : en DAO (AutoCAD), un bloc « fenêtre » posé sur un bloc « mur » n'y est <b>pas connecté</b> : si on déplace le mur, la fenêtre reste <b>suspendue dans le vide</b>. En BIM, la fenêtre est un <b>objet basé sur un hôte</b> : elle n'existe que par rapport à un mur. C'est la « <b>cohérence conceptuelle</b> ».",
-      "2) <b>LOD</b> : un bloc DAO a un niveau de détail <b>purement graphique</b> ; l'objet BIM suit les <b>LOD</b>. 3) <b>Interopérabilité</b> : le bloc DAO est en format <b>natif (.dwg, .dxf)</b> ; l'objet BIM est conçu pour la collaboration via le format <b>IFC</b>, lu par pratiquement tous les logiciels. 4) <b>Calcul métrique automatisé</b> : un bloc DAO se <b>compte à la main</b> (ou par extraction d'attributs souvent incomplète) ; l'objet BIM est <b>auto-comptant</b> (volume, surface, poids) : si on remplace un composant en bois, coûts et quantités se recalculent instantanément.",
-      "Détail du critère 1 : si le mur est épaissi, la fenêtre ajuste son embrasure ; si le mur est supprimé, la fenêtre signale une erreur ou est retirée. Pour les critères 3 et 4 : le bloc DAO peut poser des difficultés d'intégration (géométrie, annotations, géoréférence) ; l'objet BIM en IFC est lu par les logiciels des structures, des ingénieurs, des architectes."
+      "Un bloc DAO est une forme <b>statique</b> ; un objet BIM est un <b>conteneur d'informations</b>. Les 4 différences du cours, critère par critère :"
     ],
+    tableau: {"titre": "Bloc DAO 3D contre objet BIM 3D", "entetes": ["Critère", "Bloc DAO 3D (AutoCAD)", "Objet BIM 3D"], "lignes": [["1. Relations", "posé sur le mur sans y être connecté : on déplace le mur, la fenêtre reste dans le vide", "objet <b>hôte</b> : la fenêtre n'existe que par rapport au mur ; elle le suit, ajuste son embrasure s'il s'épaissit, signale une erreur s'il disparaît (« cohérence conceptuelle »)"], ["2. LOD", "niveau de détail purement graphique", "suit les niveaux de développement (LOD 100 à 500)"], ["3. Interopérabilité", "format natif (.dwg, .dxf) : intégration difficile (géométrie, annotations, géoréférence)", "conçu pour la collaboration en <b>IFC</b>, lu par pratiquement tous les logiciels"], ["4. Calcul métrique", "compté à la main (ou extraction d'attributs souvent incomplète)", "<b>auto-comptant</b> (volume, surface, poids) : on remplace un composant, coûts et quantités se recalculent"]]},
+    renvoi: [["principes", 2], ["lod", 2]],
+    renvoiTexte: "Voir aussi : le bloc CAO (cours 5) et les LOD",
     cle: { label: "À retenir", html: "4 différences : <strong>relations</strong> (objet <strong>hôte</strong> : la fenêtre suit le mur) · <strong>LOD</strong> (vs détail graphique) · <strong>IFC</strong> (vs .dwg/.dxf natif) · <strong>auto-comptant</strong> (vs comptage manuel)." },
     widget: box => triWidget(box, {
       titre: "Bloc DAO ou objet BIM ?", consigne: "Diapos 17 et 18.",
@@ -5579,10 +5629,12 @@ MODULES.push({
       G.cartes(ctx, t, w, h, { titre: "Trois avantages des modèles 3D BIM", cols: 1, items: [["1. Contrôle total, moins d'erreurs", "détection préventive des conflits"], ["2. Cohérence absolue des documents", "un mur déplacé → plans, coupes à jour"], ["3. Soutenabilité, analyse énergétique", "ombrage, apport solaire, thermique"]] });
     }},
     texte: [
-      "1) <b>Contrôle total et réduction des erreurs (clash detection)</b> : en DAO, un conduit d'air qui croise une poutre en béton armé n'est souvent découvert <b>qu'en chantier</b> (surcoûts, délais) ; en BIM, la <b>détection préventive</b> identifie automatiquement les conflits entre les modèles architectural, structurel et technique (<b>MEP</b>), corrigés dans la maquette. 2) <b>Cohérence absolue des documents</b> : plus de dessins séparés ; si on déplace un mur, <b>plans, coupes, élévations</b> se mettent à jour (<b>synchronisation automatique</b>).",
-      "3) <b>Soutenabilité et analyse énergétique</b> : orientation et stratigraphie → simulations d'<b>ombrage</b>, d'<b>apport solaire</b> et de <b>comportement thermique</b> dès les phases préliminaires.",
-      "<b>Modélisation 3D contre BIM</b> (diapo 21) : la modélisation 3D montre <b>forme et taille</b> avec des <b>objets simples</b>, quantités calculées <b>à part</b>, coordination limitée, pas de coûts ni de calendrier ; livrables : modèle, rendus, animation. Le BIM crée un modèle <b>riche en informations</b> avec des <b>éléments intelligents</b> (mur, porte), quantités <b>tirées du modèle</b>, <b>détection des conflits</b>, lien aux coûts et au calendrier (<b>4D/5D</b>), en conception, construction et <b>exploitation</b> ; livrables : modèle, plans, planification, quantités."
+      "Les <b>3 avantages des modèles 3D BIM</b> (à ne pas mêler aux 6 avantages du cours 5), en comparant avec la DAO :",
+      "<b>Modélisation 3D contre BIM</b> (diapo 21) : la 3D montre forme et taille avec des objets simples, sans coûts ni calendrier (livrables : modèle, rendus, animation). Le BIM ajoute l'information : éléments intelligents (mur, porte), quantités tirées du modèle, détection des conflits, lien aux coûts et au calendrier (4D/5D), de la conception à l'exploitation (livrables : modèle, plans, planification, quantités)."
     ],
+    tableau: {"titre": "Les 3 avantages des modèles 3D BIM", "entetes": ["Avantage", "En DAO", "En BIM"], "lignes": [["1. Contrôle des erreurs (clash detection)", "un conduit d'air qui croise une poutre est souvent découvert en chantier (surcoûts, délais)", "détection préventive et automatique des conflits entre les modèles architectural, structurel et MEP, corrigés dans la maquette"], ["2. Cohérence des documents", "dessins séparés, à corriger un par un", "on déplace un mur : plans, coupes et élévations se mettent à jour (synchronisation automatique)"], ["3. Soutenabilité, analyse énergétique", "—", "orientation et stratigraphie → simulations d'ombrage, d'apport solaire et de comportement thermique dès les phases préliminaires"]]},
+    renvoi: [["avantages-bim6", 0]],
+    renvoiTexte: "Les listes d'avantages comparées",
     cle: { label: "À retenir", html: "Avantages : <strong>moins d'erreurs</strong> (conflits avant le chantier) · <strong>documents cohérents</strong> (synchronisation) · <strong>analyse énergétique</strong> · BIM = 3D + <strong>information</strong>, quantités du modèle, 4D/5D." },
     widget: box => triWidget(box, {
       titre: "Modélisation 3D ou BIM ?", consigne: "Diapo 21.",
@@ -5665,9 +5717,9 @@ MODULES.push({
       G.echelle(ctx, t, w, h, { titre: "Un élément se précise au fil du projet", niveaux: [["100", "Conceptuel : bloc, symbole"], ["200", "Géométrie approximative"], ["300", "Géométrie précise"], ["350", "Précise + connexions"], ["400", "Prêt pour la fabrication"], ["500", "Tel que construit, vérifié"]] });
     }},
     texte: [
-      "<b>LOD 100 (conceptuel)</b> : pré-conception, symboles 2D et <b>masses</b> indiquant l'existence d'un élément ; un simple bloc ; information <b>approximative</b>. <b>LOD 200 (géométrie approximative)</b> : quantité, taille, forme, emplacement <b>approximatifs</b> (murs, colonnes, grilles). <b>LOD 300 (géométrie précise)</b> : quantité, taille, emplacement et orientation <b>précis</b> ; utilisable pendant la construction, <b>semblable à un document de construction</b>.",
-      "<b>LOD 350 (précise avec connexions)</b> : comme le 300, plus les <b>interfaces, supports et connexions</b> avec les autres composants : sert à la <b>coordination entre disciplines</b> ; on mesure directement sur le modèle, sans notes. <b>LOD 400 (prêt pour la fabrication)</b> : informations complètes de <b>fabrication et d'assemblage</b>, transmises aux <b>fournisseurs</b> (colonnes, poutres, contreventements, séquence de montage). <b>LOD 500 (tel que construit)</b> : représentation <b>vérifiée sur le chantier</b>, avec ce qu'il faut pour l'<b>exploitation et la maintenance</b> (numéro de modèle, date de fabrication, dates d'achat)."
+      "Du LOD 100 au LOD 500, l'élément passe de l'intention au tel que construit. La dernière colonne suit l'exemple de la <b>porte</b> (diapo 36) : un seul tableau pour les deux."
     ],
+    tableau: {"titre": "Les six LOD, et la porte", "entetes": ["LOD", "Nom", "Ce que contient le modèle", "La porte"], "lignes": [["100", "conceptuel", "symbole 2D ou masse : l'élément existe ; un simple bloc, information approximative", "ouverture envisagée dans un mur (études préliminaires)"], ["200", "géométrie approximative", "quantité, taille, forme, emplacement approximatifs (murs, colonnes, grilles)", "largeur et emplacement estimés (comparer des options)"], ["300", "géométrie précise", "quantité, taille, emplacement, orientation précis ; utilisable en construction, comme un document de construction", "dimensions et emplacement exacts (plans, coordination)"], ["350", "précise + connexions", "300 + interfaces, supports, connexions avec les autres composants : coordination entre disciplines ; on mesure sur le modèle, sans notes", "lien précis avec le mur et son encadrement (raccords entre lots)"], ["400", "prêt pour la fabrication", "infos complètes de fabrication et d'assemblage, transmises aux fournisseurs (colonnes, poutres, séquence de montage)", "composants et détails de pose (préparation de l'exécution)"], ["500", "tel que construit", "représentation vérifiée au chantier, avec ce qu'il faut pour l'exploitation et la maintenance (n° de modèle, dates)", "modèle mis à jour selon les relevés après la pose"]]},
     cle: { label: "À retenir", html: "<strong>100</strong> conceptuel · <strong>200</strong> approximatif · <strong>300</strong> précis · <strong>350</strong> + connexions · <strong>400</strong> fabrication · <strong>500</strong> tel que construit (exploitation)." },
     widget: box => etapesWidget(box, {
       titre: "Parcourir les 6 LOD (diapos 29 à 35)", label: "LOD",
@@ -5697,9 +5749,10 @@ MODULES.push({
       D.text(ctx, L[k][1], w / 2, h - 6, { align: "center", color: C.ink, size: 11 });
     }},
     texte: [
-      "Un bloc DAO a un niveau de détail <b>purement graphique</b> ; l'objet BIM suit la logique des LOD et <b>évolue au cours des phases</b>. Exemple de la <b>porte</b> (diapo 36) : <b>LOD 100 · Intention</b> (volume ou symbole ; études préliminaires) : une ouverture envisagée dans un mur. <b>LOD 200 · Approximatif</b> (comparer des options) : largeur et emplacement estimés. <b>LOD 300 · Précis</b> (plans et coordination) : dimensions et emplacement exacts.",
-      "<b>LOD 350 · Interfaces</b> (vérifier les raccords entre lots) : lien précis avec le mur et son encadrement. <b>LOD 400 · Fabrication</b> (préparation de l'exécution) : composants et détails de pose documentés. <b>LOD 500 · Vérifié</b> (exploitation et maintenance) : modèle mis à jour selon les relevés après la pose. Chaque LOD précise le détail des objets, mais aussi leur <b>emplacement, orientation et juxtaposition</b>."
+      "L'exemple de la porte est dans la colonne de droite du tableau de la notion 3. À retenir en plus : chaque LOD précise le détail des objets, mais aussi leur <b>emplacement</b>, leur <b>orientation</b> et leur <b>juxtaposition</b> ; un bloc DAO, lui, n'a qu'un niveau de détail graphique."
     ],
+    renvoi: [["lod", 2]],
+    renvoiTexte: "Le tableau des LOD et de la porte",
     cle: { label: "À retenir", html: "Porte : <strong>100</strong> ouverture envisagée · <strong>200</strong> largeur estimée · <strong>300</strong> dimensions exactes · <strong>350</strong> lien avec le mur · <strong>400</strong> détails de pose · <strong>500</strong> mise à jour après relevé." },
     widget: box => triWidget(box, {
       titre: "Quel LOD pour cette porte ?", consigne: "Diapo 36.",
@@ -5731,9 +5784,10 @@ MODULES.push({
       G.echelle(ctx, t, w, h, { titre: "Maturité = degré de collaboration et d'intégration", niveaux: [["Niveau 0", "DAO-CAO : 2D, sans collaboration"], ["Niveau 1", "BIM solitaire"], ["Niveau 2", "BIM collaboratif (standard actuel)"], ["Niveau 3", "iBIM : BIM intégré"]] });
     }},
     texte: [
-      "Les <b>niveaux de maturité du BIM</b> décrivent le <b>degré de collaboration et d'intégration des processus numériques</b> dans un projet. Il en existe <b>quatre</b> : <b>niveau 0 (DAO-CAO)</b>, <b>niveau 1 (BIM solitaire)</b>, <b>niveau 2 (BIM collaboratif, standard actuel)</b>, <b>niveau 3 (iBIM, BIM intégré)</b>. On passe d'un niveau à l'autre selon le <b>niveau de collaboration</b>.",
-      "En <b>mai 2011</b>, le <b>gouvernement britannique</b> publie une stratégie pour <b>réduire le coût des infrastructures publiques</b> : les entreprises candidates aux <b>appels d'offres publics</b> doivent atteindre le <b>niveau 2</b>, et le <b>niveau 3</b> devait être déployé progressivement sur les projets centralisés <b>d'ici 2016</b>. Le Royaume-Uni impose aussi le BIM dans les <b>projets résidentiels de grande hauteur</b>."
+      "Les niveaux de maturité décrivent le <b>degré de collaboration</b> : on monte d'un niveau quand on collabore davantage. Le cours 5 (Bew et Richards, 2008) et le cours 6 décrivent les mêmes 4 niveaux : tout est réuni dans ce tableau.",
+      "<b>R.-U., mai 2011</b> : pour réduire le coût des infrastructures publiques, le gouvernement britannique exige le <b>niveau 2</b> aux appels d'offres publics et vise le niveau 3 pour 2016 ; il impose aussi le BIM aux résidentiels de grande hauteur."
     ],
+    tableau: {"titre": "Les niveaux de maturité du BIM", "entetes": ["Niveau", "Nom", "Comment on travaille", "Formats", "Limites"], "lignes": [["0", "DAO-CAO (cours 5 : CAO sur papier)", "2D, papier ou fichiers non intégrés ; aucune collaboration", "DWG, PDF", "données dispersées, erreurs fréquentes"], ["1", "BIM solitaire", "3D pour concevoir, 2D pour documenter ; EDC géré par l'entrepreneur, mais chacun ses données", "DWG, formats propriétaires", "coordination restreinte, fichiers non interopérables"], ["2", "BIM collaboratif : <b>standard actuel</b>", "un modèle 3D par discipline → modèle fédéré, détection des conflits ; CDE", "IFC, BCF (ou COBie)", "dépend de la qualité des échanges et des standards"], ["3", "iBIM, BIM intégré (ouvert)", "modèle unique, centralisé, dans le nuage, en temps réel ; 4D à 7D intégrées", "IFC, OpenBIM", "complexité organisationnelle, gouvernance et sécurité des données"]], "note": "Exigences : niveau 2 = consignes du niveau 1 + logiciel compatible IFC ou COBie · niveau 3 = norme de données ouvertes, cadres contractuels, formation des clients publics (notions 3 et 4)."},
     cle: { label: "À retenir", html: "<strong>0</strong> DAO-CAO · <strong>1</strong> BIM solitaire · <strong>2</strong> BIM collaboratif (standard actuel) · <strong>3</strong> iBIM · <strong>R.-U., mai 2011</strong> : niveau 2 exigé aux appels d'offres publics, niveau 3 visé pour 2016." },
     widget: box => etapesWidget(box, {
       titre: "Les 4 niveaux (diapos 40 à 51)", label: "Niveau",
@@ -5751,8 +5805,8 @@ MODULES.push({
       G.cartes(ctx, t, w, h, { titre: "Avant la collaboration", cols: 2, items: [["Niveau 0", "2D, papier ou fichiers isolés"], ["Niveau 1", "3D conception + 2D documentation"], ["Données dispersées", "forte probabilité d'erreurs"], ["EDC géré par l'entrepreneur", "chacun gère ses données"]] });
     }},
     texte: [
-      "<b>Niveau 0 (DAO-CAO)</b> : <b>CAO 2D</b>, <b>sans collaboration</b> ni partage de modèles ; échanges surtout sur <b>papier</b> ou fichiers numériques non intégrés. <b>Rarement utilisé</b> aujourd'hui.",
-      "<b>Niveau 1 (BIM solitaire)</b> : collaboration <b>limitée</b> : <b>CAO 3D pour la conception</b>, <b>2D pour la documentation</b> ; les données sont partagées électroniquement via un <b>environnement de données commun (EDC)</b> géré par l'entrepreneur. La collaboration reste <b>nulle ou faible</b>, car <b>chacun crée et gère ses propres données</b>. EDC = plateforme numérique unique qui centralise, gère et partage toute l'information d'un projet (plans, maquettes, contrats, rapports)."
+      "Niveau 0 : CAO 2D, sans partage de modèles ; rarement utilisé aujourd'hui. Niveau 1 : « solitaire » parce que chacun crée et gère ses propres données, même s'il les partage par un <b>EDC</b> géré par l'entrepreneur.",
+      "EDC (environnement de données commun, CDE en anglais) = plateforme numérique unique qui centralise, gère et partage toute l'information d'un projet (plans, maquettes, contrats, rapports)."
     ],
     cle: { label: "À retenir", html: "Niveau <strong>0</strong> : 2D, papier, aucune collaboration · niveau <strong>1</strong> : <strong>3D</strong> conception + <strong>2D</strong> documentation, <strong>EDC</strong>, chacun ses données (solitaire)." },
     widget: box => triWidget(box, {
@@ -5777,8 +5831,8 @@ MODULES.push({
       D.text(ctx, "échanges en IFC / COBie (OpenBIM)", cx, 16, { align: "center", color: C.ink, size: 12, weight: 500 });
     }},
     texte: [
-      "<b>Niveau 2 (BIM collaboratif, standard actuel)</b> : <b>chaque discipline</b> (architecture, structure, MEP, CVCA/HVAC) élabore <b>son propre modèle 3D</b>. Les données sont partagées dans un <b>format commun</b> (souvent <b>IFC</b> et OpenBIM, ou <b>COBie</b>), ce qui crée un <b>modèle fédéré</b> et permet la <b>coordination</b> et la <b>détection des conflits</b>. La force de ce niveau : la <b>collaboration et l'échange d'information</b>.",
-      "Pour atteindre le niveau 2, une organisation doit : 1) <b>respecter toutes les consignes du niveau 1</b> ; 2) <b>installer un logiciel de CAO compatible avec les formats courants</b> comme <b>IFC ou COBie</b> (Construction Operations Building Information Exchange)."
+      "Chaque discipline (architecture, structure, MEP, CVCA) élabore son propre modèle 3D ; on les partage dans un format commun (IFC et OpenBIM, ou COBie) pour former un <b>modèle fédéré</b> : coordination et détection des conflits. Sa force : la collaboration et l'échange d'information.",
+      "Pour atteindre le niveau 2 : 1) respecter toutes les consignes du niveau 1 ; 2) installer un logiciel de CAO compatible avec les formats courants comme IFC ou COBie (Construction Operations Building Information Exchange)."
     ],
     cle: { label: "À retenir", html: "Niveau 2 : <strong>un modèle 3D par discipline</strong>, échangés en <strong>IFC / COBie</strong> → <strong>modèle fédéré</strong>, détection des conflits · exige : consignes du niveau 1 + logiciel compatible <strong>IFC ou COBie</strong>." },
     widget: box => triWidget(box, {
@@ -5804,8 +5858,8 @@ MODULES.push({
       D.text(ctx, "une modification se répercute instantanément", w / 2, h - 4, { align: "center", color: C.muted, size: 11 });
     }},
     texte: [
-      "<b>Niveau 3 (iBIM, BIM intégré)</b>, souvent appelé <b>BIM ouvert</b> : <b>intégration complète et interopérabilité totale</b>. Tous les acteurs travaillent sur un <b>modèle unique, centralisé, accessible en temps réel dans le nuage</b> ; les données <b>4D, 5D et 6D/7D</b> sont intégrées dans la maquette, ce qui <b>élimine les informations contradictoires</b>. Une modification de l'ingénieur structure se répercute <b>instantanément</b> chez l'architecte ou l'économiste. C'est l'<b>aboutissement de la démarche BIM</b>.",
-      "Le niveau 3 nécessite : 1) une nouvelle norme de <b>« données ouvertes »</b> pour partager les données à l'échelle mondiale ; 2) de <b>nouveaux cadres contractuels</b> pour les projets BIM ; 3) la <b>formation des clients du secteur public</b> au BIM."
+      "Tous les acteurs travaillent sur <b>un modèle unique</b>, centralisé, dans le nuage : une modification de l'ingénieur en structure se répercute tout de suite chez l'architecte ou l'économiste, et les données 4D à 7D sont dans la maquette. C'est l'aboutissement de la démarche BIM.",
+      "Le niveau 3 exige : 1) une nouvelle norme de « données ouvertes » pour partager les données à l'échelle mondiale ; 2) de nouveaux cadres contractuels pour les projets BIM ; 3) la formation des clients du secteur public."
     ],
     cle: { label: "À retenir", html: "Niveau 3 = <strong>modèle unique</strong>, <strong>centralisé</strong>, <strong>nuage</strong>, <strong>temps réel</strong>, 4D à 7D intégrées · exige : norme de <strong>données ouvertes</strong>, <strong>cadres contractuels</strong>, <strong>formation des clients publics</strong>." },
     widget: box => triWidget(box, {
@@ -5826,10 +5880,11 @@ MODULES.push({
       G.cartes(ctx, t, w, h, { titre: "Niveau : formats → collaboration", cols: 2, items: [["0 : DWG, PDF", "quasi inexistante"], ["1 : DWG, propriétaires", "limitée"], ["2 : IFC, BCF (+ CDE)", "avancée entre acteurs"], ["3 : IFC, OpenBIM", "complète et simultanée"]] });
     }},
     texte: [
-      "<b>Niveau 0</b> : plans 2D, documents isolés ; <b>DWG, PDF</b> ; collaboration <b>quasi inexistante</b> ; limites : données dispersées, forte probabilité d'erreurs. <b>Niveau 1</b> : introduction de la 3D, données en partie structurées ; <b>DWG, formats propriétaires</b> ; collaboration <b>limitée</b> ; limites : coordination restreinte, fichiers non interopérables.",
-      "<b>Niveau 2</b> : maquettes disciplinaires <b>fédérées</b>, interopérabilité par formats ouverts, usage d'un <b>CDE</b> ; <b>IFC, BCF</b> ; collaboration <b>avancée</b> ; limite : dépend de la qualité des échanges et des standards. <b>Niveau 3</b> : modèle unique, données centralisées en temps réel ; <b>IFC, OpenBIM</b> ; collaboration <b>complète et simultanée</b> ; limites : <b>complexité organisationnelle</b>, exigences fortes en <b>gouvernance et sécurité des données</b>.",
-      "Le cours 5 présentait le même schéma (Bew et Richards, 2008) avec d'autres mots : niveau 1 = 2D et 3D par fichiers, niveau 2 = BIM par discipline, niveau 3 = iBIM intégré et interopérable. Les deux descriptions concordent."
+      "La synthèse de la diapo 52 (formats, collaboration, limites de chaque niveau) est maintenant le tableau de la notion 1 : relis-la là. Les questions ci-dessous restent pour t'entraîner.",
+      "Le cours 5 présentait le même schéma (Bew et Richards, 2008) avec d'autres mots : les deux descriptions concordent."
     ],
+    renvoi: [["maturite", 0]],
+    renvoiTexte: "Le tableau de synthèse",
     cle: { label: "À retenir", html: "Formats : <strong>0</strong> DWG/PDF · <strong>1</strong> DWG/propriétaires · <strong>2</strong> IFC/BCF · <strong>3</strong> IFC/OpenBIM · limites du 3 : <strong>complexité organisationnelle</strong>, <strong>gouvernance et sécurité</strong>." },
     widget: box => triWidget(box, {
       titre: "Quel niveau ?", consigne: "Diapo 52 (synthèse).",
@@ -5999,9 +6054,9 @@ MODULES.push({
       D.text(ctx, ["1. Clash dur : deux objets au même endroit", "2. Clash mou : pas d'espace de dégagement", "3. Clash 4D : même endroit, même moment"][k], cx, h - 8, { align: "center", color: C.alert, size: 12, weight: 500 });
     }},
     texte: [
-      "1) <b>Clash dur</b> (<b>hard clash</b>) : <b>deux objets physiques occupent le même espace</b> en même temps. Ex. une <b>gaine de ventilation qui traverse une poutre en béton</b>, un <b>tuyau qui coupe un mur</b>. 2) <b>Clash mou ou de dégagement</b> (<b>soft clash</b>, clearance) : <b>manque d'espace prévu autour d'un équipement</b>, ce qui empêche son bon fonctionnement ou sa <b>maintenance</b> ; surtout des <b>erreurs de conception</b>. Ex. un <b>panneau électrique bloqué par une conduite</b>.",
-      "3) <b>Clash temporel ou 4D</b> (<b>workflow / 4D clash</b>) : conflits liés au <b>planning</b> et à l'occupation de l'espace sur le chantier. Ex. <b>deux disciplines ou plus prévues au même endroit en même temps</b>."
+      "Trois types de conflits, à savoir reconnaître sur un exemple :"
     ],
+    tableau: {"titre": "Les 3 types de conflits", "entetes": ["Type", "Définition", "Exemple"], "lignes": [["Dur (hard clash)", "deux objets physiques occupent le même espace en même temps", "gaine de ventilation qui traverse une poutre en béton ; tuyau qui coupe un mur"], ["Mou ou de dégagement (soft clash, clearance)", "manque d'espace prévu autour d'un équipement pour son fonctionnement ou sa maintenance ; surtout des erreurs de conception", "panneau électrique bloqué par une conduite"], ["Temporel ou 4D (workflow / 4D clash)", "conflit lié au planning et à l'occupation de l'espace sur le chantier", "deux disciplines ou plus prévues au même endroit en même temps"]]},
     cle: { label: "À retenir", html: "<strong>Dur</strong> : 2 objets, même espace (gaine / poutre) · <strong>mou</strong> : pas de <strong>dégagement</strong> pour l'accès ou l'entretien (panneau électrique bloqué) · <strong>4D</strong> : même endroit, <strong>même moment</strong> (planning)." },
     widget: box => triWidget(box, {
       titre: "Quel type de clash ?", consigne: "Diapos 66 à 68.",
@@ -6060,10 +6115,11 @@ MODULES.push({
       D.text(ctx, "kg CO₂e/m²", x + bw / 2, y0 + 14, { align: "center", color: C.muted, size: 10 });
     }},
     texte: [
-      "Le <b>couplage BIM-SIG-ACV</b> (analyse du cycle de vie) fait passer de la donnée détaillée du bâtiment ou du pont à l'<b>analyse d'impact territoriale et environnementale</b> : intégrées dans un SIG, les données permettent une analyse de l'<b>empreinte carbone</b> à l'échelle du <b>quartier ou de la ville</b>. Deux volets : 1) le <b>carbone incorporé</b> (embodied) : émissions liées aux <b>matériaux</b> (extraction, fabrication, transport) ; le SIG multiplie surfaces, hauteurs ou volumes par des <b>facteurs d'émission</b> (ADEME, INIES, Ecoinvent) ; 2) le <b>carbone opérationnel</b> : émissions liées à l'<b>énergie pendant l'occupation</b> (chauffage, climatisation, éclairage), avec des modèles énergétiques urbains (<b>UBEM</b>, ex. EnergyPlus).",
-      "Méthode en <b>4 étapes</b> : 1) <b>collecte des données géospatiales</b> (emprises cadastrales, hauteurs, étages, usages) ; 2) <b>assignation des archétypes et facteurs GES</b> (kg CO₂e/m² selon structure et chauffage) ; 3) <b>calcul de l'ACV spatialisée</b> (incorporé + opérationnel sur la durée de vie, ex. <b>50 ans</b>) ; 4) <b>visualisation 3D et scénarios</b> (bâtiments les plus émetteurs, rénovation). Unité : <b>kg CO₂e/m²</b> (kilogramme d'équivalent CO₂ par mètre carré).",
+      "Le couplage BIM-SIG-ACV (analyse du cycle de vie) fait passer de la donnée du bâtiment ou du pont à l'<b>empreinte carbone du quartier ou de la ville</b>. Unité : kg CO₂e/m² (kilogramme d'équivalent CO₂ par mètre carré).",
+      "Méthode en 4 étapes : 1) collecte des données géospatiales (emprises cadastrales, hauteurs, étages, usages) ; 2) assignation des archétypes et facteurs GES (kg CO₂e/m²) ; 3) calcul de l'ACV spatialisée (incorporé + opérationnel sur la durée de vie, ex. 50 ans) ; 4) visualisation 3D et scénarios (bâtiments les plus émetteurs, rénovation).",
       "Outils cités : QGIS, ArcGIS Pro, CityGML ; EnergyPlus, Rhino/CitySim, plugiciels Revit/IFC vers SIG ; bases Empreinte (ADEME), INIES, Gestimat, Ecoinvent."
     ],
+    tableau: {"titre": "Les deux volets du carbone", "entetes": ["Volet", "Ce que c'est", "Comment on l'estime"], "lignes": [["Carbone incorporé (embodied)", "émissions des matériaux : extraction, fabrication, transport", "le SIG multiplie surfaces, hauteurs ou volumes par des facteurs d'émission (ADEME, INIES, Ecoinvent)"], ["Carbone opérationnel", "émissions de l'énergie pendant l'occupation : chauffage, climatisation, éclairage", "modèles énergétiques urbains (UBEM, ex. EnergyPlus)"]]},
     cle: { label: "À retenir", html: "<strong>Incorporé</strong> = matériaux (extraction, fabrication, transport) · <strong>opérationnel</strong> = énergie à l'occupation · 4 étapes : <strong>collecte</strong> → <strong>archétypes et facteurs GES</strong> → <strong>ACV spatialisée</strong> → <strong>visualisation et scénarios</strong> · unité <strong>kg CO₂e/m²</strong>." },
     widget: box => triWidget(box, {
       titre: "Carbone incorporé ou opérationnel ?", consigne: "Diapo 71.",
@@ -6083,9 +6139,12 @@ MODULES.push({
       G.cartes(ctx, t, w, h, { titre: "Le calcul des coûts en BIM 5D", cols: 2, cumul: true, items: [["1. Structurer (LOD)", "détail + propriétés"], ["2. Extraire (QTO)", "volumes, surfaces, unités"], ["3. Appliquer les prix (BPU)", "fourniture, pose, main-d'œuvre"], ["4. Mettre à jour (DPGF)", "devis recalculé (DQE)"]] });
     }},
     texte: [
-      "<b>BIM 5D</b> en 4 étapes : 1) <b>structuration du modèle (LOD)</b> : niveau de détail et propriétés matérielles des éléments ; 2) <b>extraction automatique (QTO)</b> : <b>volumes</b> (béton), <b>surfaces</b> (murs), <b>unités</b> (fenêtres) tirés de la maquette ; 3) <b>application des BPU</b> (bases de prix) : objets liés à des ratios de prix (fourniture, pose, main-d'œuvre, équipement) ; 4) <b>mise à jour et DPGF dynamique</b> (décomposition du prix global et forfaitaire) : chaque modification recalcule le devis, et le <b>devis quantitatif estimatif (DQE)</b> est réévalué en temps réel à chaque variante.",
-      "Les <b>quantités deviennent plus faciles à contrôler</b> : les objets renseignés alimentent <b>nomenclatures et métrés</b>. <b>Mur</b> → surface, épaisseur → métré (si les règles de modélisation sont maîtrisées) ; <b>porte</b> → type, dimensions → nomenclature (si les propriétés sont complètes) ; <b>équipement</b> → référence, localisation → comparaison (si les informations sont cohérentes)."
+      "Le cours 5 opposait le comptage manuel (50 à 80 % du temps d'estimation) au BIM ; le cours 6 détaille la démarche <b>5D en 4 étapes</b> :",
+      "Contrôle des quantités : mur → surface, épaisseur → métré ; porte → type, dimensions → nomenclature ; équipement → référence, localisation → comparaison (à condition que le modèle soit bien renseigné)."
     ],
+    tableau: {"titre": "Le BIM 5D en 4 étapes", "entetes": ["Étape", "Sigle", "Ce qu'on fait"], "lignes": [["1. Structurer le modèle", "LOD", "niveau de détail et propriétés matérielles des éléments"], ["2. Extraire les quantités", "QTO", "volumes (béton), surfaces (murs), unités (fenêtres) tirés automatiquement de la maquette"], ["3. Appliquer les prix", "BPU", "objets liés à des bases de prix : fourniture, pose, main-d'œuvre, équipement"], ["4. Mettre à jour", "DPGF / DQE", "chaque modification recalcule le devis : décomposition du prix global et forfaitaire, devis quantitatif estimatif réévalué en temps réel"]]},
+    renvoi: [["usages-bim", 0]],
+    renvoiTexte: "Méthode traditionnelle contre BIM : cours 5",
     cle: { label: "À retenir", html: "5D : <strong>LOD</strong> → <strong>QTO</strong> (extraction des quantités) → <strong>BPU</strong> (prix) → <strong>DPGF/DQE</strong> recalculés en temps réel · mur → métré · porte → nomenclature · équipement → comparaison." },
     widget: box => etapesWidget(box, {
       titre: "Les 4 étapes du BIM 5D (diapo 73)", label: "Étape",
@@ -6167,9 +6226,12 @@ MODULES.push({
       if (u > 0.55) D.text(ctx, "métrés 80 % plus rapides · écart < 3 % · ROI positif : 3 sur 4", w / 2, h - 12, { align: "center", color: C.rebar, size: 11, weight: 500 });
     }},
     texte: [
-      "Principales <b>métriques</b> : 1) <b>modifications non budgétisées −40 %</b> (Stanford University <b>CIFE</b>) : la détection précoce des conflits économise jusqu'à <b>10 % de la valeur du contrat</b> ; 2) <b>demandes d'information (RFI) −34 % à −68 %</b> (ASCE) grâce aux maquettes fédérées ; 3) <b>ordres de modification −37 % à −48 %</b> : conflits résolus sur le modèle virtuel.",
-      "4) <b>Métrés 80 % plus rapides</b> : l'extraction automatique des quantités dans Revit accélère les devis de 80 %, avec un <b>écart d'estimation inférieur à 3 %</b> du coût réel ; 5) <b>ROI positif pour 75 % des utilisateurs</b> (McKinsey : <b>3 entreprises sur 4</b>), avec des économies de <b>10 à 20 %</b> sur les coûts de construction."
+      "Les métriques du cours 6 : modifications non budgétisées <b>−40 %</b> (Stanford CIFE ; la détection précoce des conflits économise jusqu'à 10 % de la valeur du contrat) · demandes d'information (RFI) <b>−34 à −68 %</b> (ASCE) · ordres de modification <b>−37 à −48 %</b> · métrés <b>80 % plus rapides</b> (écart d'estimation &lt; 3 %) · ROI positif pour <b>3 entreprises sur 4</b> (McKinsey), économies de 10 à 20 %.",
+      "Le cours donne <b>plusieurs listes d'avantages</b> : le tableau dit d'où vient chacune, pour ne pas les mêler à l'examen."
     ],
+    tableau: {"titre": "Les listes d'avantages du cours, côte à côte", "entetes": ["Liste", "Les avantages"], "lignes": [["Cours 5, diapo 61 : <b>6 avantages du BIM</b>", "coordination des plans · représentation réaliste pour le client · moins de conflits en chantier · plus d'efficacité · équipes plus petites · d'autres analyses"], ["Cours 6 : <b>3 avantages des modèles 3D BIM</b>", "contrôle des erreurs (conflits) · cohérence des documents · analyse énergétique"], ["Cours 6 : <b>avantages en chiffres</b> (ci-dessus)", "modifs non budgétisées −40 % · RFI −34 à −68 % · ordres de modification −37 à −48 % · métrés 80 % plus rapides · ROI positif 3 sur 4"], ["Cours 6 : <b>autres avantages</b> (notion 2)", "VDC · contrôle de qualité (3DLS) · Lean · PCI · GTB · IA"], ["Geyser : <b>bénéfices pour un entrepreneur</b>", "bris des silos · processus · qualité · décisions · moins d'erreurs · moins de coûts"]]},
+    renvoi: [["dimensions-bim", 3], ["donnees-3d", 4], ["conf-geyser", 2]],
+    renvoiTexte: "Chaque liste à sa place",
     cle: { label: "À retenir", html: "Modifs non budgétisées <strong>−40 %</strong> · RFI <strong>−34 à −68 %</strong> · ordres de modification <strong>−37 à −48 %</strong> · métrés <strong>80 % plus rapides</strong> (écart &lt; 3 %) · ROI positif <strong>3 sur 4</strong>, économies <strong>10 à 20 %</strong>." },
     widget: box => triWidget(box, {
       titre: "Associe le chiffre", consigne: "Diapo 82 : quel chiffre va avec quelle métrique ?",
@@ -6188,9 +6250,9 @@ MODULES.push({
       G.cartes(ctx, t, w, h, { titre: "Avantages du BIM en construction", cols: 2, items: [["VDC", "80 % des erreurs corrigées"], ["Contrôle de qualité", "scan laser 3D (3DLS)"], ["BIM-Lean", "moins de gaspillage"], ["BIM-PCI", "conception intégrée (SQI)"], ["Exploitation et GTB", "jumeau dynamique"], ["BIM et IA", "dialoguer avec la maquette"]] });
     }},
     texte: [
-      "<b>Coordination multidisciplinaire et VDC</b> (conception et construction virtuelles) : liaison de fichiers (<b>Revit Link</b>) et outil <b>« Copier/Contrôler »</b> pour synchroniser trames et niveaux ; <b>80 % des erreurs sur site</b> détectées et corrigées ; quantités plus rapides, meilleure <b>DMT</b> (durée moyenne de traitement), suivi des <b>QRT</b> (questions-réponses techniques). <b>Contrôle de qualité</b> : le <b>scan laser 3D (3DLS)</b> relève l'existant avec exactitude (nuage de points pour Revit, revue à distance).",
-      "<b>BIM-Lean</b> : simuler les flux, <b>réduire le gaspillage</b> et les temps de cycle. <b>BIM-PCI</b> (processus de conception intégrée) : <b>intelligence collective</b>, valorisée par la <b>SQI</b> (Société québécoise des infrastructures). <b>BIM exploitation et GTB</b> (gestion technique du bâtiment) : capteurs reliés à la maquette → <b>jumeau numérique dynamique</b>, maintenance augmentée. <b>BIM et IA</b> : interfaces en langage naturel (<b>NLP</b>) pour <b>interroger la maquette</b> sans maîtriser les logiciels."
+      "Six autres avantages, chacun avec son sigle :"
     ],
+    tableau: {"titre": "Les autres avantages du BIM", "entetes": ["Avantage", "Ce que ça apporte"], "lignes": [["VDC (conception et construction virtuelles)", "coordination multidisciplinaire : liaison de fichiers (Revit Link), « Copier/Contrôler » pour synchroniser trames et niveaux ; <b>80 % des erreurs sur site</b> détectées et corrigées ; meilleure DMT (durée moyenne de traitement), suivi des QRT (questions-réponses techniques)"], ["Contrôle de qualité (3DLS)", "le scan laser 3D relève l'existant avec exactitude : nuage de points pour Revit, revue à distance"], ["BIM-Lean", "simuler les flux, réduire le gaspillage et les temps de cycle"], ["BIM-PCI (processus de conception intégrée)", "intelligence collective, valorisée par la SQI"], ["BIM exploitation et GTB (gestion technique du bâtiment)", "capteurs reliés à la maquette → jumeau numérique dynamique, maintenance augmentée"], ["BIM et IA", "interfaces en langage naturel (NLP) pour interroger la maquette sans maîtriser les logiciels"]]},
     cle: { label: "À retenir", html: "<strong>VDC</strong> (Revit Link, 80 % des erreurs) · <strong>3DLS</strong> (qualité) · <strong>Lean</strong> (gaspillage) · <strong>PCI</strong> (SQI) · <strong>GTB</strong> (jumeau dynamique) · <strong>IA</strong> (NLP)." },
     widget: box => triWidget(box, {
       titre: "Quel avantage ?", consigne: "Diapos 83 à 86.",
@@ -6265,9 +6327,10 @@ MODULES.push({
       G.cartes(ctx, t, w, h, { titre: "Les différents usages BIM", cols: 2, items: [["Capter et représenter", "balayage laser, arpentage"], ["Planifier et concevoir", "conceptualisation"], ["Simuler et quantifier", "conflits, quantités, coûts"], ["Construction et fabrication", "préfabrication, logistique"], ["Opération et maintenance", "suivi des actifs"], ["Surveillance et contrôle", "BIM en chantier, IoT"], ["Liaison et extension", "BIM/devis, BIM/GIS"]] });
     }},
     texte: [
-      "Pour Geyser, le BIM = <b>Building Information Modeling & Management</b> : la <b>gestion de l'information du bâtiment via des modèles 3D</b>, un <b>ensemble de processus de gestion de la donnée</b> applicable <b>tout au long du cycle de vie</b> : <b>conception, construction, occupation, entretien, rénovation, démolition</b>.",
-      "Les <b>usages BIM</b> en 7 familles : <b>capter et représenter</b> (documentation 2D, tel-que-construit, balayage laser, arpentage) ; <b>planifier et concevoir</b> (conceptualisation, planification de la construction, analyse de valeur) ; <b>simuler et quantifier</b> (détection des conflits, réalité augmentée, relevé de quantités, validation des codes, constructibilité, estimation des coûts) ; <b>construction et fabrication</b> (préfabrication, logistique, gestion des déchets) ; <b>opération et maintenance</b> (suivi des actifs, inspection, mise en service) ; <b>surveillance et contrôle</b> (automatisation du bâtiment, BIM en chantier, BMS et IoT) ; <b>liaison et extension</b> (BIM/devis, BIM/GIS, BIM/OM)."
+      "Pour Geyser, BIM = Building Information <b>Modeling & Management</b> : la gestion de l'information du bâtiment par des modèles 3D, sur tout le cycle de vie (conception, construction, occupation, entretien, rénovation, démolition).",
+      "Les usages BIM en <b>7 familles</b> :"
     ],
+    tableau: {"titre": "Les 7 familles d'usages BIM (Geyser)", "entetes": ["Famille", "Exemples d'usages"], "lignes": [["Capter et représenter", "documentation 2D, tel-que-construit, balayage laser, arpentage"], ["Planifier et concevoir", "conceptualisation, planification de la construction, analyse de valeur"], ["Simuler et quantifier", "détection des conflits, réalité augmentée, relevé de quantités, validation des codes, constructibilité, estimation des coûts"], ["Construction et fabrication", "préfabrication, logistique, gestion des déchets"], ["Opération et maintenance", "suivi des actifs, inspection, mise en service"], ["Surveillance et contrôle", "automatisation du bâtiment, BIM en chantier, BMS et IoT"], ["Liaison et extension", "BIM/devis, BIM/GIS, BIM/OM"]]},
     cle: { label: "À retenir", html: "BIM = Building Information <strong>Modeling & Management</strong> · gestion de la donnée sur le <strong>cycle de vie</strong> (conception → démolition) · 7 familles d'usages : capter, planifier, simuler, construire, opérer, surveiller, lier." },
     widget: box => triWidget(box, {
       titre: "Dans quelle famille d'usages ?", consigne: "Diapo « Les différents usages BIM ».",
@@ -6308,9 +6371,10 @@ MODULES.push({
       G.cartes(ctx, t, w, h, { titre: "Nos usages concrets", cols: 3, items: [["Visualisation 3D"], ["Constructibilité"], ["Coordination"], ["Balayage laser"], ["Analyse de planchers"], ["Réalité augmentée"], ["Planification 4D"], ["BIM en chantier"], ["Capture de réalité"]] });
     }},
     texte: [
-      "<b>Visualisation 3D</b> (mieux comprendre les espaces) ; <b>analyse de constructibilité</b> (examiner méthodes et processus pour repérer obstacles, erreurs de conception, retards et dépassements <b>avant</b> la coordination avec les sous-traitants) ; <b>coordination interdisciplinaire</b> (structure et mécanique, conflits résolus avant la construction ou la fabrication) ; <b>balayage laser</b> (nuage de points d'un bâti, d'un terrain, de la végétation : fixe, mobile ou volant) ; <b>analyse de planchers</b> (<b>planéité des dalles</b> au balayeur laser) ; <b>réalité augmentée</b> (objets virtuels superposés au réel, ex. <b>hôpital Santa-Cabrini</b>) ; <b>planification 4D</b> (valider le <b>séquençage</b> dans le temps) ; <b>BIM en chantier</b> (modèles sur tablette ou téléphone : inspecter, demander des précisions, listes de vérification) ; <b>capture de réalité</b> (<b>photos 360</b> pour comparer l'état du chantier dans le temps).",
-      "<b>Standardisation BIM au Québec</b> : certification <b>CanBIM</b>, <b>BIM Forum LOD</b>, norme <b>ISO 19650</b>, <b>buildingSMART</b>, <b>IQC 4.0</b>, <b>feuilles de route gouvernementales</b> pour le BIM. L'industrie est « en cours de standardisation »."
+      "Neuf usages concrets chez Geyser, à reconnaître sur une description :",
+      "Standardisation BIM au Québec : certification <b>CanBIM</b>, <b>BIM Forum LOD</b>, norme <b>ISO 19650</b>, buildingSMART, IQC 4.0, feuilles de route gouvernementales. L'industrie est « en cours de standardisation »."
     ],
+    tableau: {"titre": "Les usages concrets chez Geyser", "entetes": ["Usage", "Ce que c'est"], "lignes": [["Visualisation 3D", "mieux comprendre les espaces"], ["Analyse de constructibilité", "repérer obstacles, erreurs de conception, retards et dépassements avant la coordination avec les sous-traitants"], ["Coordination interdisciplinaire", "structure et mécanique : conflits résolus avant la construction ou la fabrication"], ["Balayage laser", "nuage de points d'un bâti, d'un terrain, de la végétation (fixe, mobile ou volant)"], ["Analyse de planchers", "planéité des dalles au balayeur laser"], ["Réalité augmentée", "objets virtuels superposés au réel (hôpital Santa-Cabrini)"], ["Planification 4D", "valider le séquençage dans le temps"], ["BIM en chantier", "modèles sur tablette ou téléphone : inspecter, demander des précisions, listes de vérification"], ["Capture de réalité", "photos 360 pour comparer l'état du chantier dans le temps"]]},
     cle: { label: "À retenir", html: "Usages : visualisation, <strong>constructibilité</strong>, coordination, <strong>balayage laser</strong>, <strong>planéité des dalles</strong>, <strong>réalité augmentée</strong> (Santa-Cabrini), <strong>4D</strong>, BIM en chantier, <strong>photos 360</strong> · normes : CanBIM, BIM Forum LOD, <strong>ISO 19650</strong>, buildingSMART." },
     widget: box => triWidget(box, {
       titre: "Quel usage concret ?", consigne: "Diapos « Nos usages concrets ».",
@@ -6364,6 +6428,8 @@ MODULES.push({
       "<b>Dimensions du BIM</b> selon le MTMD : <b>4D (temps)</b>, <b>5D (coût)</b>, <b>6D (exploitation)</b>, <b>7D (éco-conception)</b>. Attention : le cours 5 et le tableau du cours 6 donnent <b>6D = durabilité</b> et <b>7D = gestion des installations</b> ; à l'examen, préciser la source si on cite la version du MTMD.",
       "<b>Spécialités des ouvrages d'art</b> : BIM-<b>hydraulique</b>, BIM-<b>géotechnique</b>, BIM-<b>structure</b>, BIM-<b>environnement</b>. <b>Modèles d'information</b> : <b>modélisation des données (BIM)</b>, <b>photogrammétrie</b>, <b>LiDAR</b>, <b>systèmes d'information géographique (SIG)</b>."
     ],
+    renvoi: [["rappels-bim6", 1]],
+    renvoiTexte: "Les trois versions de la 6D et de la 7D",
     cle: { label: "À retenir", html: "MTMD : 4D <strong>temps</strong> · 5D <strong>coût</strong> · 6D <strong>exploitation</strong> · 7D <strong>éco-conception</strong> (≠ cours) · spécialités : <strong>hydraulique, géotechnique, structure, environnement</strong> · modèles : <strong>BIM, photogrammétrie, LiDAR, SIG</strong>." },
     widget: box => triWidget(box, {
       titre: "Dimension, spécialité ou modèle d'information ?", consigne: "Diapo 4.",
@@ -6411,9 +6477,10 @@ MODULES.push({
       D.text(ctx, "la planification 4D était réaliste", w / 2, 36, { align: "center", color: C.rebar, size: 11 });
     }},
     texte: [
-      "Applications par spécialité, toujours avec <b>interopérabilité</b>, <b>transfert « direct »</b> du modèle BIM vers les outils d'analyse et <b>moins d'erreurs de double saisie</b> : <b>structure</b> → <b>ADA, CSI, SAFI</b> ; <b>hydraulique</b> → <b>HEC-RAS, OpenFlows, Flow 3D</b> (réutiliser la topographie) ; <b>géotechnique</b> → <b>Plaxis 3D</b> ; <b>environnement</b> → SIG, <b>MELCCFP</b> (génération automatisée des demandes de <b>CA</b> et calcul des aires protégées). <b>Simulation 4D</b> : intègre le <b>temps</b>, montre l'évolution du chantier étape par étape ; au <b>pont Touzel</b> (Sheldrake, Côte-Nord, 2024), la vidéo juxtapose simulation et chantier réel et confirme que la <b>planification était réaliste</b>.",
-      "<b>Projet en soumission</b> (présenté avec le <b>remplacement du pont de l'Île-d'Orléans</b>) : <b>partage de la maquette fédérée en appel d'offres</b> et une <b>application de gestion de chantier</b> pour la surveillance du MTMD : calcul des quantités, gestion des <b>DMT</b>, suivi des <b>QRT</b>, contrôle de la qualité, échéanciers, CA environnemental. Puis le <b>jumeau numérique</b> et la question : « <b>La prochaine génération d'ouvrages d'art sera-t-elle intelligente ?</b> » (numérique et IA, comme en aéronautique)."
+      "Chaque spécialité reçoit le modèle BIM « directement » dans ses outils d'analyse (interopérabilité, moins de double saisie). <b>Simulation 4D au pont Touzel</b> (Sheldrake, Côte-Nord, 2024) : la vidéo juxtapose simulation et chantier réel et confirme que la planification était réaliste.",
+      "<b>Pont de l'Île-d'Orléans</b> (projet en soumission) : maquette fédérée partagée en appel d'offres et application de gestion de chantier pour la surveillance du MTMD (quantités, DMT, QRT, qualité, échéanciers, CA environnemental). Puis le jumeau numérique : « La prochaine génération d'ouvrages d'art sera-t-elle intelligente ? »"
     ],
+    tableau: {"titre": "Applications par spécialité (MTMD)", "entetes": ["Spécialité", "Outils"], "lignes": [["Structure", "ADA, CSI, SAFI"], ["Hydraulique", "HEC-RAS, OpenFlows, Flow 3D (réutiliser la topographie)"], ["Géotechnique", "Plaxis 3D"], ["Environnement", "SIG, MELCCFP (demandes de CA automatisées, calcul des aires protégées)"]]},
     cle: { label: "À retenir", html: "Structure : <strong>ADA, CSI, SAFI</strong> · hydraulique : <strong>HEC-RAS</strong>, OpenFlows, Flow 3D · géotechnique : <strong>Plaxis 3D</strong> · environnement : SIG, MELCCFP · <strong>4D au pont Touzel</strong> · <strong>pont de l'Île-d'Orléans</strong> : maquette fédérée en appel d'offres, jumeau numérique." },
     widget: box => triWidget(box, {
       titre: "Quelle spécialité ?", consigne: "Diapos 17 à 20 : à quelle spécialité va ce logiciel ?",
@@ -6829,6 +6896,7 @@ const TXT = Object.assign({
   prof: "Le prof a précisé",
   examen: "🎯 Pour l'examen",
   survol: "Hors de la liste du prof : lis-la une fois pour le contexte, sans y mettre d'énergie.",
+  renvoi: "Déjà vu en détail",
   ajout: "➕ Notion ajoutée pour couvrir la liste du prof, à partir de sources générales : valide-la avec tes notes de cours.",
   ficheLegende: "🎯 = demandé explicitement par le prof · 💤 = hors de sa liste, à survoler.",
   badges: " Badges des graphiques : « Données du cours » à connaître · « Calcul exact » fiable · « Modèle illustratif » pour la tendance seulement.",
@@ -7328,6 +7396,12 @@ function renderModule(mod, cible) {
     if (s.prof) sec.append(el("div", { class: "prof" }, `<span class="lab">${TXT.prof}</span>${s.prof}`));
     if (s.examen) sec.append(el("div", { class: "exam" }, `<span class="lab">${TXT.examen}</span>${s.examen}`));
     if (s.ajout) sec.append(el("p", { class: "note ajout" }, TXT.ajout));
+    /* { renvoi: [["sujet", notion], …], renvoiTexte } (v20) : « Déjà vu » = boutons vers la notion où la matière est expliquée en entier ; on écrit ici seulement ce que ce cours ajoute */
+    if (s.renvoi) { const r = el("div", { class: "renvoi" }); r.append(el("span", { class: "lab" }, s.renvoiTexte || TXT.renvoi));
+      s.renvoi.forEach(([id, n]) => { const m = MODULES.find(x => x.id === id); if (!m || !m.sections[n]) return;
+        const b = el("button", { type: "button", class: "link" }, `Sujet ${MODULES.indexOf(m) + 1} · ${m.sections[n].titre} →`);
+        b.addEventListener("click", () => go(id + "/" + n)); r.append(b); });
+      sec.append(r); }
     const duo = el("div", { class: "duo" });
     const text = el("div", { class: "text" });
     s.texte.slice(0, 2).forEach(t => text.append(el("p", {}, t)));
@@ -7337,6 +7411,10 @@ function renderModule(mod, cible) {
     if (s.anim) duo.append(buildStage(s.anim)); else duo.style.gridTemplateColumns = "1fr";
     duo.append(text);
     sec.append(duo);
+    /* { tableau: { titre, entetes: [...], lignes: [[...]], note } } : tableau de synthèse pleine largeur sous le texte (HTML permis dans les cellules) */
+    if (s.tableau) { const tb = s.tableau, w = el("div", { class: "chart tableau" });
+      w.innerHTML = `${tb.titre ? `<div class="chart-top"><h3>${tb.titre}</h3></div>` : ""}<div class="tbl-wrap"><table class="res synth"><thead><tr>${tb.entetes.map(x => `<th>${x}</th>`).join("")}</tr></thead><tbody>${tb.lignes.map(l => `<tr>${l.map((x, j) => `<td data-l="${tb.entetes[j]}">${x}</td>`).join("")}</tr>`).join("")}</tbody></table></div>${tb.note ? `<p class="note">${tb.note}</p>` : ""}`;
+      sec.append(w); }
     if (s.graphique) sec.append(buildChart(s.graphique));
     if (s.widget) { const w = el("div", { class: "chart" }); s.widget(w); sec.append(w); }
     const tb = testBlock(mod, i); if (tb) sec.append(tb);
