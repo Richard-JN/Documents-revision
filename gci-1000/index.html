@@ -428,6 +428,9 @@ h1{font-size:clamp(2.3rem,7vw,3.9rem);line-height:.98;letter-spacing:0}
 
 /* Pied de page */
 footer{border-top:2px solid var(--line);padding-top:12px}
+
+/* v22 : fond de page du sujet = sa matière (decor({ sujets })), voilée par la couleur de fond pour garder le texte lisible */
+:root.mat-fond body{background:linear-gradient(color-mix(in srgb,var(--bg) 80%,transparent),color-mix(in srgb,var(--bg) 88%,transparent)),var(--fond-tex) 0 0/180px,var(--bg);background-attachment:fixed}
 :root[data-partie="base"]{--steel:#2d5876;--rebar:#b4532a}@media (prefers-color-scheme:dark){:root[data-partie="base"]:not([data-theme="light"]){--steel:#86b4d8;--rebar:#e8925f}}:root[data-partie="base"][data-theme="dark"]{--steel:#86b4d8;--rebar:#e8925f}
 :root[data-partie="constituants"]{--steel:#7a5a1e;--rebar:#b4532a}@media (prefers-color-scheme:dark){:root[data-partie="constituants"]:not([data-theme="light"]){--steel:#dcb76c;--rebar:#e8925f}}:root[data-partie="constituants"][data-theme="dark"]{--steel:#dcb76c;--rebar:#e8925f}
 :root[data-partie="durci"]{--steel:#545b63;--rebar:#b4532a}@media (prefers-color-scheme:dark){:root[data-partie="durci"]:not([data-theme="light"]){--steel:#b9c0c8;--rebar:#e8925f}}:root[data-partie="durci"][data-theme="dark"]{--steel:#b9c0c8;--rebar:#e8925f}
@@ -895,7 +898,7 @@ Object.assign(QUIZ_DATA, {
         q: "Place chaque étape à son rang.", a: [
         ["1re étape", "Traitement du minerai de fer"], ["2e étape", "Production de la fonte au haut-fourneau"], ["3e étape", "Affinage dans un second four"], ["4e étape", "Coulée (lingot ou continue)"], ["5e étape", "Transformation en produits finis (laminage)"]],
         e: "Minerai → fonte (réduction) → affinage (oxydation) → coulée → laminage." },
-      { q: "Pourquoi dit-on que la fabrication de l'acier se fait en deux temps (réduction puis oxydation) ?", e: "Au haut-fourneau, on retire l'oxygène du minerai (réduction) ; il reste alors 3 à 5 % de carbone et des impuretés. À l'affinage, on retire cet excès de carbone et les impuretés en les combinant avec de l'oxygène (oxydation). L'aluminium, lui, ne demande qu'une réduction (électrolyse)." }
+      { retiree: true, q: "Pourquoi dit-on que la fabrication de l'acier se fait en deux temps (réduction puis oxydation) ?", e: "Au haut-fourneau, on retire l'oxygène du minerai (réduction) ; il reste alors 3 à 5 % de carbone et des impuretés. À l'affinage, on retire cet excès de carbone et les impuretés en les combinant avec de l'oxygène (oxydation). L'aluminium, lui, ne demande qu'une réduction (électrolyse)." }
     ],
     2: [
       { q: "Combien de carbone la fonte de première fusion contient-elle ?", o: ["0,05 à 0,26 %", "0,3 à 0,5 %", "3 à 5 %", "10 à 14 %"], r: 2, e: "3 à 5 % de carbone, plus du soufre et du phosphore : trop fragile pour la structure. 0,05 à 0,26 % : les aciers structuraux." },
@@ -1224,7 +1227,7 @@ Object.assign(QUIZ_DATA, {
       { q: "Pourquoi l'exemple d'Interface est-il « presque complètement circulaire » ?", e: "Interface vend le service du plancher plutôt que le tapis : il garde la maîtrise de toute la chaîne. Il pose des carreaux et ne remplace que ceux qui sont usés ; les vieux carreaux retournent à l'usine pour être recyclés, et les nouveaux sont faits à 98 % de matériaux recyclés ou d'origine biologique." }
     ],
     4: [
-      { q: "Quel exemple du cours illustre le mieux l'usage de matière post-consommation ?", o: ["Le four à oxygène en marche basique", "Le four électrique à arc qui refond de la ferraille triée", "Le haut-fourneau", "Le laminage à froid"], r: 1, e: "Le four électrique est excellent pour recycler la ferraille ; environ la moitié de l'acier canadien est recyclé." },
+      { retiree: true, q: "Quel exemple du cours illustre le mieux l'usage de matière post-consommation ?", o: ["Le four à oxygène en marche basique", "Le four électrique à arc qui refond de la ferraille triée", "Le haut-fourneau", "Le laminage à froid"], r: 1, e: "Le four électrique est excellent pour recycler la ferraille ; environ la moitié de l'acier canadien est recyclé." },
       { q: "Économie circulaire et matériaux", forme: "vrai", vf: [
         ["Les ajouts cimentaires (laitier, cendres volantes, fumée de silice) valorisent des sous-produits industriels.", true, "Laitier de haut-fourneau, cendres de centrales thermiques, fumée de silice de la production de silicium."],
         ["Le bois est un matériau technique au sens de l'économie circulaire.", false, "Non : c'est un matériau biologique, renouvelable."],
@@ -4870,9 +4873,11 @@ MODULES.push({
     }},
     texte: [
       "La fabrication de l'acier se fait en cinq étapes : 1) traitement du minerai de fer ; 2) production de la fonte dans un haut-fourneau ; 3) affinage de la fonte dans un second four ; 4) coulée de l'acier, en lingots ou en continu ; 5) transformation en produits finis, surtout par laminage.",
-      "Retenir la logique : on enlève d'abord l'oxygène du minerai (réduction, au haut-fourneau), ce qui laisse trop de carbone ; puis on enlève l'excès de carbone et les impuretés avec de l'oxygène (oxydation, à l'affinage). C'est la grande différence avec l'aluminium, produit en une seule étape de réduction.",
+      "Retenir la logique : on enlève d'abord l'oxygène du minerai (<strong>réduction</strong>, au haut-fourneau), ce qui laisse trop de carbone ; puis on enlève l'excès de carbone et les impuretés avec de l'oxygène (<strong>oxydation</strong>, à l'affinage). La comparaison avec l'aluminium (une seule étape) est faite une fois, dans le chapitre aluminium.",
       "Le minerai (hématite Fe₂O₃, magnétite Fe₃O₄, limonite, taconite) est pauvre : on le prétraite près de la mine. Il est broyé, le fer est séparé par des séparateurs magnétiques puis par flottaison ; il est alors pur à près de 70 %, parfois mis en boulettes de 12 à 15 mm. Le recyclage s'intègre au procédé : la moitié de l'acier canadien vient de ferraille, et chaque tonne d'acier recyclé épargne 1140 kg de minerai, 655 kg de charbon et 50 kg de chaux."
     ],
+    renvoi: [["aluminium-fabrication", 1]],
+    renvoiTexte: "Tableau acier contre aluminium (chapitre aluminium)",
     cle: { label: "Les 5 étapes", html: "<ol><li>Traitement du minerai</li><li>Fonte au haut-fourneau (réduction)</li><li>Affinage (oxydation)</li><li>Coulée : lingot ou continue</li><li>Laminage → produits finis</li></ol>" },
     widget: box => diagrammeWidget(box, {
       titre: "Place les étapes de fabrication de l'acier", source: "cours", vb: [600, 560], etiquette: [190, 44],
@@ -4954,10 +4959,11 @@ MODULES.push({
       });
     }},
     texte: [
-      "Pour transformer la fonte en acier, on retire les impuretés et on réduit le carbone en les combinant avec de l'oxygène : l'affinage est une oxydation. Les oxydes formés sont absorbés par le laitier.",
-      "Trois fours : le four à réverbère (inventé en 1870, coulée aux 6 à 12 h, remplacé dans les années 1960) ; le four à oxygène en marche basique, le plus populaire, qui souffle de l'oxygène pur (250 t en moins d'une heure, peu d'azote donc moins de vieillissement) ; le four électrique à arc, utile pour les aciers alliés et à outils et excellent pour le recyclage de la ferraille.",
-      "Le grand avantage du four électrique : on peut l'arrêter après usage, et il se prête bien au recyclage (coulée de quelques tonnes à 300 t aux 4 à 12 h). D'autres traitements raffinent certains alliages, par exemple le dégazage sous vide (retire l'oxygène et l'hydrogène dissous) ou l'ajout de calcium pour abaisser le soufre."
+      "Pour transformer la fonte en acier, on retire les impuretés et on réduit le carbone en les combinant avec de l'oxygène : l'affinage est une <strong>oxydation</strong>. Les oxydes formés sont absorbés par le laitier.",
+      "Trois fours se sont succédé (tableau). Aujourd'hui, le plus utilisé est le <strong>four à oxygène en marche basique</strong> ; le <strong>four électrique à arc</strong> est celui des aciers alliés et du recyclage de la ferraille.",
+      "D'autres traitements raffinent certains alliages, par exemple le dégazage sous vide (retire l'oxygène et l'hydrogène dissous) ou l'ajout de calcium pour abaisser le soufre."
     ],
+    tableau: {"titre": "Les 3 fours d'affinage", "entetes": ["Four", "Époque", "Rythme et capacité", "Particularités"], "lignes": [["Réverbère", "inventé en 1870, remplacé dans les années 1960", "coulée aux 6 à 12 h", "abandonné"], ["Oxygène (marche basique)", "le plus populaire aujourd'hui", "250 t en moins d'une heure", "souffle de l'oxygène pur ; peu d'azote, donc moins de vieillissement"], ["Électrique à arc", "actuel", "de quelques tonnes à 300 t, coulée aux 4 à 12 h", "aciers alliés et à outils · <strong>excellent pour recycler la ferraille</strong> · on peut l'arrêter après usage"]]},
     cle: { label: "Les 3 fours d'affinage", html: "<ul><li><strong>Réverbère</strong> : 1870, 6 à 12 h, abandonné</li><li><strong>Oxygène</strong> (marche basique) : le plus utilisé, rapide, O₂ pur</li><li><strong>Électrique</strong> : aciers alliés et à outils, recyclage, peut être arrêté</li></ul>" },
     widget: box => triWidget(box, {
       titre: "Quel four ?", consigne: "Associe chaque caractéristique à son four d'affinage.",
@@ -4991,9 +4997,10 @@ MODULES.push({
     }},
     texte: [
       "L'acier liquide est coulé soit en lingots individuels, soit en coulée continue. Les lingots sont aujourd'hui moins populaires : le refroidissement n'est pas uniforme, ce qui donne porosités, ségrégation chimique, impuretés et vides (retassure) ; ils doivent ensuite être relaminés en produits semi-finis.",
-      "En coulée continue, l'acier passe d'un panier répartiteur dans un moule en cuivre refroidi à l'eau, forme une peau rigide et sort en brame qu'on coupe à longueur : billettes, blooms, brames, ébauches de poutre. Ces aciers sont plus homogènes, ont moins d'imperfections et sont toujours calmés. C'est le procédé privilégié.",
-      "Désoxydation : un acier prêt à couler contient encore trop d'oxygène ; on ajoute du silicium ou de l'aluminium. Selon le degré de désoxydation, il y a 4 classes d'acier coulé en lingots : effervescent (aucun désoxydant, beaucoup de soufflures, peau à bas carbone, cœur impur), bloqué (un bouchon limite l'effervescence), semi-calmé (un peu de ferrosilicium) et calmé (complètement désoxydé, composition homogène, mais une retassure à couper en haut du lingot). La plupart des aciers de construction sont calmés ou semi-calmés ; un acier doit contenir au moins 0,1 % de silicium pour être entièrement calmé."
+      "En coulée continue, l'acier passe d'un panier répartiteur dans un moule en cuivre refroidi à l'eau, forme une peau rigide et sort en brame qu'on coupe à longueur : billettes, blooms, brames, ébauches de poutre. Ces aciers sont plus homogènes, ont moins d'imperfections et sont <strong>toujours calmés</strong>. C'est le procédé privilégié.",
+      "Désoxydation : un acier prêt à couler contient encore trop d'oxygène ; on ajoute du <strong>silicium ou de l'aluminium</strong> (au moins 0,1 % de silicium pour un acier entièrement calmé). Selon le degré de désoxydation, il y a 4 classes d'acier coulé en lingots (tableau). La plupart des aciers de construction sont calmés ou semi-calmés."
     ],
+    tableau: {"titre": "Les 4 classes d'acier coulé en lingots", "entetes": ["Classe", "Désoxydation", "Résultat"], "lignes": [["Effervescent", "aucun désoxydant", "beaucoup de soufflures, peau à bas carbone, cœur impur"], ["Bloqué", "un bouchon limite l'effervescence", "intermédiaire"], ["Semi-calmé", "un peu de ferrosilicium", "courant en construction"], ["Calmé", "complète (Si ≥ 0,1 %)", "composition homogène, mais une retassure à couper en haut du lingot · la coulée continue est toujours calmée"]]},
     cle: { label: "À retenir", html: "Lingot : moins uniforme (porosité, ségrégation, retassure) · <strong>coulée continue</strong> : plus homogène, <strong>toujours calmée</strong>, produits semi-finis (billette, bloom, brame) · 4 classes de lingots : effervescent, bloqué, semi-calmé, calmé" },
     widget: box => triWidget(box, {
       titre: "Lingot ou coulée continue ?", consigne: "Classe chaque énoncé.",
@@ -5029,9 +5036,10 @@ MODULES.push({
     }},
     texte: [
       "Le laminage est une mise en forme par déformation plastique. L'acier est fait de grains (cristaux où les atomes sont bien ordonnés) séparés par des joints de grains (zones de désordre). Quand on le déforme, les plans d'atomes glissent les uns sur les autres ; les joints de grains freinent ces glissements.",
-      "Laminage à froid (écrouissage) : les grains se déforment et leurs interactions rendent l'acier plus rigide et plus résistant (Fu peut doubler), mais moins ductile ; au-delà d'un certain point, il devient fragile et se fissure, et il faut un recuit pour continuer. Laminage à chaud (≈ 1200 °C) : les grains recristallisent, les propriétés mécaniques sont maintenues.",
+      "À froid, l'acier gagne en résistance ce qu'il perd en ductilité ; le recuit lui redonne sa ductilité ; à chaud, les grains recristallisent. Le tableau est la référence du cours pour l'écrouissage et le recuit : l'aluminium suit les mêmes règles (états H et O).",
       "Le sens du laminage compte : les grains et les inclusions s'allongent dans le sens des passes. La ductilité est meilleure dans le sens du laminage et la plus faible dans l'épaisseur (« travers court ») : des tôles épaisses fortement bridées en T peuvent subir un arrachement lamellaire au soudage. Une pièce forgée, dont les fibres suivent le profil, est plus résistante qu'une pièce usinée dans un bloc (tête de boulon)."
     ],
+    tableau: {"titre": "Écrouissage, recuit, laminage à chaud", "entetes": ["Opération", "Ce qui arrive aux grains", "Résistance", "Ductilité", "Pour l'aluminium"], "lignes": [["Laminage à froid (écrouissage)", "grains déformés, glissements freinés", "↑ (Fu peut doubler)", "↓ ; au-delà d'un point, fragile et fissuré", "état <strong>H</strong> (écroui)"], ["Recuit", "on réchauffe, puis refroidissement lent", "↓", "redonnée (métal « mou »)", "état <strong>O</strong>, vers 350 °C ; le soudage efface l'écrouissage de la même façon"], ["Laminage à chaud (≈ 1200 °C)", "recristallisation", "maintenue", "maintenue", "—"]]},
     cle: { label: "À retenir", html: "Laminage = déformation plastique · <strong>à froid</strong> : ↑ résistance, ↓ ductilité (recuit pour la redonner) · <strong>à chaud</strong> : recristallisation, propriétés maintenues · ductilité maximale dans le sens du laminage, minimale dans l'épaisseur · traitements thermiques + alliages = propriétés très variées" },
     graphique: {
       titre: "Écrouissage : passes successives au laminoir", source: "modele",
@@ -5110,10 +5118,13 @@ MODULES.push({
       D.text(ctx, E[k][0] + " : " + E[k][1], w / 2, h - 22, { align: "center", size: 13, color: C.ink, weight: 500 });
     }},
     texte: [
-      "Chrome (Cr) : résistance à la corrosion ; 0,1 à 0,9 % dans les aciers patinables, jusqu'à 12 % dans les inoxydables (non recommandés en charpente). Cuivre (Cu) : l'autre élément contre la corrosion. Silicium (Si) et aluminium (Al) : désoxydants (acier calmé ; au moins 0,1 % de Si pour être entièrement calmé). Columbium (Cb, niobium en Europe) : résistance, aciers HSLA. Molybdène (Mo) : résistance à haute température et à la corrosion. Nickel (Ni) : résilience à basse température et corrosion.",
-      "Vanadium (V) : structure à grains fins, aciers HSLA. Soufre (S) et phosphore (P) : des impuretés qui nuisent surtout à la ductilité et à la soudabilité ; limitées à 0,05 %. Bore, titane, azote et cobalt, en très faibles quantités, servent surtout aux aciers HSLA et trempés.",
+      "Après le carbone et le manganèse, une dizaine d'éléments ajustent la résistance, la résistance à la corrosion, la résilience ou la soudabilité. Le tableau donne le rôle de chacun.",
+      "Deux rôles à ne pas mêler : le <strong>silicium et l'aluminium désoxydent</strong> l'acier (acier calmé, voir la coulée), alors que le <strong>soufre et le phosphore</strong> sont des impuretés limitées à 0,05 %.",
       "Détails des notes : le silicium sert de désoxydant principal pour les profilés et, avec l'aluminium, pour les plaques ; les tôles conçues contre le déchirement lamellaire ont moins de 0,01 % de soufre ; le soufre combiné au plomb rend l'acier plus facile à usiner. Les éléments résiduels de la ferraille recyclée comptent aussi dans la composition."
     ],
+    tableau: {"titre": "Élément → rôle", "entetes": ["Élément", "Rôle", "Teneur, aciers concernés"], "lignes": [["Chrome (Cr)", "résistance à la corrosion", "0,1 à 0,9 % dans les patinables ; jusqu'à 12 % dans les inoxydables (non recommandés en charpente)"], ["Cuivre (Cu)", "l'autre élément contre la corrosion", "patinables"], ["Nickel (Ni)", "résilience à basse température, corrosion", "patinables"], ["Molybdène (Mo)", "résistance à haute température et à la corrosion", "—"], ["Silicium (Si), aluminium (Al)", "désoxydants", "au moins 0,1 % de Si pour un acier entièrement calmé"], ["Columbium (Cb, niobium en Europe), vanadium (V)", "résistance ; V : grains fins", "aciers HSLA"], ["Soufre (S), phosphore (P)", "impuretés : nuisent à la ductilité et à la soudabilité", "≤ 0,05 %"], ["Bore, titane, azote, cobalt", "très faibles quantités", "aciers HSLA et trempés"]]},
+    renvoi: [["acier-fabrication", 4]],
+    renvoiTexte: "Désoxydation et acier calmé : la coulée",
     cle: { label: "Élément → rôle", html: "C, Mn : les plus importants · Cr, Cu, Ni, Mo : corrosion · Si, Al : désoxydation (acier calmé) · Cb, V : résistance, grains fins (HSLA) · Mo : haute température · Ni : résilience à basse température · S, P : impuretés (≤ 0,05 %)" },
     widget: box => triWidget(box, {
       titre: "À quoi sert cet élément ?", consigne: "Choisis le rôle principal donné dans le cours.",
@@ -5147,10 +5158,10 @@ MODULES.push({
       D.text(ctx, k === 1 ? "← les aciers de construction modernes" : "", w / 2, h - 10, { align: "center", color: C.sage, size: 11 });
     }},
     texte: [
-      "Trois grandes familles. Les aciers non alliés (au carbone, ou carbone-manganèse) : ordinaires ou à haute résistance, ce sont les anciens aciers structuraux, avec les fontes (sans usage structural). Les aciers faiblement alliés : la très grande majorité des aciers de construction modernes. Les aciers alliés (aciers à outils, inoxydables…) : aucune application structurale.",
-      "Les faiblement alliés comprennent les aciers à haute résistance (HSLA, High Strength Low Alloy : on ajoute columbium et vanadium plutôt que du carbone), les aciers résistant à la corrosion atmosphérique (patinables : chrome, cuivre, nickel ; 4 à 6 fois plus résistants à la corrosion que l'acier au carbone) et les aciers traités thermiquement, trempés et revenus (limite élastique > 700 MPa, ex. 700Q, A514).",
-      "Les aciers patinables se protègent seuls : les cycles de mouillage et de séchage forment une pellicule d'oxyde très adhérente qui scelle l'acier. Les autres aciers se protègent par la peinture ou par un revêtement métallique (galvanisation, métallisation au zinc). La classification générale n'est régie par aucune norme, contrairement aux nuances."
+      "Trois grandes familles (tableau) : non alliés, faiblement alliés et alliés. La très grande majorité des aciers de construction modernes sont <strong>faiblement alliés</strong>. Cette classification n'est régie par aucune norme, contrairement aux nuances (notion suivante).",
+      "Les aciers patinables se protègent seuls : les cycles de mouillage et de séchage forment une pellicule d'oxyde très adhérente qui scelle l'acier. Les autres aciers se protègent par la peinture ou par un revêtement métallique (galvanisation, métallisation au zinc)."
     ],
+    tableau: {"titre": "Les 3 familles d'aciers", "entetes": ["Famille", "Ce qui la distingue", "Usage"], "lignes": [["Non alliés (au carbone, carbone-manganèse)", "ordinaires ou à haute résistance ; les fontes en font partie", "anciens aciers structuraux ; fontes sans usage structural"], ["Faiblement alliés : HSLA (<em>High Strength Low Alloy</em>)", "résistance obtenue avec du columbium et du vanadium plutôt que du carbone", "aciers de construction modernes"], ["Faiblement alliés : patinables (corrosion atmosphérique)", "chrome, cuivre, nickel ; 4 à 6 fois plus résistants à la corrosion que l'acier au carbone", "types R, A, AT (ponts)"], ["Faiblement alliés : trempés et revenus", "traités thermiquement ; limite élastique > 700 MPa", "700Q, A514 (types Q, QT)"], ["Alliés", "aciers à outils, inoxydables…", "aucune application structurale"]]},
     cle: { label: "Les 3 familles", html: "<strong>Non alliés</strong> (carbone) : anciens aciers structuraux, fontes · <strong>Faiblement alliés</strong> : aciers de construction modernes (HSLA, patinables, trempés et revenus) · <strong>Alliés</strong> : pas d'usage structural" }
   },
   {
@@ -5226,10 +5237,11 @@ MODULES.push({
       }
     }},
     texte: [
-      "Une nuance canadienne (norme CSA G40.21) = un chiffre, la limite élastique minimale garantie Fy en MPa, suivi d'une lettre, le type d'acier. Sept types : W soudable ; WT soudable à résilience améliorée ; R patinable ; A patinable et soudable ; AT patinable, soudable et à résilience améliorée ; Q faiblement allié trempé et revenu ; QT trempé et revenu à résilience améliorée.",
-      "Les plus utilisées : 350W pour les bâtiments, 350AT pour les ponts. Avant 1997, c'était 300W (Fy = 300, Fu = 450 MPa) : 300W et 350W ont la même Fu minimale (450 MPa), donc Fy/Fu = 0,67 et 0,78, une donnée importante pour les assemblages. Le « T » (résilience améliorée) se choisit pour les ponts et le froid ; il faut alors préciser la catégorie qui garantit la résilience.",
+      "Une nuance canadienne (norme CSA G40.21) = un chiffre, la <strong>limite élastique minimale garantie Fy en MPa</strong>, suivi d'une lettre, le <strong>type d'acier</strong> (7 types, tableau). Les plus utilisées : <strong>350W</strong> pour les bâtiments, <strong>350AT</strong> pour les ponts.",
+      "Avant 1997, c'était 300W (Fy = 300, Fu = 450 MPa) : 300W et 350W ont la même Fu minimale (450 MPa), donc Fy/Fu = 0,67 et 0,78, une donnée importante pour les assemblages. Le « T » (résilience améliorée) se choisit pour les ponts et le froid ; il faut alors préciser la catégorie qui garantit la résilience (essai Charpy).",
       "Nuances américaines (ASTM) : A36 (250/410 MPa, acier au carbone doux, proche du 260W) ; A572-50 (345/450, la plus utilisée aux É.-U.) ; A992 (345 à 450 / 450, pour profilés W, Fy/Fu ≤ 0,85, très soudable) ; A588 (345/485, patinable) ; A514 (690/760, trempé et revenu, proche du 700Q) ; A500 catégorie C (tubes). Les W vendus au Canada viennent en A572-50 ou A992 : Fy = 345 et non 350 MPa. Anciennes nuances de type G (réhabilitation) : 230G (230/380), 350G (350/480), 400G (400/550). Exemple 2.2 : W360×262 en 350W, A = 33 500 mm², Zx = 5260 × 10³ mm³ → Cy = A·Fy = 11 725 kN et Mpx = Zx·Fy = 1841 kN·m."
     ],
+    tableau: {"titre": "Les 7 types de la norme G40.21", "entetes": ["Type", "Soudable", "Patinable", "Résilience améliorée", "Trempé et revenu"], "lignes": [["W", "✓", "—", "—", "—"], ["WT", "✓", "—", "✓", "—"], ["R", "—", "✓", "—", "—"], ["A", "✓", "✓", "—", "—"], ["AT", "✓", "✓", "✓", "—"], ["Q", "—", "—", "—", "✓ (faiblement allié)"], ["QT", "—", "—", "✓", "✓"]], "note": "350W : bâtiments · 350AT : ponts · 300W : avant 1997. Truc : W = soudable (<em>weldable</em>), T = résilience (<em>toughness</em>), A ou R = patinable, Q = trempé (<em>quenched</em>)."},
     cle: { label: "Les 7 types (G40.21)", html: "<strong>W</strong> soudable · <strong>WT</strong> + résilience · <strong>R</strong> patinable · <strong>A</strong> patinable + soudable · <strong>AT</strong> patinable + soudable + résilience · <strong>Q</strong> trempé et revenu · <strong>QT</strong> trempé et revenu + résilience<br>350W bâtiments · 350AT ponts · 300W avant 1997" },
     graphique: {
       titre: "Fy et Fu de quelques nuances", source: "cours",
@@ -5268,10 +5280,13 @@ MODULES.push({
       D.text(ctx, "10 m d'acier, +40 °C → ≈ 4,7 mm", w / 2, h - 14, { align: "center", size: 11 });
     }},
     texte: [
-      "Les propriétés physiques varient peu d'un acier à l'autre ; les normes donnent des valeurs nominales : masse volumique 7850 kg/m³ (environ 3 fois celle de l'aluminium) ; dilatation thermique α = 11,7 × 10⁻⁶ /°C (environ 2 fois moins que l'aluminium) ; module de Young E = 200 GPa (3 fois l'aluminium, environ 8 fois le béton) ; coefficient de Poisson ν = 0,3 ; module de Coulomb G = 77 GPa ; point de fusion du fer 1536 °C.",
+      "Les propriétés physiques varient peu d'un acier à l'autre : les normes donnent des <strong>valeurs nominales</strong> (tableau). Le module E = 200 GPa vaut environ 8 fois celui du béton. La comparaison avec l'aluminium (÷ 3, × 2…) est faite une seule fois, dans le chapitre aluminium.",
       "La dilatation compte pour les joints d'expansion des ponts, l'ensoleillement inégal, la soudure ou le redressement par chauffage : si elle est gênée, elle crée des efforts dans la charpente. G se déduit de E et ν pour un matériau isotrope : G = E / [2 (1 + ν)] = 200 / 2,6 ≈ 77 GPa.",
-      "Autres valeurs des notes : conductibilité thermique 46 W/m·°C (importante pour le soudage), capacité thermique massique ≈ 500 J/kg·°C (calculs de résistance au feu), résistivité électrique ≈ 15,5 µΩ·cm. Au-delà de 250 °C, les aciers usuels fluent sous contrainte constante ; des aciers au Mo, Cr, V, Ni, W ou Ti résistent au fluage au-delà de 600 °C."
+      "Au-delà de 250 °C, les aciers usuels fluent sous contrainte constante ; des aciers au Mo, Cr, V, Ni, W ou Ti résistent au fluage au-delà de 600 °C."
     ],
+    tableau: {"titre": "Propriétés physiques de l'acier", "entetes": ["Propriété", "Valeur", "Pourquoi ça compte"], "lignes": [["Masse volumique ρ", "<strong>7850 kg/m³</strong>", "poids propre"], ["Dilatation thermique α", "<strong>11,7 × 10⁻⁶ /°C</strong>", "joints d'expansion ; efforts si la dilatation est gênée"], ["Module de Young E", "<strong>200 GPa</strong>", "rigidité, flèches"], ["Coefficient de Poisson ν", "<strong>0,3</strong>", "—"], ["Module de Coulomb G", "<strong>77 GPa</strong>", "G = E / [2 (1 + ν)]"], ["Point de fusion du fer", "<strong>1536 °C</strong>", "—"], ["Conductibilité thermique", "46 W/m·°C", "soudage"], ["Capacité thermique massique", "≈ 500 J/kg·°C", "résistance au feu"], ["Résistivité électrique", "≈ 15,5 µΩ·cm", "—"]]},
+    renvoi: [["aluminium-alliages", 3]],
+    renvoiTexte: "Comparaison avec l'aluminium (chapitre aluminium)",
     cle: { label: "Valeurs à connaître", html: "ρ = <strong>7850 kg/m³</strong> · α = <strong>11,7 × 10⁻⁶ /°C</strong> · E = <strong>200 GPa</strong> · ν = <strong>0,3</strong> · G = <strong>77 GPa</strong> · fusion du fer <strong>1536 °C</strong>" },
     graphique: {
       titre: "Dilatation thermique : ΔL = α L ΔT", source: "calcul",
@@ -5396,6 +5411,8 @@ MODULES.push({
       "La température a un effet important : à basse température, certains aciers deviennent fragiles (rupture subite, sans déformation plastique). La température de transition est celle sous laquelle la rupture est considérée comme fragile : l'énergie absorbée tombe sous 20, 27 ou 34 J selon la norme. On n'utilise pas une nuance sous sa température de transition, surtout avec des charges dynamiques : pour les ponts exposés à T ≤ −20 °C, on choisit une nuance à résilience améliorée (T).",
       "Exemple des diapos : pendule de 5 kg lâché de 1 m. À −40 °C, il remonte de 590 mm : E = 5 × 9,81 × 0,41 ≈ 20,1 J. À −20 °C, il remonte de 350 mm : E ≈ 31,9 J. Avec le critère de 27 J, la transition se situe entre −40 et −20 °C (≈ −28 °C par interpolation linéaire) ; avec 20 J, −40 °C serait tout juste acceptable. La réponse attendue dépend du critère donné : à valider avec le prof. Cette température n'a pas de sens physique en soi (elle change avec la taille de l'éprouvette) ; on prélève 6 éprouvettes (2 par direction). Le cargo S.S. Schenectady s'est cassé en deux en 1943 à partir d'un coin vif d'écoutille : rupture fragile."
     ],
+    renvoi: [["acier-composition", 4]],
+    renvoiTexte: "Les nuances « T » : déjà vu",
     cle: { label: "Charpy", html: "<span class=\"formula\">E = m g (h₀ − h)</span> en J · résilience = résistance aux chocs · température de transition : énergie < <strong>20, 27 ou 34 J</strong> selon la norme · « T » = résilience améliorée (ponts, froid)" },
     graphique: {
       titre: "Énergie absorbée selon la hauteur de remontée", source: "calcul",
@@ -5487,10 +5504,13 @@ MODULES.push({
       D.text(ctx, "construit en " + Math.round(y) + " → " + cur[2], w / 2, h - 10, { align: "center", size: 12, color: C.ink, weight: 500 });
     }},
     texte: [
-      "Pour réparer ou renforcer une vieille charpente, la date de construction donne une première idée du matériau. Avant 1860 : probablement de la fonte (faible en traction, peu ductile, non soudable : on répare par boulonnage). De 1860 à 1900 : du fer forgé (structure feuilletée, non isotrope, non soudable). De 1900 à 1950 : de l'acier doux A7 (ponts) ou A9 (bâtiments), homogène et isotrope mais peu résilient et peu soudable. Après 1950 : des aciers modernes.",
-      "Sans meilleure information, on prend des résistances par défaut (tableau 5.1) : acier structural Fy/Fu = 180/360 MPa avant 1900, 210/420 de 1900 à 1935, 230/420 de 1935 à 1960 et 250/420 après 1960 (aujourd'hui : 350/450). Acier d'armature : fy = 210 MPa avant 1915, 230 de 1915 à 1955, 275 de 1955 à 1980, 350 après 1980 (aujourd'hui : 400).",
-      "Pour en savoir plus, on fait des essais sur une composante facile à remplacer ou sur des échantillons prélevés. Attention aussi à l'état de contraintes : une pièce ajoutée lors d'une réparation ne travaille pas tant que de nouvelles charges ne s'ajoutent pas. Selon les notes, l'outil le plus utile à l'ingénieur dans ce travail, c'est son jugement. Les anciennes nuances de type G (230G, 350G, 400G) se rencontrent aussi en réhabilitation."
+      "Pour réparer ou renforcer une vieille charpente, la date de construction donne une première idée du matériau, et, sans meilleure information, des résistances à prendre par défaut (tableau 5.1 des notes, résumé dans le tableau).",
+      "Acier d'armature par défaut : fy = 210 MPa avant 1915, 230 de 1915 à 1955, 275 de 1955 à 1980, 350 après 1980 (aujourd'hui : 400).",
+      "Pour en savoir plus, on fait des essais sur une composante facile à remplacer ou sur des échantillons prélevés. Attention aussi à l'état de contraintes : une pièce ajoutée lors d'une réparation ne travaille pas tant que de nouvelles charges ne s'ajoutent pas. Selon les notes, l'outil le plus utile à l'ingénieur dans ce travail, c'est son jugement. On rencontre aussi les anciennes nuances de type G (voir les nuances)."
     ],
+    tableau: {"titre": "Quel acier selon la date ?", "entetes": ["Période", "Matériau probable", "Caractéristiques", "Fy / Fu par défaut (MPa)"], "lignes": [["Avant 1860", "<strong>fonte</strong>", "faible en traction, peu ductile, non soudable : réparer par boulonnage", "180 / 360 (avant 1900)"], ["1860 à 1900", "<strong>fer forgé</strong>", "structure feuilletée, non isotrope, non soudable : boulonnage", "180 / 360"], ["1900 à 1950", "<strong>acier doux A7</strong> (ponts) ou <strong>A9</strong> (bâtiments)", "homogène et isotrope, mais peu résilient et peu soudable", "210 / 420 (1900-1935) · 230 / 420 (1935-1960)"], ["Après 1950", "<strong>aciers modernes</strong>", "soudables", "250 / 420 (après 1960) · aujourd'hui 350 / 450"]]},
+    renvoi: [["acier-composition", 4]],
+    renvoiTexte: "Anciennes nuances G : les nuances",
     cle: { label: "Selon la date de construction", html: "avant 1860 : <strong>fonte</strong> · 1860–1900 : <strong>fer forgé</strong> · 1900–1950 : <strong>acier doux A7/A9</strong> · après 1950 : <strong>aciers modernes</strong> · fonte et fer forgé non soudables → réparer par boulonnage" },
     widget: box => triWidget(box, {
       titre: "Quel matériau, quelle réparation ?", consigne: "D'après l'année de construction, quel matériau est le plus probable ?",
@@ -5561,10 +5581,13 @@ MODULES.push({
       });
     }},
     texte: [
-      "Deux étapes principales. 1) Le procédé Bayer extrait l'alumine (Al₂O₃) de la bauxite, un minerai très riche en alumine : bauxite + soude et chauffage → alumine. 2) L'alumine part à l'aluminerie où le procédé Hall-Héroult la réduit par électrolyse (on lui retire l'oxygène) pour obtenir de l'aluminium liquide.",
-      "L'aluminium est coulé en continu vers un creuset ou en lingots à 99,7 % (produits semi-finis). Sa basse température de fusion permet de le garder longtemps et facilement liquide dans un four de maintien, où l'on prépare les alliages.",
-      "Comparaison avec l'acier (conclusion des diapos) : la fabrication de l'aluminium se fait en une seule étape de production du métal, la réduction de l'alumine, alors que l'acier exige deux étapes (la fonte, puis l'affinage). Pour l'aluminium, la réduction se fait par électrolyse et non par chauffage avec du coke."
+      "Deux étapes principales. 1) Le procédé <strong>Bayer</strong> extrait l'alumine (Al₂O₃) de la bauxite, un minerai très riche en alumine : bauxite + soude et chauffage → alumine. 2) L'alumine part à l'aluminerie où le procédé <strong>Hall-Héroult</strong> la réduit par électrolyse (on lui retire l'oxygène) pour obtenir de l'aluminium liquide.",
+      "Conclusion des diapos : l'aluminium se fait en <strong>une seule étape de production du métal</strong> (la réduction de l'alumine, par électrolyse), l'acier en <strong>deux</strong> (la fonte, puis l'affinage). Le tableau met les deux procédés côte à côte : c'est le seul endroit où on les compare.",
+      "L'aluminium est coulé en continu vers un creuset ou en lingots à 99,7 % (produits semi-finis). Sa basse température de fusion permet de le garder longtemps et facilement liquide dans un four de maintien, où l'on prépare les alliages."
     ],
+    tableau: {"titre": "Fabriquer le métal : acier contre aluminium", "entetes": ["Étape", "Acier", "Aluminium"], "lignes": [["Minerai", "hématite, magnétite… pauvre : enrichi à ≈ 70 % de fer", "bauxite, très riche en alumine"], ["Préparation", "broyage, séparation magnétique, flottaison, boulettes", "<strong>Bayer</strong> : soude + chaleur → alumine Al₂O₃"], ["Réduction (retirer l'oxygène)", "haut-fourneau, avec le <strong>coke</strong> → fonte (3 à 5 % C)", "<strong>Hall-Héroult</strong> : <strong>électrolyse</strong> → aluminium liquide"], ["Affinage (oxydation)", "oui : retirer l'excès de carbone et les impuretés", "aucun"], ["Étapes de production du métal", "<strong>deux</strong>", "<strong>une seule</strong>"], ["Coulée", "lingots ou coulée continue", "coulée continue ou lingots à 99,7 % ; four de maintien (fusion 660 °C)"]]},
+    renvoi: [["acier-fabrication", 1]],
+    renvoiTexte: "Les 5 étapes de l'acier",
     cle: { label: "À retenir", html: "Bauxite —<strong>Bayer</strong> (soude + chaleur)→ alumine Al₂O₃ —<strong>Hall-Héroult</strong> (électrolyse = réduction)→ aluminium liquide → lingots 99,7 % · une seule étape de production du métal (acier : deux)" },
     widget: box => diagrammeWidget(box, {
       titre: "Complète la chaîne de production de l'aluminium", source: "cours", vb: [600, 460], etiquette: [200, 46],
@@ -5597,10 +5620,13 @@ MODULES.push({
       D.text(ctx, "profilé extrudé, puis trempe et vieillissement", w - 10, cy - 24, { align: "right", size: 10, color: C.ink });
     }},
     texte: [
-      "Deux grandes familles de produits. Les alliages de corroyage (ou corroyés) sont travaillés à l'état solide à partir de lingots : laminage (laminoir duo, Sendzimir), extrusion, forgeage, étirage, pliage, emboutissage. Les alliages de fonderie sont coulés dans un moule : moulage au sable, moulage sous pression ; le procédé dépend du volume de production et de la taille de la pièce, et le fini, la précision et les propriétés (porosités, taille des grains) en dépendent.",
-      "L'extrusion : un lingot cylindrique (billette) est chauffé entre 350 et 600 °C et poussé à travers une matrice qui impose la forme du profilé. À la sortie, le profilé est en général traité thermiquement (refroidissement rapide, puis vieillissement naturel ou artificiel). Les formes possibles sont presque illimitées.",
-      "La malléabilité a un prix : la façon dont le métal se déforme plastiquement modifie ses caractéristiques, et en fonderie, la façon dont il remplit le moule et se solidifie compte aussi. Le corroyage resserre le métal et oriente ses cristaux dans les directions de travail. Formage à chaud : certains alliages sont superplastiques, ils atteignent des allongements exceptionnels avec un apport de chaleur. Le soudage par friction-malaxage assemble les pièces sans fusion (voir le soudage)."
+      "Deux grandes familles de produits (tableau) : les alliages de <strong>corroyage</strong>, travaillés à l'état solide à partir de lingots, et les alliages de <strong>fonderie</strong>, coulés dans un moule.",
+      "L'<strong>extrusion</strong> : un lingot cylindrique (billette) est chauffé entre <strong>350 et 600 °C</strong> et poussé à travers une matrice qui impose la forme du profilé. À la sortie, le profilé est en général traité thermiquement (refroidissement rapide, puis vieillissement naturel ou artificiel). Les formes possibles sont presque illimitées.",
+      "La malléabilité a un prix : la façon dont le métal se déforme plastiquement modifie ses caractéristiques (écrouissage, comme pour l'acier), et en fonderie, la façon dont il remplit le moule et se solidifie compte aussi. Le corroyage resserre le métal et oriente ses cristaux dans les directions de travail. Formage à chaud : certains alliages sont superplastiques, ils atteignent des allongements exceptionnels avec un apport de chaleur. Le soudage par friction-malaxage assemble les pièces sans fusion (voir le soudage)."
     ],
+    tableau: {"titre": "Corroyage ou fonderie ?", "entetes": ["", "Alliages de corroyage (corroyés)", "Alliages de fonderie (coulés)"], "lignes": [["État du métal", "solide, à partir de lingots", "liquide, coulé dans un moule"], ["Procédés", "laminage (laminoir duo, Sendzimir), <strong>extrusion</strong>, forgeage, étirage, pliage, emboutissage", "moulage au sable, moulage sous pression"], ["Ce qui décide", "les directions de travail (cristaux orientés)", "volume de production et taille de la pièce ; fini, précision et propriétés (porosités, taille des grains) en dépendent"], ["Désignation", "4 chiffres (ex. 6061)", "xxx.x (ex. 3xx.x, le plus utilisé)"]]},
+    renvoi: [["acier-fabrication", 5]],
+    renvoiTexte: "Écrouissage et recuit : déjà vu avec l'acier",
     cle: { label: "À retenir", html: "<strong>Corroyage</strong> (à l'état solide) : laminage, extrusion, forgeage, étirage, pliage, emboutissage · <strong>Fonderie</strong> : moulage au sable, sous pression · <strong>extrusion</strong> : billette 350 à 600 °C poussée dans une matrice, puis traitement thermique" },
     widget: box => triWidget(box, {
       titre: "Corroyage ou fonderie ?", consigne: "Classe chaque procédé.",
@@ -5640,10 +5666,11 @@ MODULES.push({
       D.text(ctx, "1er chiffre : élément principal · 2e : modification · 3e et 4e : numéro d'ordre", w / 2, h - 14, { align: "center", size: 10 });
     }},
     texte: [
-      "Alliages corroyés : 4 chiffres. Le 1er indique l'élément d'alliage principal, le 2e une modification de l'alliage initial (si ≠ 0), les 3e et 4e différencient les alliages d'une même série. 1xxx : aluminium pur à 99 % et plus (conducteurs électriques) ; 2xxx : cuivre (avions, aérospatiale) ; 3xxx : manganèse (échangeurs de chaleur, canettes, gouttières) ; 4xxx : silicium (tiges de soudage) ; 5xxx : magnésium (maritime) ; 6xxx : magnésium + silicium (structures) ; 7xxx : zinc (aéronautique) ; 8xxx : autres éléments comme le lithium (espace, cryogénie) ; 9xxx : non utilisé.",
-      "Pour les applications structurales : séries 2000 et 7000 (aérospatiale), 5000 (maritime et structures) et 6000 (structures). Exemple de code : 2319 a la même composition que 2219 (6,3 % de cuivre), avec un peu plus de titane, un raffineur de grains qui améliore la résistance de la soudure.",
+      "Alliages corroyés : <strong>4 chiffres</strong>. Le 1er indique l'élément d'alliage principal, le 2e une modification de l'alliage initial (si ≠ 0), les 3e et 4e différencient les alliages d'une même série. Le tableau réunit pour chaque série ce qui est dispersé dans les diapos : élément, usages, traitement thermique, corrosion. Les notions suivantes y renvoient.",
+      "Pour les applications structurales : séries 2000 et 7000 (aérospatiale), 5000 (maritime et structures) et <strong>6000 (structures)</strong>. Exemple de code : 2319 a la même composition que 2219 (6,3 % de cuivre), avec un peu plus de titane, un raffineur de grains qui améliore la résistance de la soudure.",
       "Alliages coulés (de fonderie) : xxx.x. 1xx.x pur (faible résistance), 2xx.x cuivre (températures élevées), 3xx.x silicium avec cuivre ou magnésium (le plus utilisé), 4xx.x silicium (pièces complexes), 5xx.x magnésium (bonne finition), 7xx.x zinc (bonne résistance), 8xx.x étain (roulements). Le chiffre après le point : 0 pour une pièce coulée, 1 ou 2 pour un lingot."
     ],
+    tableau: {"titre": "Les séries d'alliages corroyés en un coup d'œil", "entetes": ["Série", "Élément principal", "Usages", "Traitable thermiquement", "Corrosion"], "lignes": [["1xxx", "aluminium pur ≥ 99 %", "conducteurs électriques", "non (écrouissage)", "excellente"], ["2xxx", "cuivre", "avions, aérospatiale (pont d'Arvida)", "oui", "moyenne"], ["3xxx", "manganèse", "échangeurs de chaleur, canettes, gouttières", "non (écrouissage)", "bonne"], ["4xxx", "silicium", "tiges de soudage", "—", "bonne"], ["5xxx", "magnésium", "maritime, structures", "non (écrouissage)", "bonne"], ["<strong>6xxx</strong>", "magnésium + silicium", "<strong>structures</strong> (la plus utile)", "oui", "bonne"], ["7xxx", "zinc", "aéronautique", "oui", "moyenne"], ["8xxx", "autres (lithium)", "espace, cryogénie", "—", "—"], ["9xxx", "non utilisé", "—", "—", "—"]], "note": "— : non précisé dans les diapos. Structural : 2000, 5000, 6000, 7000."},
     cle: { label: "Séries corroyées", html: "1xxx pur · 2xxx Cu · 3xxx Mn · 4xxx Si · 5xxx Mg · <strong>6xxx Mg + Si (structures)</strong> · 7xxx Zn · 8xxx autres · structural : 2000, 5000, 6000, 7000" },
     widget: box => etapesWidget(box, {
       titre: "Parcourir les séries corroyées", label: "Série",
@@ -5673,10 +5700,12 @@ MODULES.push({
       D.text(ctx, lab, (x0 + x1) / 2, h - 8, { align: "center", size: 11, color: C.ink, weight: 500 });
     }},
     texte: [
-      "Le suffixe donne l'état : F tel que fabriqué ; O recuit (on réchauffe le métal, il refroidit lentement : on lui redonne de la ductilité, il est « mou ») ; H écroui (H-xy : x = degré de recuit, y = degré d'écrouissage) ; W mis en solution (rare) ; T traité thermiquement (T-x : x = nature du traitement). L'écrouissage, comme l'ajout de magnésium, augmente la résistance et diminue la ductilité ; l'aluminium pur n'a qu'environ 90 MPa de Fu.",
-      "Les séries 2xxx, 6xxx et 7xxx sont traitables thermiquement ; 1xxx, 3xxx et 5xxx ne le sont pas (on les durcit par écrouissage). Exemple : 6061-O chauffé à 530 °C puis trempé = 6061-T4 (mise en solution, vieillissement naturel) ; ensuite chauffé à 175 °C pendant 8 heures = 6061-T6 (revenu, vieillissement artificiel). La plupart des alliages se recuisent à environ 350 °C (fusion vers 660 °C).",
-      "États T : T4X mise en solution, trempe et maturation (naturelle) ; T5X refroidissement après transformation à chaud et revenu ; T6X mise en solution, trempe et revenu (artificiel) ; T7X mise en solution, trempe et sur-revenu (stabilisation). Le X (1 à 9) précise une variante (T64 : revenu incomplet pour mieux extruder). États H : 1er chiffre H1X écroui seulement, H2X écroui et partiellement recuit, H3X écroui et stabilisé ; 2e chiffre HX2 ¼ dur, HX4 ½ dur, HX6 ¾ dur, HX8 dur (75 % d'écrouissage), HX9 au moins 10 MPa de plus que HX8."
+      "Le suffixe après le numéro donne l'<strong>état</strong> du métal (tableau). Écrouissage et recuit agissent comme pour l'acier (déjà vu) ; l'ajout de magnésium augmente aussi la résistance. L'aluminium pur n'a qu'environ 90 MPa de Fu.",
+      "Seules les séries <strong>2xxx, 6xxx et 7xxx</strong> sont traitables thermiquement ; 1xxx, 3xxx et 5xxx se durcissent par écrouissage. Exemple à connaître : 6061-O chauffé à 530 °C puis trempé = <strong>6061-T4</strong> (mise en solution, vieillissement naturel) ; ensuite chauffé à 175 °C pendant 8 heures = <strong>6061-T6</strong> (revenu, vieillissement artificiel). La plupart des alliages se recuisent à environ 350 °C (fusion vers 660 °C)."
     ],
+    tableau: {"titre": "Les états", "entetes": ["État", "Signification", "Détail"], "lignes": [["F", "tel que fabriqué", "—"], ["O", "recuit", "réchauffé (≈ 350 °C), refroidi lentement : ductilité redonnée, métal « mou »"], ["H-xy", "écroui", "x : H1 écroui seulement · H2 écroui et partiellement recuit · H3 écroui et stabilisé<br>y : 2 = ¼ dur · 4 = ½ dur · 6 = ¾ dur · 8 = dur (75 % d'écrouissage) · 9 = au moins 10 MPa de plus que 8"], ["W", "mis en solution", "rare"], ["T4", "mise en solution, trempe et maturation (naturelle)", "6061-O → 530 °C + trempe → 6061-T4"], ["T5", "refroidissement après transformation à chaud, puis revenu", "—"], ["T6", "mise en solution, trempe et revenu (artificiel)", "6061-T4 → 175 °C, 8 h → 6061-T6"], ["T7", "mise en solution, trempe et sur-revenu (stabilisation)", "—"]], "note": "Le chiffre ajouté (T4X, T6X…, de 1 à 9) précise une variante : T64 = revenu incomplet pour mieux extruder."},
+    renvoi: [["acier-fabrication", 5], ["aluminium-alliages", 0]],
+    renvoiTexte: "Écrouissage et recuit (acier) · séries traitables",
     cle: { label: "États", html: "<strong>F</strong> tel que fabriqué · <strong>O</strong> recuit · <strong>H</strong> écroui · <strong>W</strong> mis en solution · <strong>T</strong> traité thermiquement · traitables : <strong>2xxx, 6xxx, 7xxx</strong> · 6061-O → 530 °C + trempe → <strong>T4</strong> → 175 °C, 8 h → <strong>T6</strong>" },
     widget: box => triWidget(box, {
       titre: "Traitable thermiquement ou durci par écrouissage ?", consigne: "Pour chaque alliage, comment augmente-t-on la résistance ?",
@@ -5699,10 +5728,12 @@ MODULES.push({
       A.forEach(([n, s], i) => { const y = 18 + i * 22, on = i === k; D.text(ctx, n, 16, y + 4, { size: 12, weight: on ? 700 : 400, color: on ? C.steel : C.muted }); if (on) D.text(ctx, "← " + s, 110, y + 4, { size: 11, color: C.ink }); });
     }},
     texte: [
-      "Les alliages 1xxx, 3xxx et 6xxx sont « mous » : ils s'extrudent plus facilement et à moindre coût. La série 6xxx est la plus utile en structure grâce à sa combinaison de résistance, de résistance à la corrosion et de soudabilité. 6061 : meilleur compromis entre résistance et extrudabilité ; 6063 : facile à extruder ; 6005, 6005A, 6105 et 6351 : comme 6061 ; 6101 : bonne conductivité électrique.",
-      "Si la résistance compte : 6061-T6, 6351-T5 ou T6, 6005-T5, 6105-T5 ; encore plus : 6066 et 6070. Si la flèche ou la fatigue gouverne (résistance moins critique) : 6063. Pour un fini très lustré : 6463.",
+      "La série <strong>6xxx</strong> est la plus utile en structure grâce à sa combinaison de résistance, de résistance à la corrosion et de soudabilité (tableau des séries). Les alliages 1xxx, 3xxx et 6xxx sont « mous » : ils s'extrudent plus facilement et à moindre coût. Le tableau dit quel 6xxx choisir selon le besoin.",
       "Avantage des alliages et traitements : on peut choisir exactement le matériau souhaité pour de nombreuses applications. Désavantage : il est difficile de s'y retrouver, et les propriétés mécaniques varient beaucoup d'un alliage (et d'un état) à l'autre."
     ],
+    tableau: {"titre": "Quel alliage 6xxx ?", "entetes": ["Besoin", "Alliage"], "lignes": [["Meilleur compromis résistance-extrudabilité", "<strong>6061</strong> (comme lui : 6005, 6005A, 6105, 6351)"], ["La résistance compte", "6061-T6, 6351-T5 ou T6, 6005-T5, 6105-T5 ; encore plus : 6066, 6070"], ["La flèche ou la fatigue gouverne, facile à extruder", "<strong>6063</strong>"], ["Fini très lustré", "6463"], ["Bonne conductivité électrique", "6101"]]},
+    renvoi: [["aluminium-alliages", 0]],
+    renvoiTexte: "Le tableau des séries",
     cle: { label: "À retenir", html: "Structure : <strong>série 6xxx</strong> · <strong>6061</strong> compromis résistance-extrudabilité · <strong>6063</strong> facile à extruder (flèche, fatigue) · 6066/6070 plus résistants · 6463 lustre" }
   },
   {
@@ -5719,10 +5750,13 @@ MODULES.push({
       });
     }},
     texte: [
-      "Comparé à l'acier structural (CSA S157-2017), l'aluminium a un module d'élasticité 3 fois plus faible (70 000 contre 200 000 MPa), un module de cisaillement 3 fois plus faible (26 000 contre 77 000 MPa), une masse volumique 3 fois plus faible (2700 contre 7850 kg/m³), une dilatation 2 fois plus grande (24 × 10⁻⁶ contre 12 × 10⁻⁶ /°C), une conductivité thermique 4 fois plus grande (185 contre 46 W/m·°C), une résistivité 5 fois plus faible et un point de fusion 2 fois plus bas (660 contre 1500 °C). Poisson : ≈ 0,33 contre 0,30.",
-      "Conséquence en flexion (δ = P L³ / 48 E I) : à section égale, une poutre d'aluminium fléchit environ 2,85 fois plus qu'une poutre d'acier. Pour la même flèche, il faut 2,85 fois plus de largeur b (si h est constante) ou environ 1,4 fois plus de hauteur h (si b est constante), car I varie avec h³.",
-      "Résistances (métal de base Fy / Fu, en MPa) : 1060-H12 plaque 60/75 ; 2014-T6 extrusions 365/415 ; 5083-O plaque 115/270 ; 5454-H32 plaque 180/250 ; 6061-T6 extrusions 240/260 et plaque 240/290 ; 6063-T6 tubes 170/205 ; 7005-T53 extrusions 305/345. Avec l'option « même flèche, h variable », la poutre d'aluminium ne pèse qu'environ la moitié de la poutre d'acier."
+      "Le tableau compare l'aluminium à l'acier structural (CSA S157-2017). Retenir les rapports : <strong>÷ 3</strong> pour E, G et ρ, <strong>× 2</strong> pour la dilatation, <strong>× 4</strong> pour la conductivité thermique, fusion <strong>÷ 2</strong>.",
+      "Conséquence en flexion (δ = P L³ / 48 E I) : à section égale, une poutre d'aluminium fléchit environ <strong>2,85 fois</strong> plus qu'une poutre d'acier. Pour la même flèche, il faut 2,85 fois plus de largeur b (si h est constante) ou environ <strong>1,4 fois</strong> plus de hauteur h (si b est constante), car I varie avec h³.",
+      "Avec l'option « même flèche, h variable », la poutre d'aluminium ne pèse qu'environ la moitié de la poutre d'acier. Les résistances Fy / Fu de chaque alliage sont dans le tableau du soudage (métal de base et ZAT côte à côte)."
     ],
+    tableau: {"titre": "Aluminium contre acier", "entetes": ["Propriété", "Acier", "Aluminium", "Rapport"], "lignes": [["Module d'élasticité E", "200 000 MPa", "<strong>70 000 MPa</strong>", "÷ 3"], ["Module de cisaillement G", "77 000 MPa", "26 000 MPa", "÷ 3"], ["Masse volumique ρ", "7850 kg/m³", "<strong>2700 kg/m³</strong>", "÷ 3"], ["Dilatation α", "12 × 10⁻⁶ /°C", "<strong>24 × 10⁻⁶ /°C</strong>", "× 2"], ["Conductivité thermique", "46 W/m·°C", "185 W/m·°C", "× 4"], ["Résistivité électrique", "—", "—", "÷ 5"], ["Point de fusion", "≈ 1500 °C", "<strong>660 °C</strong>", "÷ 2"], ["Coefficient de Poisson ν", "0,30", "≈ 0,33", "≈"]]},
+    renvoi: [["acier-proprietes", 0], ["aluminium-alliages", 4]],
+    renvoiTexte: "Valeurs de l'acier · résistances des alliages",
     cle: { label: "Aluminium vs acier", html: "E <strong>70 GPa</strong> (÷ 3) · G 26 GPa (÷ 3) · ρ <strong>2700 kg/m³</strong> (÷ 3) · α <strong>24 × 10⁻⁶ /°C</strong> (× 2) · conductivité × 4 · fusion <strong>660 °C</strong> (÷ 2) · même section : <strong>δ alu ≈ 2,85 δ acier</strong> · même flèche : b × 2,85 ou h × 1,4" },
     graphique: {
       titre: "Poutre d'aluminium vs poutre d'acier", source: "calcul",
@@ -5750,10 +5784,10 @@ MODULES.push({
       D.text(ctx, "> 350 °C, même peu de temps : l'effet de l'écrouissage est perdu", w / 2, h - 8, { align: "center", size: 11, color: C.alert });
     }},
     texte: [
-      "La chaleur joue un rôle très important sur l'aluminium, et le soudage en dégage beaucoup. Les bienfaits de l'écrouissage (ou du traitement thermique) sont perdus si on atteint 350 °C, même peu de temps. Comme l'aluminium conduit très bien la chaleur, la zone affectée thermiquement (ZAT) est grande. Exemple : 6061-T6 passe de Fy = 240 MPa (métal de base) à 105 MPa dans la ZAT.",
-      "Solutions : souder rapidement et à plus basse température (système automatisé), bien placer les soudures, augmenter le taux de refroidissement, traiter thermiquement la pièce soudée (limité par la taille des éléments). Ou souder par friction-malaxage : aucun métal d'apport, rapide, sans chaleur externe, une très petite zone touchée, pas de réelle fusion, et on peut joindre des matériaux différents.",
-      "Résistances dans la ZAT (Fwy / Fwu, MPa) : 1060-H12 15/55 ; 5083-O 115/270 (l'état recuit ne perd rien) ; 5454-H32 85/215 ; 6061-T6 105/165 ; 6063-T6 55/115 ; 7005-T53 165/275."
+      "La chaleur joue un rôle très important sur l'aluminium, et le soudage en dégage beaucoup. Les bienfaits de l'écrouissage (ou du traitement thermique) sont perdus si on atteint <strong>350 °C</strong>, même peu de temps. Comme l'aluminium conduit très bien la chaleur, la <strong>zone affectée thermiquement (ZAT)</strong> est grande : 6061-T6 passe de Fy = 240 MPa à 105 MPa (tableau).",
+      "Solutions : souder rapidement et à plus basse température (système automatisé), bien placer les soudures, augmenter le taux de refroidissement, traiter thermiquement la pièce soudée (limité par la taille des éléments). Ou souder par <strong>friction-malaxage</strong> : aucun métal d'apport, rapide, sans chaleur externe, une très petite zone touchée, pas de réelle fusion, et on peut joindre des matériaux différents."
     ],
+    tableau: {"titre": "Résistances : métal de base et ZAT (MPa)", "entetes": ["Alliage", "Produit", "Métal de base Fy / Fu", "ZAT Fwy / Fwu"], "lignes": [["1060-H12", "plaque", "60 / 75", "15 / 55"], ["2014-T6", "extrusions", "365 / 415", "—"], ["5083-O", "plaque", "115 / 270", "115 / 270 (recuit : ne perd rien)"], ["5454-H32", "plaque", "180 / 250", "85 / 215"], ["<strong>6061-T6</strong>", "extrusions (plaque)", "<strong>240</strong> / 260 (240 / 290)", "<strong>105</strong> / 165"], ["6063-T6", "tubes", "170 / 205", "55 / 115"], ["7005-T53", "extrusions", "305 / 345", "165 / 275"]], "note": "Tableau « Exemples de propriétés mécaniques » des diapos (CSA S157-2017)."},
     cle: { label: "À retenir", html: "Soudage : écrouissage perdu dès <strong>350 °C</strong> · grande conductivité → <strong>ZAT grande</strong> · 6061-T6 : Fy 240 → <strong>105 MPa</strong> dans la ZAT · <strong>friction-malaxage</strong> : sans métal d'apport, sans fusion, petite zone" },
     graphique: {
       titre: "Métal de base vs zone affectée par la soudure", source: "cours",
@@ -5781,10 +5815,11 @@ MODULES.push({
       D.text(ctx, "anodisation : couche d'oxyde forcée ≈ 100 µm", w / 2, h - 8, { align: "center", size: 11 });
     }},
     texte: [
-      "Naturellement, l'aluminium se couvre d'une très mince couche d'oxyde (5 à 10 nm), invisible, dure et insoluble, qui le rend passif face à l'environnement. Des problèmes de corrosion peuvent tout de même apparaître : la corrosion par piqûres (selon l'alliage, l'environnement et le pH) et la corrosion galvanique (au contact d'un autre métal en présence d'un électrolyte).",
-      "Traitement de surface : on peut anodiser les alliages plus sensibles, c'est-à-dire forcer par un courant électrique la formation d'une couche d'oxyde qui croît vers l'intérieur (environ 100 µm). Au pont d'Arvida, la seule réparation depuis 1950 a été due à la corrosion au contact du béton.",
-      "Selon le tableau des séries, la résistance à la corrosion est excellente pour la série 1xxx, bonne pour 3xxx, 4xxx, 5xxx et 6xxx, et seulement moyenne pour 2xxx (cuivre) et 7xxx (zinc)."
+      "Naturellement, l'aluminium se couvre d'une très mince couche d'oxyde (<strong>5 à 10 nm</strong>), invisible, dure et insoluble, qui le rend passif face à l'environnement. Des problèmes de corrosion peuvent tout de même apparaître : la corrosion par <strong>piqûres</strong> (selon l'alliage, l'environnement et le pH) et la corrosion <strong>galvanique</strong> (au contact d'un autre métal en présence d'un électrolyte).",
+      "Traitement de surface : on peut <strong>anodiser</strong> les alliages plus sensibles, c'est-à-dire forcer par un courant électrique la formation d'une couche d'oxyde qui croît vers l'intérieur (environ <strong>100 µm</strong>). Les plus sensibles : séries 2xxx (cuivre) et 7xxx (zinc), à résistance moyenne (tableau des séries)."
     ],
+    renvoi: [["aluminium-alliages", 0], ["aluminium-fabrication", 0]],
+    renvoiTexte: "Corrosion par série · le pont d'Arvida",
     cle: { label: "À retenir", html: "Couche d'oxyde naturelle <strong>5 à 10 nm</strong> : passive · risques : <strong>piqûres</strong> et <strong>corrosion galvanique</strong> · <strong>anodisation</strong> : couche forcée ≈ <strong>100 µm</strong> · 2xxx et 7xxx : corrosion moyenne" }
   }
   ]
@@ -5849,10 +5884,10 @@ MODULES.push({
       if (k === 2) { for (let f = 0; f < 5; f++) { const y = g - (f + 1) * h * 0.14; D.rect(ctx, w * 0.28, y, w * 0.44, h * 0.14, f % 2 ? C.grain + "aa" : C.sand, C.ink, 1); for (let j = 1; j < 6; j++) D.line(ctx, [[w * 0.28 + j * w * 0.073, y], [w * 0.28 + j * w * 0.073, y + h * 0.14]], C.ink + "44", 0.6); } D.text(ctx, "CLT : bois lamellé-croisé, multiétage", cx, 18, { align: "center", size: 12, color: C.ink, weight: 600 }); }
     }},
     texte: [
-      "Plusieurs systèmes constructifs. Le système poteaux-poutres, en bois massif (sciage), avec des assemblages par embrèvements, tenon-mortaise ou organes métalliques (vis, broches, boulons, sabots). Le bois rond, peu utilisé. L'ossature bois, la construction légère courante en habitation. Le bois lamellé-collé (BLC), qui franchit de grandes portées (vélodrome de Bordeaux 1987, palais des sports d'Avignon avec 103 m de portée, centre Pompidou-Metz).",
-      "Le CLT (Cross-Laminated Timber, bois lamellé-croisé contrecollé) permet la construction multiétage en bois : bâtiment Origine de 13 étages à Québec (Nordic Structures), tour de 18 étages à Vancouver, projet Arbora à Montréal, tours en Norvège et à Londres, immeubles en France. Le bois sert aussi aux ouvrages d'art : ponts et passerelles (pont Mistissin au Québec, pont Leonardo en Norvège, pont près d'Essing en Allemagne).",
+      "Cinq systèmes constructifs (tableau), du poteau-poutre traditionnel au <strong>CLT</strong>, qui permet de bâtir en hauteur. Les produits eux-mêmes (BLC, CLT, LVL…) sont décrits dans la notion suivante.",
       "Les assemblages traditionnels (embrèvement, tenon-mortaise) transmettent l'effort par contact bois sur bois ; les organes métalliques (vis, boulons, broches, sabots, plaques) sont la norme dans les systèmes modernes. Le choix de l'assemblage et de sa position compte beaucoup pour la durabilité (voir la pathologie du bois)."
     ],
+    tableau: {"titre": "Les systèmes constructifs en bois", "entetes": ["Système", "Principe", "Exemples du cours"], "lignes": [["<strong>Poteaux-poutres</strong>", "bois massif (sciage) ; assemblages par embrèvement, tenon-mortaise ou organes métalliques (vis, broches, boulons, sabots)", "—"], ["Bois rond", "peu utilisé", "—"], ["<strong>Ossature bois</strong>", "construction légère courante", "habitation"], ["<strong>Lamellé-collé (BLC)</strong>", "grandes portées", "vélodrome de Bordeaux (1987), palais des sports d'Avignon (103 m), centre Pompidou-Metz"], ["<strong>CLT</strong> (lamellé-croisé contrecollé)", "construction <strong>multiétage</strong>", "Origine, 13 étages, Québec (Nordic Structures) ; tour de 18 étages, Vancouver ; Arbora, Montréal ; tours en Norvège et à Londres"], ["Ouvrages d'art", "ponts et passerelles", "pont Mistissin (Québec), pont Leonardo (Norvège), pont près d'Essing (Allemagne)"]]},
     cle: { label: "Systèmes constructifs", html: "<strong>Poteaux-poutres</strong> (bois massif ; embrèvement, tenon-mortaise, organes métalliques) · bois rond (peu utilisé) · <strong>ossature bois</strong> (légère) · <strong>lamellé-collé (BLC)</strong> grandes portées · <strong>CLT</strong> multiétage" }
   },
   {
@@ -5870,10 +5905,11 @@ MODULES.push({
       D.text(ctx, P[k][1], w / 2, h - 12, { align: "center", size: 11 });
     }},
     texte: [
-      "Les produits dérivés du bois, ou produits d'ingénierie, sont des produits recomposés : on découpe le bois en planches, placages, lamelles ou copeaux, on les trie et on les colle. Panneaux : contreplaqué (placages croisés) et OSB (Oriented Strand Board, lamelles orientées). Bois de structure : BLC, bois lamellé-collé (depuis les années 60) ; LVL (Laminated Veneer Lumber, placages collés dans le même sens) ; PSL (Parallel Strand Lumber) et LSL (Laminated Strand Lumber), à base de longues lamelles ; CLT (Cross Laminated Timber, couches croisées).",
-      "Composants : les poutrelles (en I) et les fermettes légères (treillis de toit). Ces produits réduisent les défauts du bois naturel (on disperse ou on enlève nœuds et fentes), donnent de plus grandes dimensions et des propriétés plus constantes ; c'est le « critère technologique » de variabilité vu dans les propriétés.",
+      "Les produits dérivés du bois, ou <strong>produits d'ingénierie</strong>, sont des produits recomposés : on découpe le bois en planches, placages, lamelles ou copeaux, on les trie et on les colle (tableau).",
+      "Ils réduisent les défauts du bois naturel (on disperse ou on enlève nœuds et fentes), donnent de plus grandes dimensions et des propriétés plus constantes : c'est l'origine « technologique » de la variabilité, vue dans les propriétés.",
       "Les sigles et leurs développements sont ceux des diapos ; la description de la structure de chaque produit (placages, lamelles, copeaux) est une précision ajoutée pour faciliter la mémorisation, d'après les images des diapos (sources Cecobois)."
     ],
+    tableau: {"titre": "Les produits d'ingénierie", "entetes": ["Produit", "Nom complet", "Fait de", "Catégorie"], "lignes": [["<strong>Contreplaqué</strong>", "—", "placages croisés", "panneau"], ["<strong>OSB</strong>", "<em>Oriented Strand Board</em>", "lamelles orientées", "panneau"], ["<strong>BLC</strong>", "bois lamellé-collé (depuis les années 60)", "lamelles collées", "structure : grandes portées"], ["<strong>LVL</strong>", "<em>Laminated Veneer Lumber</em>", "placages collés dans le même sens", "structure"], ["<strong>PSL</strong>", "<em>Parallel Strand Lumber</em>", "longues lamelles parallèles", "structure"], ["<strong>LSL</strong>", "<em>Laminated Strand Lumber</em>", "longues lamelles", "structure"], ["<strong>CLT</strong>", "<em>Cross Laminated Timber</em> (lamellé-croisé)", "couches croisées", "structure : multiétage"], ["Poutrelles", "en I", "—", "composant"], ["Fermettes légères", "treillis de toit", "—", "composant"]]},
     cle: { label: "Produits d'ingénierie", html: "Panneaux : <strong>contreplaqué</strong>, <strong>OSB</strong> · structure : <strong>BLC</strong> (lamellé-collé, années 60), <strong>LVL</strong>, <strong>PSL</strong>, <strong>LSL</strong>, <strong>CLT</strong> (lamellé-croisé) · composants : <strong>poutrelles</strong>, <strong>fermettes légères</strong>" }
   }
   ]
@@ -5964,10 +6000,11 @@ MODULES.push({
       D.text(ctx, "PSF ≈ 30 % · équilibre ≈ 12 %", w * 0.72, h - 14, { align: "center", size: 11, color: C.muted });
     }},
     texte: [
-      "Le bois est hygroscopique : il s'équilibre en humidité avec le milieu ambiant. Sa teneur en eau (taux hygroscopique) se rapporte à la masse anhydre : w = (Mw − M₀) / M₀ (en %). Un bois sur pied contient de 80 à 500 % d'eau selon sa porosité ; à w = 100 %, il pèse deux fois le bois anhydre ; mis en œuvre à 15 %, il pèse 15 % de plus que le bois sec.",
-      "Après l'abattage, on sèche le bois (naturellement ou artificiellement). D'abord, l'eau libre (dans les cavités des cellules) s'en va, jusqu'au point de saturation des fibres, PSF ≈ 30 %. Ensuite, c'est l'eau liée (dans les parois) qui part, de 30 % jusqu'au point d'équilibre (≈ 12 % en service ; 0 % = anhydre). Au-dessus du PSF, le volume ne change pas ; en dessous, le bois se rétracte.",
-      "Pourquoi l'humidité de mise en œuvre compte : un bois posé trop humide sèche en place, se rétracte et se fend, et ses assemblages prennent du jeu (voir la pathologie). Les propriétés mécaniques dépendent aussi de w (formules de Guitard)."
+      "Le bois est <strong>hygroscopique</strong> : il s'équilibre en humidité avec le milieu ambiant. Sa teneur en eau (taux hygroscopique) se rapporte à la <strong>masse anhydre</strong> : w = (Mw − M₀) / M₀ (en %). À w = 100 %, il pèse deux fois le bois anhydre ; mis en œuvre à 15 %, il pèse 15 % de plus que le bois sec.",
+      "Après l'abattage, on sèche le bois (naturellement ou artificiellement) : d'abord l'<strong>eau libre</strong> (dans les cavités des cellules) jusqu'au point de saturation des fibres, puis l'<strong>eau liée</strong> (dans les parois). Le tableau donne les repères ; le retrait qui suit est dans la notion suivante.",
+      "Les propriétés mécaniques dépendent aussi de w (formules de Guitard, plus bas)."
     ],
+    tableau: {"titre": "Les repères d'humidité du bois", "entetes": ["Teneur en eau w", "État", "Ce qui se passe"], "lignes": [["80 à 500 %", "bois sur pied (selon la porosité)", "eau libre et eau liée"], ["<strong>≈ 30 %</strong>", "<strong>point de saturation des fibres (PSF)</strong>", "l'eau libre est partie ; au-dessus, le volume ne change pas"], ["≈ 12 %", "équilibre en service", "une partie de l'eau liée est partie : sous le PSF, le bois se rétracte"], ["0 %", "anhydre", "référence pour calculer w"]]},
     cle: { label: "À retenir", html: "<span class=\"formula\">w = (Mw − M₀) / M₀</span> · bois sur pied 80 à 500 % · <strong>PSF ≈ 30 %</strong> : eau libre partie, au-dessous l'eau liée part et le bois se rétracte · équilibre ≈ <strong>12 %</strong> · au-dessus du PSF : pas de variation de volume" },
     graphique: {
       titre: "Masse d'une pièce selon sa teneur en eau", source: "calcul",
@@ -5995,10 +6032,10 @@ MODULES.push({
       D.text(ctx, "retrait tangentiel > radial ≫ longitudinal", w / 2, h - 10, { align: "center", size: 11, color: C.rebar });
     }},
     texte: [
-      "Les variations d'humidité sous le PSF causent des variations dimensionnelles, surtout dans les sens radial et tangentiel ; dans le sens longitudinal (le fil), elles sont très faibles. Au-delà du PSF, il n'y a plus de changement de volume. Les bois les plus denses présentent les plus grandes variations dimensionnelles (plus de parois, donc plus d'eau liée).",
-      "Comme le retrait n'est pas le même dans toutes les directions (retrait anisotrope), une pièce sciée se déforme en séchant selon sa position dans le tronc : elle tuile, se gauchit ou se fend (fentes de retrait). On y reviendra dans la pathologie : jeu d'assemblage, fentes près des boulons, trous oblongs.",
+      "Sous le PSF, le bois change de dimensions quand son humidité varie, et pas autant dans tous les sens : c'est le <strong>retrait anisotrope</strong>. Ce tableau est la référence du cours pour le retrait ; la pathologie y renvoie.",
       "Le classement « tangentiel > radial ≫ longitudinal » est l'ordre usuel montré par les figures (Cecobois, Natterer et al., 2001) ; les diapos ne donnent pas de valeurs chiffrées dans le texte, les proportions du graphique sont donc illustratives."
     ],
+    tableau: {"titre": "Le retrait en un coup d'œil", "entetes": ["Question", "Réponse"], "lignes": [["Quand ?", "<strong>sous le PSF</strong> seulement ; au-dessus, aucun changement de volume"], ["Dans quel sens ?", "surtout <strong>tangentiel et radial</strong> ; presque rien en <strong>longitudinal</strong> (le fil)"], ["Quels bois bougent le plus ?", "les plus <strong>denses</strong> : plus de parois, donc plus d'eau liée"], ["Effet sur une pièce sciée", "selon sa position dans le tronc, elle tuile, se gauchit ou se fend (fentes de retrait)"], ["Effet en service", "bois posé trop humide → séchage en place → retrait → <strong>jeu d'assemblage, fentes près des boulons, trous oblongs</strong> (pathologie)"]]},
     cle: { label: "À retenir", html: "Variations dimensionnelles <strong>sous le PSF</strong> seulement · surtout <strong>tangentielles et radiales</strong>, presque rien en longitudinal · bois denses = plus grandes variations · retrait anisotrope → tuilage, fentes" },
     graphique: {
       titre: "Retrait selon la teneur en eau et la direction", source: "modele",
@@ -6101,10 +6138,10 @@ MODULES.push({
         if (on && s) D.text(ctx, s, w - 24, y + 17, { align: "right", size: 10, color: C.ink }); });
     }},
     texte: [
-      "La durabilité d'une structure en bois dépend de plusieurs cas pathologiques : 1) les défauts du bois ; 2) les erreurs de conception ou de dimensionnement ; 3) la dégradation par l'eau ; 4) les altérations d'origine biologique ; 5) le manque d'entretien. Les essences ont une durabilité naturelle plus ou moins grande (antiseptiques naturels du duramen, le bois de cœur), et il existe plusieurs solutions de traitement et de préservation.",
-      "Défauts : matériau naturel, le bois a des nœuds, des fentes (de retrait) et une pente du fil (fibres inclinées par rapport à l'axe de la pièce). Le fluage (comportement différé) fait aussi partie des problèmes à prévoir. Erreurs de conception et de dimensionnement : assemblage mal conçu des diagonales centrales d'une ferme, appuis sous-dimensionnés en compression transversale, traction radiale (contraintes de cintrage dans les pièces courbes en lamellé-collé), défauts de collage, glissement excessif des assemblages, flambement (déversement) d'une pièce ou d'une contre-fiche, défaillance des connecteurs (position, taille, humidité).",
-      "Réparations montrées : un appui écrasé en compression transversale se renforce par plaque et vis ou par goujons en bois collés ; les contraintes radiales (traction perpendiculaire au fil) se réparent par des renforts traversants. L'eau excessive (dégâts d'eau) et les appuis mouillés amènent la dégradation biologique : des solutions constructives (éloigner le bois de l'eau, laisser sécher) préviennent le problème."
+      "La durabilité d'une structure en bois dépend de <strong>5 cas pathologiques</strong> (tableau). Les essences ont une durabilité naturelle plus ou moins grande (antiseptiques naturels du duramen, le bois de cœur), et il existe plusieurs solutions de traitement et de préservation.",
+      "Le tableau donne, pour chaque cause, les exemples des diapos et les réparations montrées. L'eau et les agents biologiques sont détaillés dans les notions suivantes."
     ],
+    tableau: {"titre": "Les 5 causes de pathologie", "entetes": ["Cause", "Exemples du cours", "Réparation ou prévention montrée"], "lignes": [["1. Défauts du bois", "nœuds, fentes (de retrait), pente du fil ; fluage à prévoir", "voir le retrait"], ["2. Erreurs de conception ou de dimensionnement", "diagonales centrales d'une ferme mal assemblées ; appui sous-dimensionné en compression transversale ; traction radiale (cintrage des pièces courbes en lamellé-collé) ; défaut de collage ; glissement excessif des assemblages ; déversement d'une pièce ou d'une contre-fiche ; connecteurs défaillants (position, taille, humidité)", "appui écrasé : plaque et vis, ou goujons en bois collés · traction radiale : renforts traversants"], ["3. Dégradation par l'eau", "dégâts d'eau, appuis mouillés", "solutions constructives : éloigner le bois de l'eau, le laisser sécher"], ["4. Altérations biologiques", "insectes, champignons", "préservation"], ["5. Manque d'entretien", "—", "—"]]},
     cle: { label: "Les 5 causes", html: "<ol><li>Défauts du bois (nœuds, fentes, pente du fil)</li><li>Erreurs de conception / dimensionnement</li><li>Dégradation par l'eau</li><li>Altérations biologiques</li><li>Manque d'entretien</li></ol>" }
   },
   {
@@ -6124,10 +6161,12 @@ MODULES.push({
       }
     }},
     texte: [
-      "Le retrait est un problème majeur lié au taux d'humidité à la mise en œuvre : une pièce posée trop humide sèche en service, ce qui crée un jeu d'assemblage important et des fentes. Dans un assemblage boulonné, si deux boulons éloignés empêchent la pièce de se rétracter, elle se fend ; il est recommandé de placer le boulon en partie inférieure. On voit aussi des trous oblongs et du fendage dû au séchage.",
-      "Les fentes de retrait et les contraintes de cintrage (traction transversale dans les pièces courbes) sont deux formes de la faiblesse du bois en traction perpendiculaire au fil. Les connecteurs défaillent selon leur position, leur taille et l'humidité de mise en œuvre ou de fabrication.",
-      "Pour l'examen, retenir le lien : humidité de mise en œuvre trop élevée → séchage en place → retrait (surtout tangentiel et radial) → jeu, fentes, assemblages qui glissent. D'où l'importance de poser un bois déjà proche de son humidité d'équilibre et de concevoir des assemblages qui laissent le bois bouger."
+      "Ce que la pathologie ajoute au retrait (déjà vu) : dans un assemblage boulonné, si deux boulons éloignés empêchent la pièce de se rétracter, elle se fend ; il est recommandé de placer le <strong>boulon en partie inférieure</strong>. On voit aussi des <strong>trous oblongs</strong> et du fendage dû au séchage.",
+      "La chaîne à retenir : humidité de mise en œuvre trop élevée → séchage en place → retrait → <strong>jeu d'assemblage</strong>, fentes, assemblages qui glissent, connecteurs qui défaillent. D'où l'importance de poser un bois déjà proche de son humidité d'équilibre et de concevoir des assemblages qui laissent le bois bouger.",
+      "Les fentes de retrait et les contraintes de cintrage (traction transversale dans les pièces courbes) sont deux formes de la faiblesse du bois en traction perpendiculaire au fil (orthotropie)."
     ],
+    renvoi: [["bois-proprietes", 3], ["bois-proprietes", 4]],
+    renvoiTexte: "Le retrait · l'orthotropie",
     cle: { label: "À retenir", html: "Humidité de mise en œuvre trop élevée → <strong>retrait</strong> → <strong>jeu d'assemblage</strong>, <strong>fentes</strong>, trous oblongs · placer le <strong>boulon en partie inférieure</strong> · bois faible en traction transversale (fentes, cintrage)" }
   },
   {
@@ -6149,10 +6188,10 @@ MODULES.push({
       D.text(ctx, "l'humidité ouvre la porte aux attaques biologiques", w / 2, h - 10, { align: "center", size: 11 });
     }},
     texte: [
-      "Les insectes à larves xylophages (qui mangent le bois) : certains s'attaquent au bois vert sur pied et vivent sous l'écorce sans effet sur les propriétés mécaniques ; d'autres s'attaquent au bois sec, le bois de construction, et dégradent fortement ses propriétés mécaniques (exemple : le capricorne des maisons). Les termites (« fourmis blanches ») sont un autre ravageur.",
-      "Les champignons lignivores : certains dégradent les propriétés du bois (la mérule, le lenzite des poutres), d'autres ne provoquent que le bleuissement (coloration). La dégradation biologique suit presque toujours un excès d'humidité : dégât d'eau, appui mouillé, mauvais drainage.",
-      "Nuance utile : un insecte du bois vert n'est pas un danger pour une charpente, mais un insecte du bois sec l'est. De même, un bois bleui n'est pas forcément affaibli, alors qu'un bois attaqué par la mérule l'est."
+      "Deux familles d'agents biologiques : les <strong>insectes à larves xylophages</strong> (qui mangent le bois) et les <strong>champignons lignivores</strong>. Le piège : tous ne sont pas dangereux pour une charpente (tableau).",
+      "La dégradation biologique suit presque toujours un <strong>excès d'humidité</strong> : dégât d'eau, appui mouillé, mauvais drainage."
     ],
+    tableau: {"titre": "Dangereux pour la charpente ?", "entetes": ["Agent", "Effet", "Exemple"], "lignes": [["Insectes du bois vert (sur pied)", "vivent sous l'écorce, <strong>sans effet</strong> sur les propriétés mécaniques", "—"], ["Insectes du bois sec (bois de construction)", "<strong>dégradent fortement</strong> les propriétés mécaniques", "capricorne des maisons"], ["Termites (« fourmis blanches »)", "autre ravageur", "—"], ["Champignons lignivores dégradants", "<strong>affaiblissent</strong> le bois", "mérule, lenzite des poutres"], ["Champignons bleuissants", "coloration seulement : un bois bleui n'est pas forcément affaibli", "bleuissement"]]},
     cle: { label: "À retenir", html: "<strong>Insectes xylophages</strong> : bois vert (sans effet mécanique) ou bois sec (dégradation importante : capricorne des maisons) · termites · <strong>champignons lignivores</strong> : dégradants (mérule, lenzite) ou seulement bleuissants" }
   },
   {
@@ -6169,10 +6208,10 @@ MODULES.push({
       D.text(ctx, M[k][1], w / 2, h - 10, { align: "center", size: 12, color: M[k][2], weight: 500 });
     }},
     texte: [
-      "« Mieux vaut prévenir que guérir. » Deux familles de solutions. 1) La protection constructive : protéger le bois de ce qui peut entraîner sa dégradation biologique, l'eau surtout (débords de toit, éloigner les pièces du sol, laisser l'eau s'écouler et le bois sécher). 2) La protection chimique : rendre le bois impropre à la consommation par ses prédateurs (préventive) ou exterminer les champignons ou les larves déjà installés (curative).",
-      "Les quatre méthodes chimiques des diapos : l'injection (curative), la pulvérisation (préventive), le trempage (préventif) et l'autoclavage, une imprégnation sous vide ou sous pression par cycles de 1 à 8 bars (préventif).",
-      "Seule l'injection est curative dans les exemples du cours : elle traite un bois déjà attaqué. Les trois autres agissent avant l'attaque ; l'autoclave est celui qui fait pénétrer le produit le plus profondément grâce à la pression."
+      "« Mieux vaut prévenir que guérir. » Deux familles de solutions. 1) La <strong>protection constructive</strong> : protéger le bois de ce qui peut entraîner sa dégradation biologique, l'eau surtout. 2) La <strong>protection chimique</strong> : rendre le bois impropre à la consommation par ses prédateurs (<strong>préventive</strong>) ou exterminer les champignons ou les larves déjà installés (<strong>curative</strong>).",
+      "Seule l'<strong>injection</strong> est curative dans les exemples du cours : elle traite un bois déjà attaqué. L'autoclave est celui qui fait pénétrer le produit le plus profondément, grâce à la pression (tableau)."
     ],
+    tableau: {"titre": "Les méthodes de préservation", "entetes": ["Méthode", "Famille", "Préventive ou curative"], "lignes": [["Débords de toit, pièces éloignées du sol, eau qui s'écoule, bois qui sèche", "constructive", "préventive"], ["<strong>Injection</strong>", "chimique", "<strong>curative</strong>"], ["Pulvérisation", "chimique", "préventive"], ["Trempage", "chimique", "préventive"], ["Autoclave : imprégnation sous vide ou sous pression, cycles de 1 à 8 bars", "chimique", "préventive (pénétration la plus profonde)"]]},
     cle: { label: "Préservation", html: "<strong>Constructive</strong> (protéger de l'eau) · <strong>chimique</strong> préventive ou curative · <strong>injection</strong> : curative · <strong>pulvérisation</strong>, <strong>trempage</strong>, <strong>autoclave (1 à 8 bars)</strong> : préventifs" }
   },
   {
@@ -6292,11 +6331,14 @@ MODULES.push({
       else D.text(ctx, "Stockholm Resilience Centre", cx, 14, { align: "center", size: 11, color: C.muted });
     }},
     texte: [
-      "Plutôt que de regarder les ODD un à un, le <strong>Stockholm Resilience Centre</strong> propose de les organiser en <strong>3 niveaux</strong> : l'<strong>environnement</strong> à la base, qui supporte la <strong>société</strong>, qui supporte l'<strong>économie</strong>. C'est le même ordre que les cercles imbriqués de la notion précédente. On l'appelle la <strong>pièce montée des ODD</strong> (<em>wedding cake</em>).",
+      "Plutôt que de regarder les ODD un à un, le <strong>Stockholm Resilience Centre</strong> propose de les organiser en <strong>3 niveaux</strong> (tableau) : l'<strong>environnement</strong> à la base, qui supporte la <strong>société</strong>, qui supporte l'<strong>économie</strong>. On l'appelle la <strong>pièce montée des ODD</strong> (<em>wedding cake</em>) ; c'est l'ordre des cercles imbriqués (déjà vu).",
       "Conséquence : on ne peut pas offrir des emplois décents ni lutter contre la faim sans avoir d'abord pris soin des océans. Exemple : l'<strong>effondrement de la pêche à la morue à Terre-Neuve</strong> dans les années 1990. Autre exemple : la crise du coronavirus ; on ne peut garder tout le monde en santé et éradiquer la pauvreté sans prendre soin de la vie terrestre, des forêts et des émissions de gaz à effet de serre.",
       "Image à garder : si l'environnement (la base) est fragile, c'est toute la pièce montée qui risque de s'écrouler."
     ],
-    cle: { label: "Les 3 étages (4 + 8 + 4)", html: "<strong>Base, environnement (4)</strong> : eau propre et assainissement · lutte contre les changements climatiques · vie terrestre · vie aquatique<br><strong>Milieu, société (8)</strong> : pas de pauvreté · faim « zéro » · bonne santé et bien-être · éducation de qualité · égalité entre les sexes · énergie propre et abordable · villes et communautés durables · paix, justice et institutions efficaces<br><strong>Sommet, économie (4)</strong> : travail décent et croissance économique · industrie, innovation et infrastructure · inégalités réduites · consommation et production responsables" },
+    tableau: {"titre": "Les 3 étages de la pièce montée (4 + 8 + 4)", "entetes": ["Étage", "Nombre d'ODD", "Les objectifs"], "lignes": [["Sommet : <strong>économie</strong>", "4", "travail décent et croissance économique · industrie, innovation et infrastructure · inégalités réduites · consommation et production responsables"], ["Milieu : <strong>société</strong>", "8", "pas de pauvreté · faim « zéro » · bonne santé et bien-être · éducation de qualité · égalité entre les sexes · énergie propre et abordable · villes et communautés durables · paix, justice et institutions efficaces"], ["Base : <strong>environnement</strong>", "4", "eau propre et assainissement · lutte contre les changements climatiques · vie terrestre · vie aquatique"]]},
+    renvoi: [["durable-piliers", 1]],
+    renvoiTexte: "Les cercles imbriqués",
+    cle: {"label": "Les 3 étages (4 + 8 + 4)", "html": "<strong>Base</strong> : environnement (4) · <strong>milieu</strong> : société (8) · <strong>sommet</strong> : économie (4) · base fragile = toute la pièce montée s'écroule"},
     widget: box => triWidget(box, {
       titre: "À quel étage de la pièce montée ?", consigne: "Classe chaque objectif de développement durable dans son étage.",
       cats: ["Environnement", "Société", "Économie"],
@@ -6356,8 +6398,8 @@ MODULES.push({
     }},
     texte: [
       "Définition donnée à un enfant de trois ans : l'économie circulaire, « c'est quand <strong>chaque chose est une nourriture saine pour autre chose</strong> ». Autrement dit, faire fonctionner l'économie <strong>comme la nature</strong> : les plantes utilisent le CO₂ et des nutriments pour pousser et produisent de l'oxygène ; les animaux utilisent l'oxygène et rejettent du CO₂ et des nutriments. Rien n'est gaspillé : la boucle est bouclée.",
-      "On l'oppose à l'<strong>économie linéaire</strong> « <strong>extraire, fabriquer, jeter</strong> » pratiquée depuis longtemps. On dit aussi « <strong>du berceau au berceau</strong> » (<em>cradle to cradle</em>, titre d'un livre). Comme dans les cercles imbriqués, l'économie fait partie de la société, qui fait partie de l'environnement.",
-      "Ce qu'il faut garder en cycle fermé se classe en deux familles : les <strong>matériaux techniques</strong> et les <strong>matériaux biologiques</strong>. Et ce n'est <strong>pas seulement une question de recyclage</strong> : on peut agir à chaque étape de la vie du produit."
+      "On l'oppose à l'<strong>économie linéaire</strong> « <strong>extraire, fabriquer, jeter</strong> » pratiquée depuis longtemps. On dit aussi « <strong>du berceau au berceau</strong> » (<em>cradle to cradle</em>, titre d'un livre).",
+      "Ce qu'il faut garder en cycle fermé se classe en deux familles : les <strong>matériaux techniques</strong> et les <strong>matériaux biologiques</strong> (tableau plus bas). Et ce n'est <strong>pas seulement une question de recyclage</strong> : on peut agir à chaque étape de la vie du produit."
     ],
     cle: { label: "À retenir", html: "Linéaire : <strong>extraire → fabriquer → jeter</strong> · circulaire : « chaque chose est une nourriture saine pour autre chose », comme la nature · <strong>cradle to cradle</strong> · 2 familles : matériaux <strong>techniques</strong> et <strong>biologiques</strong> · pas seulement du recyclage" },
     renvoi: [["durable-piliers", 1]],
@@ -6395,8 +6437,9 @@ MODULES.push({
     }},
     texte: [
       "Question clé du recyclage : le matériau recyclé <strong>garde-t-il sa qualité</strong> pour un usage semblable, ou est-il <strong>décyclé</strong> (dévalorisé, <em>downcycled</em>), c'est-à-dire transformé en matériau de qualité inférieure ? Le terme vient du livre <em>Cradle to Cradle : créer et recycler à l'infini</em>.",
-      "Les <strong>matériaux biologiques</strong> suivent un autre cycle : ils sont <strong>cultivés ou collectés</strong>, transformés, parfois transportés, puis consommés. Ensuite, ils servent à faire du <strong>biogaz</strong>, des <strong>produits biochimiques</strong> ou du <strong>compost</strong>, et peuvent finalement <strong>retourner à la nature pour la restaurer</strong>. Là encore, rien ne va à la décharge."
+      "Les <strong>matériaux biologiques</strong> suivent un autre cycle : ils sont <strong>cultivés ou collectés</strong>, transformés, parfois transportés, puis consommés. Ensuite, ils servent à faire du <strong>biogaz</strong>, des <strong>produits biochimiques</strong> ou du <strong>compost</strong>, et peuvent finalement <strong>retourner à la nature pour la restaurer</strong>. Le tableau met les deux cycles côte à côte."
     ],
+    tableau: {"titre": "Les deux cycles fermés", "entetes": ["", "Matériaux techniques", "Matériaux biologiques"], "lignes": [["Parcours", "extraction → fabrication → utilisation → fin de vie", "cultivés ou collectés → transformés (parfois transportés) → consommés"], ["Où agir", "matières post-consommation · conception (désassemblage, durabilité, réparation, faible énergie) · collecte et recyclage", "valoriser après la consommation"], ["Fin de vie", "recyclé (même qualité, même usage) ou <strong>décyclé</strong> (qualité inférieure)", "biogaz, produits biochimiques, compost → <strong>retour à la nature</strong>"], ["Exemple", "cuivre (recyclé = 10 à 20 % de l'énergie)", "bois (chapitre bois)"], ["Décharge", "rien", "rien"]]},
     cle: { label: "À retenir", html: "<strong>Recyclage</strong> : même qualité, même usage · <strong>décyclage</strong> (<em>downcycling</em>) : qualité inférieure · <strong>biologiques</strong> : cultivés ou collectés → transformés → consommés → biogaz, biochimie, compost → retour à la nature" }
   },
   {
@@ -6446,11 +6489,12 @@ MODULES.push({
         D.text(ctx, b, x + cw / 2, h - 26, { align: "center", size: 11, weight: 600, color: on ? C.veg : C.muted }); });
     }},
     texte: [
-      "Ces liens ne viennent pas des vidéos : ils relient l'économie circulaire aux chapitres déjà vus. Le détail est dans chaque chapitre (boutons ci-dessous).",
-      "<strong>Béton</strong> : les ajouts cimentaires (laitier de haut-fourneau, cendres volantes, fumée de silice) valorisent des sous-produits industriels et remplacent une partie du clinker, dont la cuisson rejette beaucoup de CO₂ : c'est une forme de <strong>substitution</strong>. <strong>Acier</strong> : le four électrique à arc refond surtout de la ferraille triée (environ la moitié de l'acier canadien est recyclé) : matière <strong>post-consommation</strong>. <strong>Bois</strong> : matériau <strong>biologique</strong>, renouvelable, qui séquestre le CO₂ au lieu d'en produire ; les diapos sur le bois citent le développement durable (rapport Brundtland 1987, Rio 1992, Kyoto 1997) parmi les raisons du regain d'intérêt depuis les années 70. Le lien « clinker = beaucoup de CO₂ » est une connaissance générale ajoutée, pas une diapo du cours."
+      "Ces liens ne viennent pas des vidéos : ils relient l'économie circulaire aux chapitres déjà vus (tableau). Le détail est dans chaque chapitre (boutons ci-dessous).",
+      "Le lien « clinker = beaucoup de CO₂ » est une connaissance générale ajoutée, pas une diapo du cours. Pour le bois, les diapos citent elles-mêmes le développement durable parmi les raisons du regain d'intérêt depuis les années 70."
     ],
+    tableau: {"titre": "Économie circulaire et matériaux du cours", "entetes": ["Matériau", "Ce qui est circulaire", "Stratégie"], "lignes": [["<strong>Béton</strong>", "ajouts cimentaires (laitier de haut-fourneau, cendres volantes, fumée de silice) : sous-produits industriels valorisés, qui remplacent une partie du clinker, dont la cuisson rejette beaucoup de CO₂", "<strong>substitution</strong>"], ["<strong>Acier</strong>", "le four électrique à arc refond surtout de la ferraille triée (environ la moitié de l'acier canadien est recyclé)", "matière <strong>post-consommation</strong>"], ["<strong>Aluminium</strong>", "le recyclage est l'un de ses 6 atouts", "matière post-consommation"], ["<strong>Bois</strong>", "renouvelable, séquestre le CO₂ au lieu d'en produire", "matériau <strong>biologique</strong>"]]},
     cle: { label: "Lien avec le cours", html: "Ajouts cimentaires = sous-produits valorisés, moins de clinker (<strong>substitution</strong>) · acier au four électrique = <strong>ferraille recyclée</strong> · bois = matériau <strong>biologique</strong> renouvelable" },
-    renvoi: [["ciment", 6], ["acier-fabrication", 3], ["bois-construction", 1]],
+    renvoi: [["ciment", 6], ["acier-fabrication", 3], ["aluminium-fabrication", 0], ["bois-construction", 1]],
     renvoiTexte: "Voir dans les chapitres"
   }
   ]
@@ -6460,6 +6504,7 @@ MODULES.push({
    aluminium, bois, plan), scène de chantier dessinée à l'accueil, étiquettes d'échantillon. SVG produits ici, aucun fichier externe.
    N'agit que sur l'apparence. Palette conseillée : "materiaux".
    Associer une matière à chaque partie : decor.js du cours → const DECOR = THEME.decor({ matieres: { "id-partie": "bois", … } });
+   v22 : une matière par sujet, qui sert aussi de fond de page du sujet : THEME.decor({ matieres, sujets: { "id-sujet": "cernes", … } }).
    sans decor.js, la matière est devinée d'après l'identifiant et le titre de la partie (béton, bois, acier, enrobé…). */
 const THEME = (() => {
   const rng = s => () => { s |= 0; s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
@@ -6514,6 +6559,79 @@ const THEME = (() => {
       for (let i = 0; i < 46; i++) { const x = R() * W, y = R() * W, l = 6 + R() * 9, a = R() * 360;
         g += [0, -W, W].flatMap(dx => [0, -W, W].map(dy => [x + dx, y + dy])).filter(([u, v]) => u > -l && u < W + l && v > -l && v < W + l)
           .map(([u, v]) => `<ellipse cx="${f1(u)}" cy="${f1(v)}" rx="${f1(l)}" ry="${f1(l * .38)}" transform="rotate(${f1(a)} ${f1(u)} ${f1(v)})" fill="${pick(R, ["#7fae5f", "#4c7a3a", "#a3c77a", "#3e6531", "#8fbf6a"])}" fill-opacity=".85"/>`).join(""); }
+      return g; } },
+    /* v22 : matières propres à un sujet (decor({ sujets: { "id-sujet": "matiere" } })) */
+    ciment: { nom: "Ciment", fond: "#a19e98", svg() {
+      const R = rng(37); let g = "";
+      for (let i = 0; i < 260; i++) g += rond(R() * W, R() * W, .3 + R() * .8, `fill="${R() < .55 ? "#6f6c67" : "#d6d3cd"}" fill-opacity="${f1(.35 + R() * .4)}"`);
+      for (let i = 0; i < 9; i++) g += rond(R() * W, R() * W, 2.2 + R() * 3, `fill="${pick(R, ["#4d4944", "#5c5852", "#3f3c38"])}"`);
+      return g; } },
+    bulles: { nom: "Air entraîné", fond: "#a8a39a", svg() {
+      const R = rng(41); let g = "";
+      for (let i = 0; i < 70; i++) g += rond(R() * W, R() * W, .4 + R() * 1.1, `fill="#5e5952" fill-opacity=".35"`);
+      for (let i = 0; i < 34; i++) { const r = 1.5 + R() * R() * 9; g += rond(R() * W, R() * W, r, `fill="#d9d5cd" stroke="#6d675e" stroke-width=".8"`); }
+      return g; } },
+    fissure: { nom: "Fissures", fond: "#aba69d", svg() {
+      const R = rng(43); let g = "";
+      for (let i = 0; i < 90; i++) g += rond(R() * W, R() * W, .4 + R() * 1.3, `fill="${R() < .7 ? "#3a3632" : "#e9e5dd"}" fill-opacity=".45"`);
+      for (let k = 0; k < 4; k++) { let x = R() * W, y = R() * W, d = `M${f1(x)} ${f1(y)}`, a = R() * 6.28;
+        for (let i = 0; i < 14; i++) { a += (R() - .5) * 1.2; x += 6 * Math.cos(a); y += 6 * Math.sin(a); d += `L${f1(x)} ${f1(y)}`; }
+        g += `<path d="${d}" fill="none" stroke="#2e2a26" stroke-opacity=".75" stroke-width="${f1(.8 + R() * .9)}" stroke-linejoin="round"/>`; }
+      return g; } },
+    rouille: { nom: "Corrosion", fond: "#a7a198", svg() {
+      const R = rng(47); let g = "";
+      for (let i = 0; i < 60; i++) g += rond(R() * W, R() * W, .4 + R() * 1.2, `fill="#3a3632" fill-opacity=".35"`);
+      for (let i = 0; i < 8; i++) { const x = R() * W, y = R() * W * .8, l = 14 + R() * 30;
+        g += `<path d="M${f1(x)} ${f1(y)}v${f1(l)}" stroke="#9a4a1a" stroke-opacity=".35" stroke-width="${f1(2 + R() * 4)}" stroke-linecap="round"/>`;
+        g += rond(x, y, 3 + R() * 5, `fill="${pick(R, ["#a5481c", "#c0662a", "#7d3a17"])}" fill-opacity=".75"`); }
+      return g; } },
+    frais: { nom: "Béton frais", fond: "#b5b0a6", svg() {
+      const R = rng(53); let g = "";
+      for (let y = 10; y < W + 30; y += 26) for (let x = -10; x < W + 30; x += 34) {
+        const r = 14 + R() * 6; g += `<path d="M${f1(x - r)} ${f1(y)}A${f1(r)} ${f1(r * .6)} 0 0 1 ${f1(x + r)} ${f1(y)}" fill="none" stroke="#e8e4dc" stroke-opacity="${f1(.35 + R() * .3)}" stroke-width="2.4"/>`; }
+      for (let i = 0; i < 40; i++) g += rond(R() * W, R() * W, .4 + R() * .9, `fill="#5e5952" fill-opacity=".3"`);
+      return g; } },
+    cylindres: { nom: "Éprouvettes", fond: "#d6d0c4", svg() {
+      let g = ""; for (let r = 0; r < 4; r++) for (let c = 0; c < 4; c++) { const x = 15 + c * 30 + (r % 2) * 0, y = 15 + r * 30;
+        g += `<circle cx="${x}" cy="${y}" r="12.5" fill="#a39d93" stroke="#6d675e" stroke-width="1.2"/><circle cx="${x - 3}" cy="${y - 3}" r="5" fill="#bfb9ae"/>`; }
+      return g; } },
+    fibres: { nom: "Béton fibré", fond: "#aba69d", svg() {
+      const R = rng(59); let g = "";
+      for (let i = 0; i < 80; i++) g += rond(R() * W, R() * W, .4 + R() * 1.2, `fill="#3a3632" fill-opacity=".4"`);
+      for (let i = 0; i < 42; i++) { const x = 6 + R() * (W - 12), y = 6 + R() * (W - 12), a = R() * 6.28, l = 4 + R() * 4;
+        g += `<path d="M${f1(x - l * Math.cos(a))} ${f1(y - l * Math.sin(a))}L${f1(x + l * Math.cos(a))} ${f1(y + l * Math.sin(a))}" stroke="${R() < .6 ? "#4f5864" : "#e8e4dc"}" stroke-width="1.2" stroke-linecap="round"/>`; }
+      return g; } },
+    fusion: { nom: "Fonte en fusion", fond: "#2a1710", svg() {
+      const R = rng(61); let g = "";
+      for (let i = 0; i < 26; i++) g += rond(R() * W, R() * W, 4 + R() * 10, `fill="${pick(R, ["#e2591b", "#f08a24", "#c43d12", "#f6b13b"])}" fill-opacity="${f1(.35 + R() * .45)}"`);
+      for (let i = 0; i < 40; i++) g += rond(R() * W, R() * W, .6 + R() * 1.4, `fill="#ffe08a" fill-opacity=".8"`);
+      return g; } },
+    tole: { nom: "Tôle striée", fond: "#7f8a96", svg() {
+      let g = `<defs><linearGradient id="a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".18"/><stop offset="1" stop-color="#000" stop-opacity=".15"/></linearGradient></defs><rect width="${W}" height="${W}" fill="url(#a)"/>`;
+      for (let r = 0; r < 6; r++) for (let c = 0; c < 6; c++) { const x = c * 20 + 10, y = r * 20 + 10, a = (r + c) % 2 ? 45 : -45;
+        g += `<rect x="${x - 7}" y="${y - 1.8}" width="14" height="3.6" rx="1.8" transform="rotate(${a} ${x} ${y})" fill="#aeb7c1" stroke="#4b5560" stroke-width=".8"/>`; }
+      return g; } },
+    bauxite: { nom: "Bauxite", fond: "#9a4a2b", svg() {
+      const R = rng(67); let g = "";
+      for (let i = 0; i < 80; i++) g += rond(R() * W, R() * W, 1 + R() * 4.5, `fill="${pick(R, ["#b3603a", "#7a3520", "#c97d52", "#8c4528", "#d39a6a", "#5f2a18"])}"`);
+      return g; } },
+    cernes: { nom: "Cernes", fond: "#d7a46a", svg() {
+      const R = rng(71); let g = "";
+      for (let r = 3; r < 58; r += 3 + R() * 3) g += `<ellipse cx="60" cy="60" rx="${f1(r)}" ry="${f1(r * .94)}" fill="none" stroke="${R() < .7 ? "#9c6532" : "#f0c793"}" stroke-opacity="${f1(.35 + R() * .35)}" stroke-width="${f1(.7 + R() * 1.4)}"/>`;
+      g += `<circle cx="60" cy="60" r="2.5" fill="#7a4a1e"/><path d="M60 62L66 104" stroke="#5c3515" stroke-opacity=".5" stroke-width="1.1"/>`;
+      return g; } },
+    vermoulu: { nom: "Bois attaqué", fond: "#b8875a", svg() {
+      const R = rng(73); let g = "";
+      for (let y = -6; y < W + 6; y += 6 + R() * 4) { let d = ""; for (let x = 0; x <= W; x += 6) d += (x ? "L" : "M") + x + " " + f1(y + 2 * Math.sin(x / W * 6.283 + y));
+        g += `<path d="${d}" fill="none" stroke="#7d4c24" stroke-opacity=".35" stroke-width="1.2"/>`; }
+      for (let i = 0; i < 4; i++) g += rond(R() * W, R() * W, 8 + R() * 10, `fill="#4a3a2a" fill-opacity=".25"`);
+      for (let i = 0; i < 38; i++) g += rond(R() * W, R() * W, .8 + R() * 1.2, `fill="#2a1a0e"`);
+      return g; } },
+    recycle: { nom: "Matières recyclées", fond: "#8d8a7c", svg() {
+      const R = rng(79); let g = "";
+      for (let i = 0; i < 60; i++) { const x = R() * W, y = R() * W, n = 3 + Math.floor(R() * 3), r = 3 + R() * 5; let pts = "";
+        for (let k = 0; k < n; k++) { const a = k / n * 6.28 + R(); pts += `${f1(x + r * Math.cos(a))},${f1(y + r * Math.sin(a))} `; }
+        g += `<polygon points="${pts}" fill="${pick(R, ["#b9b3a8", "#a5532e", "#c79058", "#5f8a4a", "#7b8693", "#c3c9cf", "#3f6b3a", "#e0c48a"])}" fill-opacity=".9"/>`; }
       return g; } }
   };
   const cache = {};
@@ -6604,6 +6722,9 @@ const THEME = (() => {
     MATIERES, url,
     decor(cfg = {}) {
       const mat = id => { const p = PARTIES.find(x => x.id === id) || { id }; return (cfg.matieres || {})[id] || devine(p); };
+      /* matière d'un sujet : cfg.sujets (v22), sinon celle de sa partie */
+      const matS = mod => { const m = (cfg.sujets || {})[mod.id]; return m && MATIERES[m] ? m : mat(mod.partie); };
+      const fond = m => { const r = document.documentElement; if (m) { r.style.setProperty("--fond-tex", url(m)); r.classList.add("mat-fond"); } else { r.classList.remove("mat-fond"); r.style.removeProperty("--fond-tex"); } };
       const pastille = m => { const s = document.createElement("span"); s.className = "mat-pastille"; s.style.setProperty("--tex", url(m)); s.title = MATIERES[m].nom; s.setAttribute("aria-hidden", "true"); return s; };
       const dalle = (m, a, b) => {
         const d = document.createElement("div"); d.className = "mat-dalle"; d.style.setProperty("--tex", url(m)); d.setAttribute("aria-hidden", "true");
@@ -6612,7 +6733,7 @@ const THEME = (() => {
       const num = mod => `${String(PARTIES.findIndex(x => x.id === mod.partie) + 1)}-${String(MODULES.indexOf(mod) + 1).padStart(2, "0")}`;
       return {
         accueil(head) {
-          head.classList.add("mat-accueil");
+          head.classList.add("mat-accueil"); fond(null);
           const h = document.createElement("div"); h.className = "mat-hero"; h.innerHTML = scene(); h.setAttribute("aria-hidden", "true");
           const nu = document.createElement("div"); nu.className = "mat-nuancier"; nu.setAttribute("aria-hidden", "true");
           const vus = [...new Set(PARTIES.filter(p => MODULES.some(m => m.partie === p.id)).map(p => mat(p.id)))];
@@ -6620,15 +6741,16 @@ const THEME = (() => {
           head.append(nu); head.prepend(h);
         },
         carte(card, mod) {
-          const m = mat(mod.partie); card.classList.add("mat-carte"); card.style.setProperty("--tex", url(m)); card.dataset.ech = "Éch. " + num(mod);
-          setTimeout(() => { const ph = card.closest(".part")?.querySelector(".part-head"); if (ph && !ph.querySelector(".mat-pastille")) ph.prepend(pastille(m)); }, 0);
+          const m = matS(mod); card.classList.add("mat-carte"); card.style.setProperty("--tex", url(m)); card.dataset.ech = "Éch. " + num(mod);
+          setTimeout(() => { const ph = card.closest(".part")?.querySelector(".part-head"); if (ph && !ph.querySelector(".mat-pastille")) ph.prepend(pastille(mat(mod.partie))); }, 0);
         },
         sujet(head, mod) {
           head.classList.add("mat-sujet");
-          head.prepend(dalle(mat(mod.partie), `Échantillon ${num(mod)}`, PARTIES.find(p => p.id === mod.partie)?.titre || ""));
+          const m = matS(mod); fond(m);
+          head.prepend(dalle(m, `Échantillon ${num(mod)}`, MATIERES[m].nom + " · " + (PARTIES.find(p => p.id === mod.partie)?.titre || "")));
         },
         page(head, vue) {
-          head.classList.add("mat-sujet");
+          head.classList.add("mat-sujet"); fond(null);
           head.prepend(dalle("plan", COURSE.code, ({ fiche: "Fiche de synthèse", examen: "Liste du prof", quiz: "Quiz aléatoire" })[vue] || vue || ""));
         }
       };
@@ -6636,8 +6758,19 @@ const THEME = (() => {
   };
 })();
 
-/* Thème « matériaux » : une matière par partie (échantillons sur les cartes, dalle en tête des sujets) */
-const DECOR = THEME.decor({ matieres: { base: "plan", constituants: "granulats", durci: "beton", chantier: "paves", enrobes: "enrobe", acier: "acier", aluminium: "aluminium", bois: "bois", durable: "vegetal" } });
+/* Thème « matériaux » : une matière par partie (pastilles), et une matière par sujet (bande des cartes, dalle et fond de page du sujet) */
+const DECOR = THEME.decor({
+  matieres: { base: "plan", constituants: "granulats", durci: "beton", chantier: "paves", enrobes: "enrobe", acier: "acier", aluminium: "aluminium", bois: "bois", durable: "vegetal" },
+  sujets: {
+    "notions-base": "plan", "beton-ensemble": "beton", "ciment": "ciment", "granulats": "granulats", "adjuvants": "bulles",
+    "proprietes-mecaniques": "cylindres", "changements-volume": "fissure", "durabilite": "rouille",
+    "mise-en-oeuvre": "frais", "dosage": "granulats", "controle-qualite": "cylindres", "betons-speciaux": "fibres", "enrobes": "enrobe",
+    "acier-fabrication": "fusion", "acier-composition": "acier", "acier-proprietes": "tole",
+    "aluminium-fabrication": "bauxite", "aluminium-alliages": "aluminium",
+    "bois-construction": "bois", "bois-proprietes": "cernes", "bois-pathologie": "vermoulu",
+    "durable-piliers": "vegetal", "durable-circulaire": "recycle"
+  }
+});
 
 /* ============================ Vues ============================ */
 /* examen.js (facultatif) : EXAMEN_DATA = { titre, intro, liste, ponderation }, même rôle que COURSE.examen / COURSE.ponderation */
