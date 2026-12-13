@@ -160,7 +160,7 @@ table.synth td:last-child{font-family:var(--mono);font-size:.8rem}
 table.synth tbody tr:nth-child(odd){background:color-mix(in srgb,var(--bg) 55%,transparent)}
 table.synth .ico-profil{display:inline-block;vertical-align:middle;margin-right:8px;color:var(--steel)}
 @media (max-width:600px){table.synth thead{display:none}table.synth,table.synth tbody,table.synth tr,table.synth td{display:block}
-  table.synth tr{padding:8px 4px;border-bottom:1px solid var(--line)}table.synth td{border:0;padding:3px 6px}
+  table.synth tr{padding:8px 4px;border-bottom:1px solid var(--line)}table.synth td{border:0;padding:3px 6px}table.synth td:first-child{white-space:normal}
   table.synth td:not(:first-child)::before{content:attr(data-l) " : ";color:var(--muted);font:500 .72rem var(--mono)}}
 .btn{background:var(--bg);border:1px solid var(--line);border-radius:3px;padding:5px 12px;font-size:.82rem;color:var(--ink);cursor:pointer}
 .btn:hover{border-color:var(--steel)}
@@ -319,6 +319,9 @@ details.plus p{margin-top:8px;font-size:.92rem;color:var(--ink);max-width:62ch}
 .exam th,.exam td{border-bottom:1px solid var(--line);padding:4px 6px;text-align:left;vertical-align:top}
 .exam th{font:500 .72rem var(--mono);color:var(--muted)}
 .note.ajout{color:var(--steel)}
+.renvoi{border-left:3px solid var(--steel);padding:6px 12px;background:var(--surface);font-size:.88rem;max-width:78ch;display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline}
+.renvoi .lab{flex-basis:100%;font:500 .7rem var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--steel)}
+.renvoi .link{text-align:left}
 .fiche-bloc dt.f-survol,.fiche-bloc dd.f-survol{opacity:.6}
 .fiche-bloc dt.f-examen{color:var(--rebar)}
 .exam-list li{align-items:flex-start}
@@ -433,6 +436,7 @@ footer{border-top:2px solid var(--line);padding-top:12px}
 :root[data-partie="acier"]{--steel:#34597a;--rebar:#a8431e}@media (prefers-color-scheme:dark){:root[data-partie="acier"]:not([data-theme="light"]){--steel:#8fb6d8;--rebar:#ee8e62}}:root[data-partie="acier"][data-theme="dark"]{--steel:#8fb6d8;--rebar:#ee8e62}
 :root[data-partie="aluminium"]{--steel:#56697c;--rebar:#2f7a80}@media (prefers-color-scheme:dark){:root[data-partie="aluminium"]:not([data-theme="light"]){--steel:#b5c6d6;--rebar:#6cc4c8}}:root[data-partie="aluminium"][data-theme="dark"]{--steel:#b5c6d6;--rebar:#6cc4c8}
 :root[data-partie="bois"]{--steel:#7a4a1e;--rebar:#4f7d4a}@media (prefers-color-scheme:dark){:root[data-partie="bois"]:not([data-theme="light"]){--steel:#e0a96a;--rebar:#9ccf8e}}:root[data-partie="bois"][data-theme="dark"]{--steel:#e0a96a;--rebar:#9ccf8e}
+:root[data-partie="durable"]{--steel:#3f6b3a;--rebar:#2f7a80}@media (prefers-color-scheme:dark){:root[data-partie="durable"]:not([data-theme="light"]){--steel:#9fd08f;--rebar:#6cc4c8}}:root[data-partie="durable"][data-theme="dark"]{--steel:#9fd08f;--rebar:#6cc4c8}
 </style>
 </head>
 <body>
@@ -442,7 +446,7 @@ const COURSE = {
   code: "GCI-1000",
   nom: "Matériaux de construction",
   storageKey: "gci1000",
-  footer: "Contenu tiré des diapos GCI-1000 (M. Jolin, J.-P. Bilodeau, M. Oudjene), des notes de cours « Acier de construction » V1.1 (A. Picard, M. Jolin) et du manuel Dosage et contrôle des mélanges de béton (DCMB).",
+  footer: "Contenu tiré des diapos GCI-1000 (M. Jolin, J.-P. Bilodeau, M. Oudjene), des notes de cours « Acier de construction » V1.1 (A. Picard, M. Jolin) et du manuel Dosage et contrôle des mélanges de béton (DCMB). Développement durable : 3 vidéos d'Alexandre (Sustainability Illustrated en français) sur les 3 piliers, les ODD et l'économie circulaire.",
   confiance: "diagnostic",
   parties: [
     { id: "base", titre: "Notions de base" },
@@ -452,7 +456,8 @@ const COURSE = {
     { id: "enrobes", titre: "Les enrobés bitumineux" },
     { id: "acier", titre: "L'acier de construction" },
     { id: "aluminium", titre: "L'aluminium" },
-    { id: "bois", titre: "Le bois" }
+    { id: "bois", titre: "Le bois" },
+    { id: "durable", titre: "Le développement durable" }
   ],
   fiche: [
     { titre: "Notions de base", items: [
@@ -585,6 +590,15 @@ const COURSE = {
       ["Classement", "visuel · mécanique · ondes radioactives · ultrasons (v_L² = E_L / 1,35 ρ) · CSA O86-14, EN 338"],
       ["Pathologie", "défauts · erreurs de conception · eau · biologique (insectes, champignons) · manque d'entretien · boulon en partie inférieure"],
       ["Préservation, feu", "constructive / chimique · injection curative · pulvérisation, trempage, autoclave (1 à 8 bars) préventifs · feu : charbon + humidité = temporisateur"]
+    ]},
+    { titre: "Développement durable", items: [
+      ["3 piliers", "Elkington 1997 · économie (profit), société (personnes), environnement (planète) · chevauchants : durable = intersection · imbriqués : économie ⊂ société ⊂ environnement"],
+      ["Sciences naturelles", "cycles naturels (soleil) · matière conservée · entropie · photosynthèse « paye l'addition » · économie = moyen, pas une fin"],
+      ["ODD", "ONU 2015 · 17 objectifs · 193 pays · 2030 · 169 cibles · 232 indicateurs"],
+      ["Pièce montée", "Stockholm Resilience Centre · base environnement (4) · société (8) · économie (4) · ex. morue de Terre-Neuve"],
+      ["Mesurer", "score ODD d'un pays trompeur (empreinte écologique) · 3 principes écologiques + 5 sociaux · entreprises : Future-Fit Business"],
+      ["Économie circulaire", "linéaire extraire → fabriquer → jeter · « chaque chose est une nourriture saine pour autre chose » · cradle to cradle · techniques / biologiques"],
+      ["Leviers", "post-consommation (cuivre recyclé : 10 à 20 % de l'énergie) · écoconception · recyclage ≠ décyclage · substitution (Li → Na) · dématérialisation (Interface, 98 %)"]
     ]}
   ]
 };
@@ -1155,6 +1169,72 @@ Object.assign(QUIZ_DATA, {
   }
 });
 
+/* Développement durable (ajout du 2026-12-13, vidéos d'Alexandre) */
+Object.assign(QUIZ_DATA, {
+  "durable-piliers": {
+    0: [
+      { q: "Qui a introduit le concept des trois piliers (Triple Bottom Line), et quand ?", o: ["Les Nations Unies, en 2015", "John Elkington, en 1997", "Le Stockholm Resilience Centre, en 1990", "Le rapport Brundtland, en 1987"], r: 1, e: "John Elkington, dans un livre de 1997, pour que les entreprises mesurent aussi leurs résultats sociaux et environnementaux." },
+      { liste: { q: "Nomme les 3 piliers du développement durable.", items: [["Économie", "econom", "profit"], ["Société", "social", "societ", "personne"], ["Environnement", "environ", "planet"]] },
+        q: "Associe chaque pilier à son mot anglais (people, planet, profit).", a: [["Économie", "Profit"], ["Société", "People (personnes)"], ["Environnement", "Planet (planète)"]],
+        e: "Dans le dessin classique, la durabilité est à l'intersection des trois cercles." }
+    ],
+    1: [
+      { q: "Selon les sciences naturelles, quel processus « paye l'addition » en réordonnant la matière sur la planète ?", o: ["La combustion", "La photosynthèse", "L'érosion", "La respiration animale"], r: 1, e: "Seules les cellules végétales utilisent l'énergie du soleil pour restructurer la matière ; sans la photosynthèse, l'entropie l'emporterait." },
+      { q: "Cercles imbriqués", forme: "vrai", vf: [
+        ["L'économie est incluse dans la société, elle-même incluse dans l'environnement.", true, "C'est le dessin défendu par la vidéo."],
+        ["Dans ce modèle, on peut échanger de l'environnement contre de l'économie tant qu'on reste au centre.", false, "Non : c'est justement la limite du dessin à cercles égaux qui se chevauchent."],
+        ["L'entropie dit que tout tend à se disperser avec le temps.", true, "Exact (thermodynamique)."],
+        ["Être durable, c'est répondre aux besoins humains en restant dans les limites écologiques.", true, "Définition donnée dans les deux vidéos."],
+        ["Selon la vidéo, les profits doivent toujours passer en dernier.", false, "Pas forcément : l'économie est un moyen au service de la durabilité, pas une fin en soi."]],
+        e: "Cycles naturels, matière conservée, entropie, photosynthèse : l'environnement est le cercle dont tout dépend." },
+      { q: "Explique pourquoi les sciences naturelles mènent à dessiner les trois piliers comme des cercles imbriqués plutôt que comme des cercles qui se chevauchent.", e: "La matière n'est ni créée ni perdue et tend à se disperser (entropie) ; seule la photosynthèse, grâce au soleil, la réordonne. Les plantes appartiennent à l'environnement : tout en dépend. La société existe donc dans l'environnement et l'économie est un sous-produit de la société. On ne peut pas compenser une perte d'environnement par plus d'économie." }
+    ],
+    2: [
+      { q: "Les ODD en chiffres : quelle combinaison est exacte ?", o: ["ONU 2015, 17 objectifs, 193 pays, échéance 2030", "ONU 2000, 8 objectifs, 189 pays, échéance 2015", "ONU 2015, 17 objectifs, 169 pays, échéance 2050", "UNESCO 2010, 12 objectifs, 193 pays, échéance 2030"], r: 0, e: "17 objectifs adoptés en 2015 par 193 pays, à atteindre d'ici 2030 ; 169 cibles et 232 indicateurs." },
+      { q: "Combien de cibles et d'indicateurs accompagnent les 17 ODD ?", o: ["17 cibles, 169 indicateurs", "169 cibles, 232 indicateurs", "232 cibles, 169 indicateurs", "193 cibles, 2030 indicateurs"], r: 1, e: "169 cibles et 232 indicateurs. Exemple : l'ODD « Énergie propre et d'un coût abordable » a 5 cibles." }
+    ],
+    3: [
+      { q: "Dans la pièce montée des ODD, quel est l'ordre des étages, de la base au sommet ?", o: ["Économie, société, environnement", "Environnement, société, économie", "Société, environnement, économie", "Environnement, économie, société"], r: 1, e: "Proposée par le Stockholm Resilience Centre : l'environnement supporte la société, qui supporte l'économie." },
+      { q: "Combien d'ODD compte chaque étage de la pièce montée ?", o: ["Environnement 4, société 8, économie 4", "Environnement 6, société 6, économie 5", "Environnement 8, société 4, économie 4", "Environnement 5, société 7, économie 5"], r: 0, e: "4 + 8 + 4 = 17." },
+      { q: "Quel exemple la vidéo donne-t-elle pour montrer qu'on ne peut pas offrir d'emplois ni lutter contre la faim sans prendre soin des océans ?", o: ["La marée noire de l'Exxon Valdez", "L'effondrement de la pêche à la morue à Terre-Neuve dans les années 1990", "La surpêche du thon en Méditerranée", "Le blanchiment de la Grande Barrière de corail"], r: 1, e: "La morue de Terre-Neuve (années 1990). Autre exemple de la vidéo : la crise du coronavirus." }
+    ],
+    4: [
+      { q: "Pourquoi le score global ODD d'un pays peut-il être trompeur ?", o: ["Parce que les données sont secrètes", "Parce que les pays en tête ont de bons scores sociaux mais parmi les plus grandes empreintes écologiques par personne", "Parce que seuls 8 ODD sont mesurés", "Parce que le score ne tient pas compte de l'économie"], r: 1, e: "Les pays développés paraissent meilleurs, mais consomment plus de ressources et contribuent plus au changement climatique." },
+      { q: "Pour bâtir un plan national de développement durable, que recommande la vidéo plutôt que les 17 ODD ?", o: ["Le PIB vert", "Des principes de consensus scientifique : 3 écologiques et 5 sociaux", "La norme ISO 14001", "Le protocole de Kyoto"], r: 1, e: "8 principes nécessaires, suffisants et non redondants. Pour les entreprises : le cadre Future-Fit Business." }
+    ]
+  },
+  "durable-circulaire": {
+    0: [
+      { q: "Quelle définition simple de l'économie circulaire la vidéo donne-t-elle ?", o: ["Recycler tout ce qu'on peut", "Chaque chose est une nourriture saine pour autre chose", "Produire localement", "Réduire sa consommation de moitié"], r: 1, e: "Faire fonctionner l'économie comme la nature, où rien n'est gaspillé. Ce n'est pas seulement du recyclage." },
+      { q: "À quel modèle oppose-t-on l'économie circulaire ?", o: ["À l'économie de partage", "À l'économie linéaire « extraire, fabriquer, jeter »", "À l'économie sociale", "À l'économie de marché"], r: 1, e: "On parle aussi de « du berceau au berceau » (cradle to cradle) pour la circulaire." }
+    ],
+    1: [
+      { q: "Selon la vidéo, combien d'énergie faut-il pour produire du cuivre recyclé, comparé au cuivre extrait d'un minerai vierge ?", o: ["Autant", "Environ 50 %", "Environ 10 à 20 %", "Environ 1 %"], r: 2, e: "10 à 20 % seulement. Et on estime avoir extrait tout le cuivre de la Terre vers 2040." },
+      { liste: { q: "Nomme les qualités qu'on peut donner à un produit dès sa conception pour une économie circulaire.", items: [["Facile à désassembler", "desass", "démont", "demont"], ["Durable (longue durée de vie)", "dur", "long"], ["Facile à entretenir et à réparer", "repar", "répar", "entret"], ["Faible consommation d'énergie", "energ", "énerg"]] },
+        q: "Associe chaque qualité de conception à son effet.", a: [["Facile à désassembler", "Le matériau se récupère et se recycle la fois suivante"], ["Durable", "On remplace le produit moins souvent"], ["Facile à réparer", "On prolonge sa vie au lieu de le jeter"], ["Faible consommation d'énergie", "Moins d'énergie à l'usage (exemple de la bouilloire)"]],
+        e: "On agit avant la fin de vie, pas seulement au recyclage." }
+    ],
+    2: [
+      { q: "Qu'est-ce que le décyclage (downcycling) ?", o: ["Recycler un matériau sans perte de qualité", "Transformer un matériau recyclé en matériau de qualité inférieure", "Composter un matériau biologique", "Réduire la taille d'un produit"], r: 1, e: "Terme du livre Cradle to Cradle. Le vrai recyclage garde la qualité pour un usage semblable." },
+      { q: "Que deviennent les matériaux biologiques en fin de vie dans une économie circulaire ?", o: ["Ils vont à la décharge", "Biogaz, produits biochimiques ou compost, puis retour à la nature", "Ils sont incinérés", "Ils sont décyclés en plastique"], r: 1, e: "Cultivés ou collectés → transformés → consommés → biogaz, biochimie, compost → retour à la nature pour la restaurer." }
+    ],
+    3: [
+      { q: "Associe chaque stratégie de transition à sa définition et à son exemple.", a: [["Substitution", "Autre ressource, même objectif : batteries sodium-ion au lieu de lithium-ion"], ["Dématérialisation", "Moins de ressource, même fonction : Interface loue le service d'un plancher en carreaux"]],
+        e: "Interface : vieux carreaux recyclés à l'usine, nouveaux carreaux à 98 % recyclés ou d'origine biologique." },
+      { q: "Pourquoi l'exemple d'Interface est-il « presque complètement circulaire » ?", e: "Interface vend le service du plancher plutôt que le tapis : il garde la maîtrise de toute la chaîne. Il pose des carreaux et ne remplace que ceux qui sont usés ; les vieux carreaux retournent à l'usine pour être recyclés, et les nouveaux sont faits à 98 % de matériaux recyclés ou d'origine biologique." }
+    ],
+    4: [
+      { q: "Quel exemple du cours illustre le mieux l'usage de matière post-consommation ?", o: ["Le four à oxygène en marche basique", "Le four électrique à arc qui refond de la ferraille triée", "Le haut-fourneau", "Le laminage à froid"], r: 1, e: "Le four électrique est excellent pour recycler la ferraille ; environ la moitié de l'acier canadien est recyclé." },
+      { q: "Économie circulaire et matériaux", forme: "vrai", vf: [
+        ["Les ajouts cimentaires (laitier, cendres volantes, fumée de silice) valorisent des sous-produits industriels.", true, "Laitier de haut-fourneau, cendres de centrales thermiques, fumée de silice de la production de silicium."],
+        ["Le bois est un matériau technique au sens de l'économie circulaire.", false, "Non : c'est un matériau biologique, renouvelable."],
+        ["Selon les diapos sur le bois, il séquestre le CO₂ au lieu d'en produire.", true, "Raison environnementale du regain d'intérêt depuis les années 70."],
+        ["Le four à oxygène en marche basique est le four le plus adapté au recyclage de la ferraille.", false, "Non : c'est le four électrique à arc."]],
+        e: "Ces liens relient les vidéos aux chapitres du cours." }
+    ]
+  }
+});
+
 /* Quiz diagnostique — une question par notion, posée au début du sujet avant d'étudier.
    Format : { q, o: [options], r: index de la bonne, e: explication, p: [pièges] }
    p est aligné sur o : pour chaque mauvais choix, pourquoi il est tentant (null pour la bonne réponse).
@@ -1310,13 +1390,31 @@ Object.assign(DIAG_DATA, {
   }
 });
 
+/* Développement durable (ajout du 2026-12-13) */
+Object.assign(DIAG_DATA, {
+  "durable-piliers": {
+    0: { q: "Dans le dessin classique des trois piliers, où se trouve la durabilité ?", o: ["Dans le cercle environnement", "À l'intersection des trois cercles", "Dans le cercle économie", "À l'extérieur des cercles"], r: 1, e: "À l'intersection économie, société, environnement (Elkington, 1997).", p: ["L'environnement seul ne suffit pas dans ce modèle.", null, "L'économie n'est qu'un des trois piliers.", "Non, au centre."] },
+    1: { q: "Dans le modèle des cercles imbriqués, quel cercle contient les deux autres ?", o: ["L'économie", "La société", "L'environnement", "Aucun : ils sont égaux"], r: 2, e: "Économie ⊂ société ⊂ environnement : tout dépend de la nature (photosynthèse).", p: ["C'est le plus petit.", "Elle est au milieu.", null, "C'est le modèle qui se chevauche."] },
+    2: { q: "En quelle année l'ONU a-t-elle adopté les 17 ODD, et pour quelle échéance ?", o: ["2000, pour 2015", "2015, pour 2030", "2015, pour 2050", "1992, pour 2000"], r: 1, e: "2015, 193 pays, d'ici 2030.", p: ["Ce sont les anciens objectifs du millénaire (OMD).", null, "L'échéance est 2030.", "1992 = Sommet de Rio."] },
+    3: { q: "Dans la pièce montée des ODD, dans quel étage est classé l'ODD « Énergie propre et d'un coût abordable » ?", o: ["Environnement", "Société", "Économie", "Aucun"], r: 1, e: "Société (8 ODD). Base environnement : eau, climat, vie terrestre, vie aquatique.", p: ["Piège : il n'est pas dans la base.", null, "L'économie : travail, industrie, inégalités, consommation.", "Les 17 ODD ont tous un étage."] },
+    4: { q: "Quel cadre aide une entreprise à évaluer ses impacts selon les ODD ?", o: ["ISO 9001", "Future-Fit Business", "LEED", "Le protocole de Kyoto"], r: 1, e: "Future-Fit Business : objectifs et quêtes classés par ODD ou par thème.", p: ["Norme de qualité, pas de durabilité.", null, "Certification de bâtiments, non citée.", "Accord climatique entre pays."] }
+  },
+  "durable-circulaire": {
+    0: { q: "Économie linéaire : quelle suite d'étapes ?", o: ["Réduire, réutiliser, recycler", "Extraire, fabriquer, jeter", "Cultiver, transformer, composter", "Concevoir, louer, réparer"], r: 1, e: "L'économie circulaire veut boucler la boucle : rien ne va à la décharge.", p: ["Ce sont les 3R, pas l'économie linéaire.", null, "C'est le cycle des matériaux biologiques.", "Ce sont des leviers circulaires."] },
+    1: { q: "Pourquoi préférer du cuivre post-consommation ?", o: ["Il est plus résistant", "Il demande 10 à 20 % de l'énergie du cuivre vierge et ménage une ressource qui s'épuise", "Il est toujours moins cher", "Il ne s'oxyde pas"], r: 1, e: "Réserve estimée épuisée vers 2040 ; le recyclé économise 80 à 90 % de l'énergie.", p: ["La vidéo ne parle pas de résistance.", null, "La vidéo ne parle pas du prix.", "Rien de tel dans la vidéo."] },
+    2: { q: "Un matériau recyclé en un produit de moindre qualité est…", o: ["surcyclé", "décyclé", "dématérialisé", "substitué"], r: 1, e: "Décyclé (downcycled), terme du livre Cradle to Cradle.", p: ["C'est l'inverse (non vu).", null, "La dématérialisation = moins de matière pour la même fonction.", "La substitution = autre ressource."] },
+    3: { q: "Interface loue le service d'un plancher au lieu de vendre des tapis. C'est…", o: ["de la substitution", "de la dématérialisation", "du décyclage", "de l'économie linéaire"], r: 1, e: "Moins de ressource pour la même fonction ; carreaux remplacés à l'unité, 98 % recyclé ou biologique.", p: ["La substitution change de ressource (Li → Na).", null, "Le décyclage dégrade le matériau.", "C'est l'inverse."] },
+    4: { q: "Dans le cours, quel four d'affinage de l'acier se prête le mieux au recyclage ?", o: ["Le four à réverbère", "Le four à oxygène", "Le four électrique à arc", "Le haut-fourneau"], r: 2, e: "Charge surtout faite de ferraille triée.", p: ["Abandonné depuis les années 1960.", "Il part surtout de la fonte.", null, "Il produit la fonte à partir du minerai."] }
+  }
+});
+
 /* GCI-1000 : objectifs du prof pour l'acier, l'aluminium et le bois (ajout du 2026-11-30).
    Pas de liste d'examen reçue : on reprend les « Objectifs spécifiques » des diapos 8-MdC-Acier, 9-MdC-Acier et 10-MdC-Aluminium,
    et le plan du cours sur le bois (M. Oudjene). À remplacer par la liste du prof si elle arrive (voir DEMARRER-UN-COURS.md, étape 0).
    Pas de pondération : toutes les notions restent au même niveau. */
 const EXAMEN_DATA = {
   titre: "Objectifs du prof",
-  intro: "Les objectifs spécifiques donnés dans les diapos sur l'acier et l'aluminium, et le plan du cours sur le bois. Chaque ligne t'amène aux notions qui la couvrent ; la pastille montre où tu en es. Les chapitres sur le béton et les enrobés n'avaient pas d'objectifs fournis : ils ne sont pas listés ici, mais restent dans la page et dans les quiz.",
+  intro: "Les objectifs spécifiques donnés dans les diapos sur l'acier et l'aluminium, le plan du cours sur le bois et les thèmes des vidéos sur le développement durable. Chaque ligne t'amène aux notions qui la couvrent ; la pastille montre où tu en es. Les chapitres sur le béton et les enrobés n'avaient pas d'objectifs fournis : ils ne sont pas listés ici, mais restent dans la page et dans les quiz.",
   liste: [
     { titre: "L'acier : fabrication et produits (diapos 8)", items: [
       { t: "Décrire les différentes utilisations de l'acier dans l'industrie de la construction", cible: [["acier-fabrication", 0], ["acier-composition", 3]] },
@@ -1346,6 +1444,13 @@ const EXAMEN_DATA = {
       { t: "3. Les produits dérivés du bois", cible: [["bois-construction", 3]] },
       { t: "4. Propriétés physiques et mécaniques", cible: [["bois-proprietes", 0], ["bois-proprietes", 1], ["bois-proprietes", 2], ["bois-proprietes", 3], ["bois-proprietes", 4], ["bois-proprietes", 5]] },
       { t: "5. La pathologie du bois", cible: [["bois-pathologie", 0], ["bois-pathologie", 1], ["bois-pathologie", 2], ["bois-pathologie", 3], ["bois-pathologie", 4]] }
+    ]},
+    { titre: "Le développement durable (3 vidéos)", items: [
+      { t: "Les trois piliers et leur lecture par les sciences naturelles", cible: [["durable-piliers", 0], ["durable-piliers", 1]] },
+      { t: "Les 17 ODD et leur pièce montée", cible: [["durable-piliers", 2], ["durable-piliers", 3]] },
+      { t: "Mesurer la durabilité d'un pays ou d'une entreprise", cible: [["durable-piliers", 4]] },
+      { t: "L'économie circulaire : définition, leviers, recyclage et décyclage", cible: [["durable-circulaire", 0], ["durable-circulaire", 1], ["durable-circulaire", 2]] },
+      { t: "Substitution, dématérialisation et lien avec les matériaux du cours", cible: [["durable-circulaire", 3], ["durable-circulaire", 4]] }
     ]}
   ]
 };
@@ -6094,6 +6199,263 @@ MODULES.push({
   ]
 });
 
+/* ===================== Module 22 — Développement durable : piliers et ODD ===================== */
+MODULES.push({
+  id: "durable-piliers",
+  partie: "durable",
+  titre: "Les trois piliers et les 17 ODD",
+  resume: "Les trois piliers (personnes, planète, profit), le regard des sciences naturelles (cercles imbriqués), les 17 objectifs de développement durable de l'ONU, leur « pièce montée » et comment s'en servir pour un pays ou une entreprise.",
+  sources: "vidéos « Les 3 piliers du développement durable », « Les objectifs de développement durable » (Alexandre, chaîne Sustainability Illustrated en français)",
+  sections: [
+  {
+    titre: "Les trois piliers du développement durable",
+    anim: { ratio: 0.55, alt: "Trois cercles qui se chevauchent : économie, société, environnement ; la durabilité est à leur intersection", draw(ctx, t, w, h) {
+      const cx = w / 2, cy = h * 0.5, r = Math.min(w, h) * 0.26, d = r * 0.62, k = Math.floor(t / 1.8) % 4;
+      const P = [["Société", "personnes", C.rebar, cx - d * 0.87, cy - d * 0.5], ["Environnement", "planète", C.veg, cx + d * 0.87, cy - d * 0.5], ["Économie", "profit", C.steel, cx, cy + d]];
+      P.forEach(([n, s, c, x, y], i) => { D.alpha(ctx, k === i ? 0.45 : 0.22, () => D.circle(ctx, x, y, r, c)); D.circle(ctx, x, y, r, null, c);
+        D.text(ctx, n, x + (x - cx) * 0.55, y + (y - cy) * 0.55, { align: "center", size: 12, weight: 600, color: C.ink });
+        D.text(ctx, s, x + (x - cx) * 0.55, y + (y - cy) * 0.55 + 15, { align: "center", size: 10, color: C.muted }); });
+      D.text(ctx, "durable", cx, cy + 4, { align: "center", size: 11, weight: k === 3 ? 700 : 500, color: C.ink });
+      D.text(ctx, "John Elkington, 1997 : « Triple Bottom Line »", w / 2, h - 8, { align: "center", size: 10.5, color: C.muted });
+    }},
+    texte: [
+      "Le concept des trois piliers (en anglais <em>Triple Bottom Line</em>) a été introduit par <strong>John Elkington</strong>, une référence en responsabilité sociale des entreprises, dans un livre publié en <strong>1997</strong>. Son argument : pour mesurer la valeur qu'elle ajoute, une entreprise doit compter non seulement ses résultats financiers (profits ou pertes), mais aussi ses résultats <strong>sociaux</strong> et <strong>environnementaux</strong>.",
+      "On le représente souvent par <strong>trois cercles de même taille qui se chevauchent</strong> : économie, société, environnement. La durabilité est à leur <strong>intersection</strong>, là où objectifs économiques, réalités sociales et santé environnementale se rejoignent. On le résume par « personnes, planète, profit » (<em>people, planet, profit</em>).",
+      "Ce que le modèle a apporté : il a fait comprendre aux entreprises qu'un développement durable à long terme demande plus qu'un équilibre financier, sans pour autant abandonner la notion de succès financier. Sa limite : des cercles de même taille laissent croire que l'économie pèse autant que le social et l'environnement, et qu'on pourrait « échanger » de l'un contre l'autre tant qu'on reste au centre. La notion suivante corrige ce point."
+    ],
+    cle: { label: "À retenir", html: "<strong>Elkington, 1997</strong> · 3 piliers : <strong>économie</strong> (profit), <strong>société</strong> (personnes), <strong>environnement</strong> (planète) · durable = <strong>intersection</strong> des 3 cercles · limite : cercles égaux = économie aussi importante, échanges possibles ?" }
+  },
+  {
+    titre: "Le regard des sciences naturelles : des cercles imbriqués",
+    anim: { ratio: 0.55, alt: "Les trois cercles se déplacent et s'emboîtent : l'économie dans la société, la société dans l'environnement", draw(ctx, t, w, h) {
+      const u = ease(seg(cyc(t, 8), 0.15, 0.6)), cx = w * 0.36, cy = h * 0.5, R = h * 0.44, r0 = R * 0.55;
+      const L = [["Environnement", C.veg, 1, [-r0 * 0.6, -r0 * 0.35]], ["Société", C.rebar, 0.66, [r0 * 0.6, -r0 * 0.35]], ["Économie", C.steel, 0.34, [0, r0 * 0.6]]];
+      L.forEach(([n, c, f, o]) => { const rr = r0 + (R * f - r0) * u;
+        const x = cx + o[0] * (1 - u), y = cy + o[1] * (1 - u) + u * (R - R * f);
+        D.alpha(ctx, 0.22, () => D.circle(ctx, x, y, rr, c)); D.circle(ctx, x, y, rr, null, c);
+        D.text(ctx, n, x, u > 0.5 ? y - rr + 16 : y + 4, { align: "center", size: 11, weight: 600, color: C.ink }); });
+      D.text(ctx, "☀ énergie solaire", w - 12, 20, { align: "right", size: 11, color: C.rebar });
+      D.text(ctx, "photosynthèse :", w - 12, h * 0.42, { align: "right", size: 10.5, color: C.ink });
+      D.text(ctx, "« elle paye l'addition »", w - 12, h * 0.42 + 15, { align: "right", size: 10.5, color: C.veg });
+      D.text(ctx, "l'économie est un moyen,", w - 12, h * 0.75, { align: "right", size: 10.5, color: C.muted });
+      D.text(ctx, "pas une fin en soi", w - 12, h * 0.75 + 15, { align: "right", size: 10.5, color: C.muted });
+    }},
+    texte: [
+      "Les sciences naturelles disent trois choses : 1) la planète laissée à elle-même fonctionne en équilibre grâce aux <strong>cycles naturels</strong>, alimentés par l'<strong>énergie du soleil</strong> ; 2) la <strong>matière n'est jamais perdue ni créée</strong> ; 3) la thermodynamique dit que tout tend à se disperser avec le temps : c'est le principe d'<strong>entropie</strong>.",
+      "Seules les cellules végétales savent utiliser l'énergie du soleil pour restructurer la matière : la <strong>photosynthèse</strong> est donc le processus qui réordonne la matière sur la planète. On dit qu'elle « <strong>paye l'addition</strong> » : sans elle, l'entropie l'emporterait. Comme les plantes appartiennent au cercle environnement, c'est le cercle dont tout le reste dépend : tout vient de la nature à un moment ou à un autre.",
+      "D'où un nouveau dessin : au lieu de trois cercles qui se chevauchent, <strong>trois cercles imbriqués</strong>. La société existe au sein de l'environnement, et l'économie est un sous-produit de la société. Être durable, c'est <strong>répondre aux besoins humains tout en restant dans les limites écologiques</strong>. Les profits ne passent pas forcément en dernier, mais les décisions économiques doivent servir une stratégie qui rapproche de la durabilité sociale et écologique : <strong>l'économie est un moyen, pas une fin en soi</strong>."
+    ],
+    cle: { label: "À retenir", html: "Cycles naturels (soleil) · matière conservée · <strong>entropie</strong> (tout se disperse) · <strong>photosynthèse = « paye l'addition »</strong> · cercles <strong>imbriqués</strong> : économie ⊂ société ⊂ environnement · durable = besoins humains <strong>dans les limites écologiques</strong> · économie = moyen" },
+    tableau: {
+      titre: "Deux façons de dessiner les trois piliers",
+      entetes: ["", "Cercles qui se chevauchent", "Cercles imbriqués"],
+      lignes: [
+        ["Origine", "Elkington, 1997 (entreprises)", "Sciences naturelles (cycles, entropie, photosynthèse)"],
+        ["Place de l'économie", "Égale aux deux autres", "Incluse dans la société, elle-même dans l'environnement"],
+        ["Durable =", "L'intersection des 3 cercles", "Besoins humains dans les limites écologiques"],
+        ["Échanges entre piliers ?", "Semblent permis (plus d'économie contre moins d'environnement)", "Non : sans environnement, rien ne tient"]
+      ],
+      note: "Les deux vidéos de la série défendent le dessin imbriqué ; la pièce montée des ODD (plus bas) reprend le même ordre."
+    }
+  },
+  {
+    titre: "Les 17 objectifs de développement durable (ODD)",
+    anim: { ratio: 0.5, alt: "Une grille de 17 tuiles numérotées s'allume ; l'objectif 7 se déplie en cibles et indicateurs", draw(ctx, t, w, h) {
+      const cols = 9, cw = (w - 20) / cols, ch = (h * 0.5) / 2, k = Math.floor(t / 0.6) % 20;
+      const env = [6, 13, 14, 15], eco = [8, 9, 10, 12];
+      for (let i = 0; i < 17; i++) { const n = i + 1, x = 10 + (i % cols) * cw, y = 12 + Math.floor(i / cols) * (ch + 6), on = n <= k;
+        const c = env.includes(n) ? C.veg : eco.includes(n) ? C.steel : C.rebar;
+        D.rect(ctx, x + 2, y, cw - 4, ch, on ? c + "55" : C.surface, on ? c : C.line, on ? 1.6 : 1);
+        D.text(ctx, String(n), x + cw / 2, y + ch / 2 + 6, { align: "center", size: 16, weight: 600, color: on ? C.ink : C.muted }); }
+      D.text(ctx, "ONU, 2015 · 193 pays · à atteindre d'ici 2030", w / 2, h * 0.72, { align: "center", size: 12, weight: 600, color: C.ink });
+      D.text(ctx, "17 objectifs → 169 cibles → 232 indicateurs", w / 2, h * 0.72 + 20, { align: "center", size: 11.5, color: C.muted });
+    }},
+    texte: [
+      "En <strong>2015</strong>, les <strong>Nations Unies</strong> ont établi <strong>17 objectifs de développement durable</strong> (ODD), adoptés par <strong>193 pays</strong>, à atteindre <strong>d'ici 2030</strong>.",
+      "Leur défaut : il y en a 17, ce qui les rend difficiles à retenir. Leurs qualités : ils sont issus de nombreuses <strong>consultations publiques</strong>, ils donnent un <strong>langage commun</strong> pour que tous les pays fassent le même rapport, et ils couvrent de nombreux aspects importants.",
+      "Chaque objectif se décline en <strong>cibles</strong> et en <strong>indicateurs</strong> : <strong>169 cibles</strong> et <strong>232 indicateurs</strong> en tout. Exemple, l'objectif « Énergie propre et d'un coût abordable » a 5 cibles, dont : d'ici 2030, garantir l'accès de tous à des services énergétiques fiables, modernes et abordables ; accroître nettement la part des énergies renouvelables ; multiplier par deux le taux mondial d'amélioration de l'efficacité énergétique. On peut consulter la performance de chaque pays, indicateur par indicateur, sur un site web dédié."
+    ],
+    cle: { label: "Les chiffres", html: "<strong>ONU, 2015</strong> · <strong>17</strong> objectifs · <strong>193</strong> pays · échéance <strong>2030</strong> · <strong>169</strong> cibles · <strong>232</strong> indicateurs · + consultations publiques, langage commun · − difficiles à retenir" }
+  },
+  {
+    titre: "La pièce montée des ODD",
+    anim: { ratio: 0.6, alt: "Une pièce montée à trois étages : environnement à la base, société au milieu, économie au sommet ; si la base s'effrite, tout penche", draw(ctx, t, w, h) {
+      const u = cyc(t, 10), crack = seg(u, 0.65, 0.9), tilt = crack * 0.06, cx = w / 2, b = h - 22;
+      const E = [["Environnement · 4 ODD", C.veg, w * 0.8, "6 · 13 · 14 · 15"], ["Société · 8 ODD", C.rebar, w * 0.6, "1 · 2 · 3 · 4 · 5 · 7 · 11 · 16"], ["Économie · 4 ODD", C.steel, w * 0.4, "8 · 9 · 10 · 12"]];
+      const H = (h - 50) / 3;
+      ctx.save(); ctx.translate(cx, b); ctx.rotate(tilt);
+      E.forEach(([n, c, W, l], i) => { const y = -(i + 1) * H; D.rect(ctx, -W / 2, y, W, H - 4, c + "44", c, 1.6);
+        D.text(ctx, n, 0, y + H / 2 - 2, { align: "center", size: 12, weight: 600, color: C.ink });
+        D.text(ctx, l, 0, y + H / 2 + 13, { align: "center", size: 9.5, color: C.muted }); });
+      ctx.restore();
+      if (crack > 0) D.text(ctx, "base fragile → toute la pièce montée risque de s'écrouler", cx, 14, { align: "center", size: 11, color: C.alert });
+      else D.text(ctx, "Stockholm Resilience Centre", cx, 14, { align: "center", size: 11, color: C.muted });
+    }},
+    texte: [
+      "Plutôt que de regarder les ODD un à un, le <strong>Stockholm Resilience Centre</strong> propose de les organiser en <strong>3 niveaux</strong> : l'<strong>environnement</strong> à la base, qui supporte la <strong>société</strong>, qui supporte l'<strong>économie</strong>. C'est le même ordre que les cercles imbriqués de la notion précédente. On l'appelle la <strong>pièce montée des ODD</strong> (<em>wedding cake</em>).",
+      "Conséquence : on ne peut pas offrir des emplois décents ni lutter contre la faim sans avoir d'abord pris soin des océans. Exemple : l'<strong>effondrement de la pêche à la morue à Terre-Neuve</strong> dans les années 1990. Autre exemple : la crise du coronavirus ; on ne peut garder tout le monde en santé et éradiquer la pauvreté sans prendre soin de la vie terrestre, des forêts et des émissions de gaz à effet de serre.",
+      "Image à garder : si l'environnement (la base) est fragile, c'est toute la pièce montée qui risque de s'écrouler."
+    ],
+    cle: { label: "Les 3 étages (4 + 8 + 4)", html: "<strong>Base, environnement (4)</strong> : eau propre et assainissement · lutte contre les changements climatiques · vie terrestre · vie aquatique<br><strong>Milieu, société (8)</strong> : pas de pauvreté · faim « zéro » · bonne santé et bien-être · éducation de qualité · égalité entre les sexes · énergie propre et abordable · villes et communautés durables · paix, justice et institutions efficaces<br><strong>Sommet, économie (4)</strong> : travail décent et croissance économique · industrie, innovation et infrastructure · inégalités réduites · consommation et production responsables" },
+    widget: box => triWidget(box, {
+      titre: "À quel étage de la pièce montée ?", consigne: "Classe chaque objectif de développement durable dans son étage.",
+      cats: ["Environnement", "Société", "Économie"],
+      items: [
+        { nom: "Vie aquatique", rep: "Environnement", pourquoi: "Un des 4 ODD de la base, avec eau propre, climat et vie terrestre." },
+        { nom: "Eau propre et assainissement", rep: "Environnement", pourquoi: "Dans la pièce montée, l'eau propre est à la base (environnement)." },
+        { nom: "Lutte contre les changements climatiques", rep: "Environnement", pourquoi: "Base de la pièce montée." },
+        { nom: "Énergie propre et d'un coût abordable", rep: "Société", pourquoi: "Piège : l'énergie est classée dans la société (8 ODD), pas dans l'environnement." },
+        { nom: "Villes et communautés durables", rep: "Société", pourquoi: "Un des 8 ODD de l'étage société." },
+        { nom: "Paix, justice et institutions efficaces", rep: "Société", pourquoi: "Étage société." },
+        { nom: "Industrie, innovation et infrastructure", rep: "Économie", pourquoi: "Un des 4 ODD du sommet : celui qui touche le plus le génie civil." },
+        { nom: "Inégalités réduites", rep: "Économie", pourquoi: "Piège : classé à l'étage économie, pas société." },
+        { nom: "Consommation et production responsables", rep: "Économie", pourquoi: "Sommet de la pièce montée ; c'est l'ODD de l'économie circulaire." }
+      ]
+    })
+  },
+  {
+    titre: "Mesurer la durabilité : pays et entreprises",
+    anim: { ratio: 0.5, alt: "Deux barres pour un pays européen : un score ODD élevé, mais une empreinte écologique par personne aussi très élevée", draw(ctx, t, w, h) {
+      const u = ease(seg(cyc(t, 7), 0.05, 0.5)), b = h - 34, H = h - 70;
+      const B = [["Score ODD", 0.85, C.sage], ["Empreinte écologique / personne", 0.9, C.alert]];
+      B.forEach(([n, v, c], i) => { const x = w * (0.22 + i * 0.36), bw = w * 0.2; D.rect(ctx, x, b - H * v * u, bw, H * v * u, c + "88", c, 1.5);
+        D.text(ctx, n, x + bw / 2, b + 16, { align: "center", size: 10.5, color: C.ink }); });
+      D.line(ctx, [[w * 0.12, b], [w * 0.92, b]], C.ink, 1.2);
+      D.text(ctx, "pays en tête du classement : beaux scores… et grosse empreinte", w / 2, 16, { align: "center", size: 11, color: C.ink });
+    }},
+    texte: [
+      "<strong>Pour un pays</strong> : les pays en tête du classement des ODD (des pays européens) ont de bons chiffres sur la pauvreté, la santé, l'éducation… mais aussi des <strong>empreintes écologiques par personne parmi les plus élevées</strong> du monde. Regarder les cibles une à une est utile pour suivre les progrès, mais le <strong>score d'ensemble peut être trompeur</strong> : les pays développés paraissent meilleurs, alors qu'ils consomment plus de ressources et contribuent plus au changement climatique.",
+      "Pour bâtir un plan de développement durable pour un pays, la vidéo recommande plutôt des <strong>principes faisant l'objet d'un consensus scientifique</strong> : <strong>3 principes écologiques et 5 principes sociaux</strong>, nécessaires, suffisants et non redondants. Les respecter garantit d'être complètement durable.",
+      "<strong>Pour une entreprise</strong> : le cadre <strong>Future-Fit Business</strong> aide à évaluer ses impacts sociaux et environnementaux. Il donne des objectifs à atteindre et des « quêtes » au-delà des objectifs, classables par ODD ou par thème (exemple : « les déchets sont éliminés », avec un guide d'action pour fixer ses priorités et suivre ses progrès). Une entreprise peut ranger ses objectifs en trois groupes : <strong>environnement</strong>, <strong>employés</strong> et <strong>communauté</strong>."
+    ],
+    cle: { label: "À retenir", html: "Score ODD global d'un pays = <strong>trompeur</strong> (bons scores sociaux, mais <strong>empreinte écologique</strong> élevée) · plan national : <strong>3 principes écologiques + 5 sociaux</strong> (consensus scientifique) · entreprise : <strong>Future-Fit Business</strong> ; objectifs environnement, employés, communauté" }
+  }
+  ]
+});
+
+/* ===================== Module 23 — Développement durable : économie circulaire ===================== */
+MODULES.push({
+  id: "durable-circulaire",
+  partie: "durable",
+  titre: "L'économie circulaire",
+  resume: "Économie linéaire ou circulaire, les leviers tout au long du cycle de vie des matériaux techniques, recyclage ou décyclage, les matériaux biologiques, la substitution et la dématérialisation, et le lien avec les matériaux du cours.",
+  sources: "vidéo « L'économie circulaire » (Alexandre, chaîne Sustainability Illustrated en français) ; liens avec les chapitres du cours ajoutés",
+  sections: [
+  {
+    titre: "Linéaire ou circulaire ?",
+    anim: { ratio: 0.5, alt: "En haut, une flèche extraire, fabriquer, jeter finit à la décharge ; en bas, une boucle où rien n'est gaspillé", draw(ctx, t, w, h) {
+      const u = cyc(t, 6), y1 = h * 0.24, steps = ["extraire", "fabriquer", "jeter"];
+      steps.forEach((s, i) => { const x = w * (0.14 + i * 0.3); D.rect(ctx, x - 40, y1 - 14, 80, 28, C.surface, C.line, 1); D.text(ctx, s, x, y1 + 4, { align: "center", size: 11, color: C.ink });
+        if (i < 2) D.line(ctx, [[x + 42, y1], [x + w * 0.3 - 42, y1]], C.muted, 1.5); });
+      D.text(ctx, "→ décharge", w * 0.74 + 46, y1 + 4, { size: 11, color: C.alert });
+      D.circle(ctx, w * 0.14 - 50 + u * (w * 0.9), y1, 5, C.alert);
+      const cx = w / 2, cy = h * 0.7, R = h * 0.2;
+      D.circle(ctx, cx, cy, R, null, C.veg, 2);
+      const a = u * 6.283; D.circle(ctx, cx + R * Math.cos(a), cy + R * Math.sin(a), 6, C.veg);
+      D.text(ctx, "circulaire : chaque chose est une nourriture saine pour autre chose", cx, cy + 4, { align: "center", size: 10.5, color: C.ink });
+    }},
+    texte: [
+      "Définition donnée à un enfant de trois ans : l'économie circulaire, « c'est quand <strong>chaque chose est une nourriture saine pour autre chose</strong> ». Autrement dit, faire fonctionner l'économie <strong>comme la nature</strong> : les plantes utilisent le CO₂ et des nutriments pour pousser et produisent de l'oxygène ; les animaux utilisent l'oxygène et rejettent du CO₂ et des nutriments. Rien n'est gaspillé : la boucle est bouclée.",
+      "On l'oppose à l'<strong>économie linéaire</strong> « <strong>extraire, fabriquer, jeter</strong> » pratiquée depuis longtemps. On dit aussi « <strong>du berceau au berceau</strong> » (<em>cradle to cradle</em>, titre d'un livre). Comme dans les cercles imbriqués, l'économie fait partie de la société, qui fait partie de l'environnement.",
+      "Ce qu'il faut garder en cycle fermé se classe en deux familles : les <strong>matériaux techniques</strong> et les <strong>matériaux biologiques</strong>. Et ce n'est <strong>pas seulement une question de recyclage</strong> : on peut agir à chaque étape de la vie du produit."
+    ],
+    cle: { label: "À retenir", html: "Linéaire : <strong>extraire → fabriquer → jeter</strong> · circulaire : « chaque chose est une nourriture saine pour autre chose », comme la nature · <strong>cradle to cradle</strong> · 2 familles : matériaux <strong>techniques</strong> et <strong>biologiques</strong> · pas seulement du recyclage" },
+    renvoi: [["durable-piliers", 1]],
+    renvoiTexte: "Les cercles imbriqués"
+  },
+  {
+    titre: "Matériaux techniques : agir avant la fin de vie",
+    anim: { ratio: 0.5, alt: "Le cycle de vie d'un produit technique : matières premières, fabrication, utilisation, fin de vie ; chaque étape montre son levier", draw(ctx, t, w, h) {
+      const S = [["Matières premières", "post-consommation plutôt que vierge"], ["Conception / fabrication", "désassemblage, durée, réparation, énergie"], ["Utilisation", "consommer moins d'énergie"], ["Fin de vie", "collecter, recycler sans décycler"]];
+      const k = Math.floor(t / 2) % 4, cx = w / 2, cy = h * 0.5, R = Math.min(w * 0.3, h * 0.36);
+      D.circle(ctx, cx, cy, R, null, C.line, 1.5);
+      S.forEach(([n, s], i) => { const a = -Math.PI / 2 + i * Math.PI / 2, x = cx + R * Math.cos(a), y = cy + R * Math.sin(a), on = i === k;
+        D.circle(ctx, x, y, on ? 9 : 6, on ? C.steel : C.surface, C.steel, 1.5);
+        D.text(ctx, n, x + (i === 1 ? 14 : i === 3 ? -14 : 0), y + (i === 0 ? -14 : i === 2 ? 22 : 4), { align: i === 1 ? "left" : i === 3 ? "right" : "center", size: 11, weight: on ? 600 : 400, color: on ? C.ink : C.muted }); });
+      D.text(ctx, S[k][1], cx, cy + 4, { align: "center", size: 10.5, color: C.steel });
+    }},
+    texte: [
+      "Cycle de vie typique d'un matériau technique : <strong>extraction</strong> des matières premières, <strong>fabrication</strong> du produit, <strong>utilisation</strong> jusqu'à la <strong>fin de vie</strong>. On pense souvent seulement au recyclage, mais on peut agir bien avant.",
+      "<strong>1) Matières premières déjà extraites</strong> : s'approvisionner en matériau qui n'est plus utilisé (dit <strong>post-consommation</strong>) plutôt que d'en extraire du neuf. Exemple du <strong>cuivre</strong> : on estime avoir extrait tout le cuivre de la Terre vers <strong>2040</strong>, et le cuivre recyclé ne demande qu'environ <strong>10 à 20 % de l'énergie</strong> nécessaire pour l'extraire d'un minerai vierge.",
+      "<strong>2) Conception</strong> : concevoir le produit pour qu'il soit <strong>facile à désassembler</strong> (le matériau se récupère et se recycle la fois suivante), qu'il <strong>dure</strong> le plus longtemps possible, qu'il soit <strong>facile à entretenir et à réparer</strong>, et qu'il <strong>consomme le moins d'énergie</strong> possible. Exemple de la bouilloire : pendant la pause publicitaire d'une émission très regardée, l'Angleterre doit acheter de l'électricité à la France parce que des millions de gens font bouillir 2 litres d'eau pour une seule tasse de thé.",
+      "<strong>3) Fin de vie</strong> : le produit doit être <strong>collecté et recyclé</strong>, ce qui pose la question de l'accès au recyclage et celle de la qualité du matériau recyclé (notion suivante). Dans une économie circulaire, rien ne va à la décharge."
+    ],
+    cle: { label: "Les leviers, étape par étape", html: "<strong>Matières</strong> : post-consommation (cuivre : épuisé vers 2040 ; recyclé = 10 à 20 % de l'énergie) · <strong>conception</strong> : désassemblage, durabilité, entretien et réparation, faible énergie · <strong>fin de vie</strong> : collecte, recyclage, rien à la décharge" }
+  },
+  {
+    titre: "Recyclage, décyclage et matériaux biologiques",
+    anim: { ratio: 0.5, alt: "À gauche, un matériau recyclé garde sa qualité ; au milieu, il est décyclé en matériau de moindre qualité ; à droite, un matériau biologique retourne au sol", draw(ctx, t, w, h) {
+      const u = cyc(t, 6), b = h * 0.78;
+      const C3 = [["Recyclé", "même qualité", C.sage, 1], ["Décyclé", "qualité inférieure", C.alert, 1 - 0.55 * ease(seg(u, 0.2, 0.7))], ["Biologique", "compost, biogaz → nature", C.veg, 1]];
+      C3.forEach(([n, s, c, q], i) => { const x = w * (0.18 + i * 0.32), H = h * 0.45 * q;
+        if (i < 2) D.rect(ctx, x - 26, b - H, 52, H, c + "66", c, 1.5);
+        else { const g = ease(seg(u, 0.1, 0.8)); D.poly(ctx, [[x, b - h * 0.45 * (1 - g)], [x - 24, b - 6], [x + 24, b - 6]], C.veg + "88", C.veg); D.rect(ctx, x - 34, b - 6, 68, 8, C.grain); }
+        D.text(ctx, n, x, b + 18, { align: "center", size: 11.5, weight: 600, color: C.ink });
+        D.text(ctx, s, x, 16, { align: "center", size: 10, color: C.muted }); });
+    }},
+    texte: [
+      "Question clé du recyclage : le matériau recyclé <strong>garde-t-il sa qualité</strong> pour un usage semblable, ou est-il <strong>décyclé</strong> (dévalorisé, <em>downcycled</em>), c'est-à-dire transformé en matériau de qualité inférieure ? Le terme vient du livre <em>Cradle to Cradle : créer et recycler à l'infini</em>.",
+      "Les <strong>matériaux biologiques</strong> suivent un autre cycle : ils sont <strong>cultivés ou collectés</strong>, transformés, parfois transportés, puis consommés. Ensuite, ils servent à faire du <strong>biogaz</strong>, des <strong>produits biochimiques</strong> ou du <strong>compost</strong>, et peuvent finalement <strong>retourner à la nature pour la restaurer</strong>. Là encore, rien ne va à la décharge."
+    ],
+    cle: { label: "À retenir", html: "<strong>Recyclage</strong> : même qualité, même usage · <strong>décyclage</strong> (<em>downcycling</em>) : qualité inférieure · <strong>biologiques</strong> : cultivés ou collectés → transformés → consommés → biogaz, biochimie, compost → retour à la nature" }
+  },
+  {
+    titre: "Deux stratégies de transition : substitution et dématérialisation",
+    anim: { ratio: 0.5, alt: "Substitution : une batterie lithium-ion devient sodium-ion. Dématérialisation : on loue le service d'un plancher en carreaux, seuls les carreaux usés sont remplacés", draw(ctx, t, w, h) {
+      const k = Math.floor(cyc(t, 12) * 2), u = cyc(t, 6);
+      if (k === 0) {
+        const x = w / 2, y = h * 0.45, s = ease(seg(u, 0.3, 0.6));
+        D.rect(ctx, x - 60, y - 24, 120, 48, C.surface, C.ink, 1.5); D.rect(ctx, x + 60, y - 8, 8, 16, C.ink);
+        D.text(ctx, s < 0.5 ? "Li-ion" : "Na-ion", x, y + 6, { align: "center", size: 18, weight: 600, color: s < 0.5 ? C.alert : C.sage });
+        D.text(ctx, "Substitution : une autre ressource, même fonction", w / 2, h - 12, { align: "center", size: 11.5, color: C.ink });
+      } else {
+        const n = 6, cw = (w * 0.6) / n, x0 = w * 0.2, y0 = h * 0.22, bad = [7, 16, 26];
+        for (let i = 0; i < n * 4; i++) { const x = x0 + (i % n) * cw, y = y0 + Math.floor(i / n) * cw * 0.7, worn = bad.includes(i) && u < 0.5;
+          D.rect(ctx, x + 1, y + 1, cw - 2, cw * 0.7 - 2, worn ? C.grain + "99" : C.steel + "55", C.line, 1); }
+        D.text(ctx, u < 0.5 ? "carreaux usés repérés" : "remplacés ; les vieux retournent à l'usine", w / 2, y0 - 8, { align: "center", size: 10.5, color: C.muted });
+        D.text(ctx, "Dématérialisation : moins de matière, même service (Interface)", w / 2, h - 12, { align: "center", size: 11.5, color: C.ink });
+      }
+    }},
+    texte: [
+      "<strong>Substitution</strong> : utiliser une <strong>ressource différente pour atteindre le même objectif</strong>. Exemple : on manque de lithium ; si on ne trouve pas comment mieux recycler les batteries lithium-ion, les batteries <strong>sodium-ion</strong> pourraient être une meilleure option pour les constructeurs automobiles.",
+      "<strong>Dématérialisation</strong> : utiliser <strong>moins d'une ressource tout en rendant la même fonction</strong> à la société. Exemple : <strong>Interface</strong>, plus grand fabricant mondial de revêtements de plancher commerciaux, ne vend plus ses tapis : ses clients achètent le <strong>service</strong> d'avoir un revêtement au sol. Interface l'entretient et le répare ; comme il pose des <strong>carreaux</strong>, il ne remplace que ceux qui en ont besoin. Les vieux carreaux retournent à l'usine et les nouveaux sont faits à <strong>98 % de matériaux recyclés ou d'origine biologique</strong> : une économie presque complètement circulaire.",
+      "L'économie circulaire n'est qu'une pièce du casse-tête : le climat, l'énergie durable, l'agriculture durable et l'aspect social comptent aussi pour être 100 % durable."
+    ],
+    cle: { label: "Les 2 stratégies", html: "<strong>Substitution</strong> = autre ressource, même objectif (lithium-ion → sodium-ion) · <strong>dématérialisation</strong> = moins de ressource, même fonction (Interface : vendre le service du plancher, carreaux remplacés à l'unité, 98 % recyclé ou biologique)" },
+    widget: box => triWidget(box, {
+      titre: "Quel levier ?", consigne: "Associe chaque exemple au levier de l'économie circulaire qu'il illustre.",
+      cats: ["Matières post-consommation", "Écoconception", "Substitution", "Dématérialisation"],
+      items: [
+        { nom: "Acheter du cuivre récupéré plutôt que du cuivre de mine", rep: "Matières post-consommation", pourquoi: "Matière déjà extraite : 10 à 20 % de l'énergie du cuivre vierge." },
+        { nom: "Concevoir un appareil facile à démonter et à réparer", rep: "Écoconception", pourquoi: "Levier de la conception : désassemblage, durée de vie, réparation." },
+        { nom: "Remplacer les batteries lithium-ion par des sodium-ion", rep: "Substitution", pourquoi: "Une autre ressource pour le même objectif." },
+        { nom: "Louer le service d'un plancher plutôt que vendre le tapis", rep: "Dématérialisation", pourquoi: "Exemple d'Interface : moins de matière pour la même fonction." },
+        { nom: "Une bouilloire qui ne chauffe que l'eau nécessaire", rep: "Écoconception", pourquoi: "Concevoir pour consommer le moins d'énergie possible." }
+      ]
+    })
+  },
+  {
+    titre: "Et dans les matériaux du cours ?",
+    anim: { ratio: 0.45, alt: "Trois matériaux du cours et leur lien avec l'économie circulaire : béton et ajouts cimentaires, acier et ferraille, bois renouvelable", draw(ctx, t, w, h) {
+      const M = [["Béton", "ajouts cimentaires", "substitution", C.muted], ["Acier", "ferraille au four électrique", "post-consommation", C.steel], ["Bois", "renouvelable, séquestre le CO₂", "biologique", C.grain]];
+      const k = Math.floor(t / 2.2) % 3, cw = (w - 30) / 3;
+      M.forEach(([n, a, b, c], i) => { const x = 15 + i * cw, on = i === k;
+        D.rect(ctx, x + 4, 14, cw - 8, h - 28, on ? c + "33" : C.surface, on ? c : C.line, on ? 2 : 1);
+        D.text(ctx, n, x + cw / 2, 40, { align: "center", size: 14, weight: 600, color: C.ink });
+        D.text(ctx, a, x + cw / 2, h * 0.55, { align: "center", size: 10, color: on ? C.ink : C.muted });
+        D.text(ctx, b, x + cw / 2, h - 26, { align: "center", size: 11, weight: 600, color: on ? C.veg : C.muted }); });
+    }},
+    texte: [
+      "Ces liens ne viennent pas des vidéos : ils relient l'économie circulaire aux chapitres déjà vus. Le détail est dans chaque chapitre (boutons ci-dessous).",
+      "<strong>Béton</strong> : les ajouts cimentaires (laitier de haut-fourneau, cendres volantes, fumée de silice) valorisent des sous-produits industriels et remplacent une partie du clinker, dont la cuisson rejette beaucoup de CO₂ : c'est une forme de <strong>substitution</strong>. <strong>Acier</strong> : le four électrique à arc refond surtout de la ferraille triée (environ la moitié de l'acier canadien est recyclé) : matière <strong>post-consommation</strong>. <strong>Bois</strong> : matériau <strong>biologique</strong>, renouvelable, qui séquestre le CO₂ au lieu d'en produire ; les diapos sur le bois citent le développement durable (rapport Brundtland 1987, Rio 1992, Kyoto 1997) parmi les raisons du regain d'intérêt depuis les années 70. Le lien « clinker = beaucoup de CO₂ » est une connaissance générale ajoutée, pas une diapo du cours."
+    ],
+    cle: { label: "Lien avec le cours", html: "Ajouts cimentaires = sous-produits valorisés, moins de clinker (<strong>substitution</strong>) · acier au four électrique = <strong>ferraille recyclée</strong> · bois = matériau <strong>biologique</strong> renouvelable" },
+    renvoi: [["ciment", 6], ["acier-fabrication", 3], ["bois-construction", 1]],
+    renvoiTexte: "Voir dans les chapitres"
+  }
+  ]
+});
+
 /* Thème « matériaux » : cour à matériaux d'un chantier. Échantillons de matières (granulats, béton, pavés, enrobé, acier,
    aluminium, bois, plan), scène de chantier dessinée à l'accueil, étiquettes d'échantillon. SVG produits ici, aucun fichier externe.
    N'agit que sur l'apparence. Palette conseillée : "materiaux".
@@ -6146,12 +6508,18 @@ const THEME = (() => {
         for (let x = 0; x <= W; x += 6) d += (x ? "L" : "M") + x + " " + f1(y + a * Math.sin(x / W * 6.283 * k + ph));
         g += `<path d="${d}" fill="none" stroke="${R() < .75 ? "#8a5428" : "#e2b47c"}" stroke-opacity="${f1(.25 + R() * .3)}" stroke-width="${f1(.8 + R() * 1.6)}"/>`;
       }
+      return g; } },
+    vegetal: { nom: "Végétal", fond: "#5f8a4a", svg() {
+      const R = rng(29); let g = "";
+      for (let i = 0; i < 46; i++) { const x = R() * W, y = R() * W, l = 6 + R() * 9, a = R() * 360;
+        g += [0, -W, W].flatMap(dx => [0, -W, W].map(dy => [x + dx, y + dy])).filter(([u, v]) => u > -l && u < W + l && v > -l && v < W + l)
+          .map(([u, v]) => `<ellipse cx="${f1(u)}" cy="${f1(v)}" rx="${f1(l)}" ry="${f1(l * .38)}" transform="rotate(${f1(a)} ${f1(u)} ${f1(v)})" fill="${pick(R, ["#7fae5f", "#4c7a3a", "#a3c77a", "#3e6531", "#8fbf6a"])}" fill-opacity=".85"/>`).join(""); }
       return g; } }
   };
   const cache = {};
   const url = m => cache[m] || (cache[m] = `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${W}"><rect width="${W}" height="${W}" fill="${MATIERES[m].fond}"/>${MATIERES[m].svg()}</svg>`)}")`);
   const MOTS = [["enrob", "enrobe"], ["bitum", "enrobe"], ["asphalt", "enrobe"], ["alumin", "aluminium"], ["acier", "acier"], ["metal", "acier"], ["métal", "acier"],
-    ["bois", "bois"], ["granul", "granulats"], ["constitu", "granulats"], ["chantier", "paves"], ["pav", "paves"], ["maçon", "paves"], ["béton", "beton"], ["beton", "beton"], ["durci", "beton"], ["base", "plan"]];
+    ["bois", "bois"], ["durable", "vegetal"], ["environ", "vegetal"], ["granul", "granulats"], ["constitu", "granulats"], ["chantier", "paves"], ["pav", "paves"], ["maçon", "paves"], ["béton", "beton"], ["beton", "beton"], ["durci", "beton"], ["base", "plan"]];
   const devine = p => { const t = ((p.id || "") + " " + (p.titre || "")).toLowerCase(); const m = MOTS.find(([k]) => t.includes(k)); return m ? m[1] : "beton"; };
 
   /* ---------- scène de chantier (accueil) ---------- */
@@ -6269,7 +6637,7 @@ const THEME = (() => {
 })();
 
 /* Thème « matériaux » : une matière par partie (échantillons sur les cartes, dalle en tête des sujets) */
-const DECOR = THEME.decor({ matieres: { base: "plan", constituants: "granulats", durci: "beton", chantier: "paves", enrobes: "enrobe", acier: "acier", aluminium: "aluminium", bois: "bois" } });
+const DECOR = THEME.decor({ matieres: { base: "plan", constituants: "granulats", durci: "beton", chantier: "paves", enrobes: "enrobe", acier: "acier", aluminium: "aluminium", bois: "bois", durable: "vegetal" } });
 
 /* ============================ Vues ============================ */
 /* examen.js (facultatif) : EXAMEN_DATA = { titre, intro, liste, ponderation }, même rôle que COURSE.examen / COURSE.ponderation */
@@ -6289,6 +6657,7 @@ const TXT = Object.assign({
   prof: "Le prof a précisé",
   examen: "🎯 Pour l'examen",
   survol: "Hors de la liste du prof : lis-la une fois pour le contexte, sans y mettre d'énergie.",
+  renvoi: "Déjà vu en détail",
   ajout: "➕ Notion ajoutée pour couvrir la liste du prof, à partir de sources générales : valide-la avec tes notes de cours.",
   ficheLegende: "🎯 = demandé explicitement par le prof · 💤 = hors de sa liste, à survoler.",
   badges: " Badges des graphiques : « Données du cours » à connaître · « Calcul exact » fiable · « Modèle illustratif » pour la tendance seulement.",
@@ -6788,6 +7157,12 @@ function renderModule(mod, cible) {
     if (s.prof) sec.append(el("div", { class: "prof" }, `<span class="lab">${TXT.prof}</span>${s.prof}`));
     if (s.examen) sec.append(el("div", { class: "exam" }, `<span class="lab">${TXT.examen}</span>${s.examen}`));
     if (s.ajout) sec.append(el("p", { class: "note ajout" }, TXT.ajout));
+    /* { renvoi: [["sujet", notion], …], renvoiTexte } (v20) : « Déjà vu » = boutons vers la notion où la matière est expliquée en entier ; on écrit ici seulement ce que ce cours ajoute */
+    if (s.renvoi) { const r = el("div", { class: "renvoi" }); r.append(el("span", { class: "lab" }, s.renvoiTexte || TXT.renvoi));
+      s.renvoi.forEach(([id, n]) => { const m = MODULES.find(x => x.id === id); if (!m || !m.sections[n]) return;
+        const b = el("button", { type: "button", class: "link" }, `Sujet ${MODULES.indexOf(m) + 1} · ${m.sections[n].titre} →`);
+        b.addEventListener("click", () => go(id + "/" + n)); r.append(b); });
+      sec.append(r); }
     const duo = el("div", { class: "duo" });
     const text = el("div", { class: "text" });
     s.texte.slice(0, 2).forEach(t => text.append(el("p", {}, t)));
