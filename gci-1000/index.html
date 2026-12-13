@@ -10,15 +10,15 @@
 <style>
 /* Mise en page : carnet d'étude — bande d'en-tête, notions empilées (animation | texte), outil interactif pleine largeur, puis « Teste-toi » */
 :root{
-  --bg:#eceae5; --surface:#f7f6f3; --ink:#1f2328; --muted:#5d6168; --line:#c9c6bf; --steel:#2f5d8a; --rebar:#b4652a; --sage:#4f7d57; --alert:#b23a3a; --water:#9cc3e0; --hydrate:#8a8f96; --grain:#4a4e55; --sand:#c8a96a; --stone:#8d8478; --magma:#c8502e; --ice:#d6e8f0; --sea:#3d7ea6; --veg:#5f8a3c; --clay:#a68a6a;
+  --bg:#efe7da; --surface:#fbf7f0; --ink:#2b241d; --muted:#6b5f52; --line:#d8cbb8; --steel:#2d5876; --rebar:#b4532a; --sage:#4f7d4a; --alert:#b23a3a; --water:#9cc3e0; --hydrate:#8a8f96; --grain:#4a4e55; --sand:#c8a96a; --stone:#8d8478; --magma:#c8502e; --ice:#d6e8f0; --sea:#3d7ea6; --veg:#5f8a3c; --clay:#a68a6a;
   --display:"Barlow Condensed","Arial Narrow",sans-serif;
   --body:"IBM Plex Sans",system-ui,sans-serif;
   --mono:"IBM Plex Mono",ui-monospace,monospace;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --bg:#17191c;--surface:#202327;--ink:#e6e4df;--muted:#a1a5ab;--line:#3a3e44;--steel:#7fb0de;--rebar:#e0915a;--sage:#82b88a;--alert:#e07070;--water:#2d5674;--hydrate:#8d939b;--grain:#c9ccd1;--sand:#b0925a;--stone:#8a8277;--magma:#f07450;--ice:#3a5763;--sea:#5b9ec6;--veg:#86b45f;--clay:#a88d6d;color-scheme:dark}}
+  --bg:#1a1714;--surface:#25211c;--ink:#ece4d6;--muted:#b3a796;--line:#40382f;--steel:#86b4d8;--rebar:#e8925f;--sage:#8cbf86;--alert:#e87a70;--water:#2d5674;--hydrate:#8d939b;--grain:#c9ccd1;--sand:#b0925a;--stone:#8a8277;--magma:#f07450;--ice:#3a5763;--sea:#5b9ec6;--veg:#86b45f;--clay:#a88d6d;color-scheme:dark}}
 :root[data-theme="dark"]{
-  --bg:#17191c;--surface:#202327;--ink:#e6e4df;--muted:#a1a5ab;--line:#3a3e44;--steel:#7fb0de;--rebar:#e0915a;--sage:#82b88a;--alert:#e07070;--water:#2d5674;--hydrate:#8d939b;--grain:#c9ccd1;--sand:#b0925a;--stone:#8a8277;--magma:#f07450;--ice:#3a5763;--sea:#5b9ec6;--veg:#86b45f;--clay:#a88d6d;color-scheme:dark}
+  --bg:#1a1714;--surface:#25211c;--ink:#ece4d6;--muted:#b3a796;--line:#40382f;--steel:#86b4d8;--rebar:#e8925f;--sage:#8cbf86;--alert:#e87a70;--water:#2d5674;--hydrate:#8d939b;--grain:#c9ccd1;--sand:#b0925a;--stone:#8a8277;--magma:#f07450;--ice:#3a5763;--sea:#5b9ec6;--veg:#86b45f;--clay:#a88d6d;color-scheme:dark}
 
 *{box-sizing:border-box}
 body{background:var(--bg);color:var(--ink);font:15px/1.6 var(--body);
@@ -320,6 +320,110 @@ details.plus p{margin-top:8px;font-size:.92rem;color:var(--ink);max-width:62ch}
 .exam-liens .link{font-size:.76rem;text-align:left}
 footer{margin-top:40px;color:var(--muted);font-size:.8rem}
 @media (prefers-reduced-motion:reduce){.card{transition:none}}
+</style>
+<style>
+/* Thème « matériaux » : cour à matériaux d'un chantier. Tons chauds de pierre calcaire le jour, asphalte mouillé la nuit ;
+   échantillons de matière (granulats, béton, pavés, enrobé, acier, aluminium, bois, plan) sur les cartes et en tête des sujets ;
+   scène de chantier à l'accueil. À utiliser avec la palette "materiaux". Chargé après head.html ; ne touche qu'à l'apparence. */
+:root{
+  --rayon:10px;
+  --ombre:0 1px 0 rgba(60,40,20,.06),0 6px 18px -8px rgba(70,45,20,.28);
+  --ombre-haute:0 2px 0 rgba(60,40,20,.06),0 14px 28px -12px rgba(70,45,20,.38);
+  --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .27 0 0 0 0 .18 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E");
+  --grain-op:.18;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--ombre:0 1px 0 rgba(0,0,0,.3),0 8px 20px -10px rgba(0,0,0,.7);--ombre-haute:0 2px 0 rgba(0,0,0,.3),0 16px 30px -12px rgba(0,0,0,.8);--grain-op:.28}}
+:root[data-theme="dark"]{--ombre:0 1px 0 rgba(0,0,0,.3),0 8px 20px -10px rgba(0,0,0,.7);--ombre-haute:0 2px 0 rgba(0,0,0,.3),0 16px 30px -12px rgba(0,0,0,.8);--grain-op:.28}
+
+/* Fond : surface de pierre calcaire / asphalte, grain fin et lumière chaude en haut */
+body{background:radial-gradient(1200px 520px at 75% -120px,color-mix(in srgb,var(--sand) 26%,transparent),transparent 70%),var(--bg);background-attachment:fixed}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background-image:var(--grain);opacity:var(--grain-op);mix-blend-mode:multiply}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) body::before{mix-blend-mode:screen}}
+:root[data-theme="dark"] body::before{mix-blend-mode:screen}
+
+/* Titres : lettrage de chantier */
+h1,h2,h3{font-weight:700}
+h1{font-size:clamp(2.3rem,7vw,3.9rem);line-height:.98;letter-spacing:0}
+.eyebrow{color:var(--rebar);letter-spacing:.16em}
+
+/* Accueil : panneau de chantier avec la scène */
+.masthead{position:relative;border-bottom:0;margin-top:22px;padding:26px 24px 24px;border-radius:calc(var(--rayon) + 4px);
+  background:linear-gradient(160deg,color-mix(in srgb,var(--surface) 96%,transparent),color-mix(in srgb,var(--surface) 80%,var(--sand)));
+  box-shadow:var(--ombre);border:1px solid color-mix(in srgb,var(--line) 80%,transparent);overflow:hidden;min-width:0}
+.masthead > *{position:relative;min-width:0}
+.masthead::after{content:"";position:absolute;left:0;right:0;bottom:0;height:7px;pointer-events:none;
+  background:repeating-linear-gradient(-45deg,#e0a423 0 14px,#2b241d 14px 28px);opacity:.9}
+.masthead.mat-accueil{grid-template-columns:minmax(0,1fr);padding-bottom:30px}
+.mat-hero{justify-self:center;width:100%;max-width:560px;pointer-events:none;margin:-6px 0 4px}
+.mat-hero svg{display:block;width:100%;height:auto;filter:drop-shadow(0 10px 14px rgba(60,40,20,.18))}
+@media (min-width:860px){
+  .masthead.mat-accueil{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:26px;padding:34px 30px 34px}
+  .masthead.mat-accueil > *{grid-column:1}
+  .masthead.mat-accueil > .mat-hero{grid-column:2;grid-row:1 / span 8;align-self:center;margin:0}
+}
+@media (max-width:520px){.masthead{padding:18px 14px 22px}h1{overflow-wrap:anywhere}}
+
+/* Nuancier : un échantillon par matière du cours */
+.mat-nuancier{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.mat-ech{display:inline-flex;align-items:center;gap:7px;padding:3px 10px 3px 3px;border-radius:999px;background:var(--bg);border:1px solid var(--line);
+  font:500 .72rem/1.2 var(--mono);color:var(--muted)}
+.mat-ech i,.mat-pastille{display:inline-block;width:22px;height:22px;border-radius:50%;background:var(--tex);background-size:120px;flex:none;
+  box-shadow:inset 0 0 0 1px rgba(0,0,0,.18),inset 0 2px 3px rgba(255,255,255,.25)}
+
+/* Boutons */
+.action,.next button,.conf-ok{border-radius:8px;box-shadow:0 2px 0 color-mix(in srgb,var(--ink) 40%,transparent);transition:transform .12s,box-shadow .12s}
+.action:hover,.next button:hover,.conf-ok:hover{transform:translateY(-1px)}
+.action.alt{background:var(--surface);border:1px solid var(--line)}
+
+/* Parties : pastille de matière */
+.part{margin-top:40px}
+.part-head{align-items:center;border-bottom:2px solid color-mix(in srgb,var(--line) 85%,transparent)}
+.part-head h2{font-size:1.55rem}
+.part-head .mat-pastille{width:30px;height:30px}
+
+/* Cartes : échantillon de matière en tête, étiquette de numéro */
+.card{border-radius:var(--rayon);border:1px solid color-mix(in srgb,var(--line) 85%,transparent);box-shadow:var(--ombre);overflow:hidden;padding-top:52px;
+  transition:transform .18s,box-shadow .18s,border-color .18s}
+.card:hover{transform:translateY(-3px);box-shadow:var(--ombre-haute);border-color:var(--rebar)}
+.card.mat-carte::before{content:"";position:absolute;left:0;right:0;top:0;height:36px;background:var(--tex);background-size:120px;
+  box-shadow:inset 0 -1px 0 rgba(0,0,0,.2),inset 0 -4px 6px -4px rgba(0,0,0,.35)}
+.card.mat-carte::after{content:attr(data-ech);position:absolute;right:10px;top:24px;padding:2px 8px;border-radius:4px;background:var(--surface);
+  font:500 .64rem/1.3 var(--mono);letter-spacing:.06em;color:var(--muted);box-shadow:0 1px 3px rgba(0,0,0,.18)}
+.card .code{color:var(--rebar);letter-spacing:.1em;text-transform:uppercase;font-size:.7rem}
+.card .done{top:auto;bottom:14px}
+
+/* Page de sujet : dalle de matière et étiquette d'échantillon */
+.masthead.mat-sujet{padding-top:0}
+.mat-dalle{margin:0 -24px 10px;height:92px;background:var(--tex);background-size:120px;position:relative;
+  box-shadow:inset 0 -10px 18px -10px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.25)}
+@media (max-width:520px){.mat-dalle{margin:0 -14px 8px;height:72px}}
+.mat-etiquette{position:absolute;left:18px;bottom:-14px;display:inline-grid;gap:1px;max-width:calc(100% - 36px);padding:6px 12px 7px 26px;border-radius:5px;
+  background:#f8f3e6;color:#2b241d;box-shadow:0 3px 8px rgba(0,0,0,.25);transform:rotate(-1.5deg)}
+.mat-etiquette::before{content:"";position:absolute;left:9px;top:50%;width:8px;height:8px;margin-top:-4px;border-radius:50%;background:var(--bg);box-shadow:inset 0 0 0 1.5px #8c7a5c}
+.mat-etiquette b{font:600 .7rem/1.2 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:#a24a1f}
+.mat-etiquette span{font:500 .8rem/1.25 var(--body);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.masthead.mat-sujet .eyebrow{margin-top:16px}
+
+/* Notions : numéro sur une étiquette de bac d'échantillon */
+.sec-num{display:inline-grid;place-items:center;min-width:2.5rem;height:2.5rem;padding:0 6px;border-radius:7px;background:var(--rebar);color:var(--surface);
+  font:700 1.35rem/1 var(--display);box-shadow:0 2px 0 color-mix(in srgb,var(--ink) 45%,transparent);transform:rotate(-2deg);flex:none}
+.sec-head{align-items:center}
+.stage,.chart,.test,.diag,.key,.prof,.exam,.calib,.fiche-bloc{border-radius:var(--rayon)}
+.stage,.chart,.fiche-bloc{box-shadow:var(--ombre);border-color:color-mix(in srgb,var(--line) 85%,transparent)}
+.key{border-radius:0 var(--rayon) var(--rayon) 0;background:color-mix(in srgb,var(--surface) 88%,var(--sand))}
+.toc button,.toggle-done{background:var(--surface);box-shadow:0 1px 2px rgba(60,40,20,.12)}
+.q-opts button,.btn,.seg button,.q-item,.q-paire,.q-vfl,.q-ecrit{border-radius:7px}
+
+/* Pied de page */
+footer{border-top:2px solid var(--line);padding-top:12px}
+:root[data-partie="base"]{--steel:#2d5876;--rebar:#b4532a}@media (prefers-color-scheme:dark){:root[data-partie="base"]:not([data-theme="light"]){--steel:#86b4d8;--rebar:#e8925f}}:root[data-partie="base"][data-theme="dark"]{--steel:#86b4d8;--rebar:#e8925f}
+:root[data-partie="constituants"]{--steel:#7a5a1e;--rebar:#b4532a}@media (prefers-color-scheme:dark){:root[data-partie="constituants"]:not([data-theme="light"]){--steel:#dcb76c;--rebar:#e8925f}}:root[data-partie="constituants"][data-theme="dark"]{--steel:#dcb76c;--rebar:#e8925f}
+:root[data-partie="durci"]{--steel:#545b63;--rebar:#b4532a}@media (prefers-color-scheme:dark){:root[data-partie="durci"]:not([data-theme="light"]){--steel:#b9c0c8;--rebar:#e8925f}}:root[data-partie="durci"][data-theme="dark"]{--steel:#b9c0c8;--rebar:#e8925f}
+:root[data-partie="chantier"]{--steel:#2d5876;--rebar:#b8660f}@media (prefers-color-scheme:dark){:root[data-partie="chantier"]:not([data-theme="light"]){--steel:#86b4d8;--rebar:#f0a83a}}:root[data-partie="chantier"][data-theme="dark"]{--steel:#86b4d8;--rebar:#f0a83a}
+:root[data-partie="enrobes"]{--steel:#3b3631;--rebar:#a8702a}@media (prefers-color-scheme:dark){:root[data-partie="enrobes"]:not([data-theme="light"]){--steel:#d4cbbf;--rebar:#e3ad62}}:root[data-partie="enrobes"][data-theme="dark"]{--steel:#d4cbbf;--rebar:#e3ad62}
+:root[data-partie="acier"]{--steel:#34597a;--rebar:#a8431e}@media (prefers-color-scheme:dark){:root[data-partie="acier"]:not([data-theme="light"]){--steel:#8fb6d8;--rebar:#ee8e62}}:root[data-partie="acier"][data-theme="dark"]{--steel:#8fb6d8;--rebar:#ee8e62}
+:root[data-partie="aluminium"]{--steel:#56697c;--rebar:#2f7a80}@media (prefers-color-scheme:dark){:root[data-partie="aluminium"]:not([data-theme="light"]){--steel:#b5c6d6;--rebar:#6cc4c8}}:root[data-partie="aluminium"][data-theme="dark"]{--steel:#b5c6d6;--rebar:#6cc4c8}
+:root[data-partie="bois"]{--steel:#7a4a1e;--rebar:#4f7d4a}@media (prefers-color-scheme:dark){:root[data-partie="bois"]:not([data-theme="light"]){--steel:#e0a96a;--rebar:#9ccf8e}}:root[data-partie="bois"][data-theme="dark"]{--steel:#e0a96a;--rebar:#9ccf8e}
 </style>
 </head>
 <body>
@@ -5961,6 +6065,183 @@ MODULES.push({
   }
   ]
 });
+
+/* Thème « matériaux » : cour à matériaux d'un chantier. Échantillons de matières (granulats, béton, pavés, enrobé, acier,
+   aluminium, bois, plan), scène de chantier dessinée à l'accueil, étiquettes d'échantillon. SVG produits ici, aucun fichier externe.
+   N'agit que sur l'apparence. Palette conseillée : "materiaux".
+   Associer une matière à chaque partie : decor.js du cours → const DECOR = THEME.decor({ matieres: { "id-partie": "bois", … } });
+   sans decor.js, la matière est devinée d'après l'identifiant et le titre de la partie (béton, bois, acier, enrobé…). */
+const THEME = (() => {
+  const rng = s => () => { s |= 0; s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+  const W = 120, f1 = v => +v.toFixed(1);
+  /* cercle répété aux bords pour que la tuile se raccorde sans couture */
+  const rond = (x, y, r, k) => [0, -W, W].flatMap(dx => [0, -W, W].map(dy => [x + dx, y + dy]))
+    .filter(([a, b]) => a > -r && a < W + r && b > -r && b < W + r)
+    .map(([a, b]) => `<ellipse cx="${f1(a)}" cy="${f1(b)}" rx="${f1(r)}" ry="${f1(r * .82)}" ${k}/>`).join("");
+  const pick = (R, a) => a[Math.floor(R() * a.length)];
+  const MATIERES = {
+    plan: { nom: "Plan", fond: "#2c5a85", svg() {
+      let g = ""; for (let i = 0; i <= W; i += 12) g += `<path d="M${i} 0V${W}M0 ${i}H${W}" stroke="#fff" stroke-opacity="${i % 60 ? .14 : .32}" stroke-width="1"/>`;
+      return g; } },
+    granulats: { nom: "Granulats", fond: "#cfae76", svg() {
+      const R = rng(4); let g = "";
+      for (let i = 0; i < 90; i++) { const r = 1 + R() * 4.5; g += rond(R() * W, R() * W, r, `fill="${pick(R, ["#8d8478", "#a8916a", "#6f665c", "#e3cfa2", "#b98f55", "#5e5750", "#c9b48c"])}"`); }
+      return g; } },
+    beton: { nom: "Béton", fond: "#aba69d", svg() {
+      const R = rng(7); let g = "";
+      for (let i = 0; i < 26; i++) g += rond(R() * W, R() * W, 2 + R() * 4, `fill="${pick(R, ["#8f887d", "#bdb6aa", "#9a9387", "#7d776e"])}" fill-opacity=".7"`);
+      for (let i = 0; i < 110; i++) g += rond(R() * W, R() * W, .4 + R() * 1.3, `fill="${R() < .7 ? "#3a3632" : "#e9e5dd"}" fill-opacity="${R() < .7 ? .4 : .6}"`);
+      return g; } },
+    paves: { nom: "Pavés", fond: "#857d72", svg() {
+      const R = rng(11); let g = "";
+      for (let r = 0; r < 8; r++) for (let c = -1; c < 4; c++) {
+        const x = c * 40 + (r % 2) * 20, y = r * 15;
+        g += `<rect x="${x + 1.2}" y="${y + 1.2}" width="37.6" height="12.6" rx="1.5" fill="${pick(R, ["#b9b1a5", "#a39b8f", "#c9c1b3", "#948c80", "#b0a28c", "#8c857b"])}"/>`;
+      }
+      return g; } },
+    enrobe: { nom: "Enrobé", fond: "#2f2d2b", svg() {
+      const R = rng(13); let g = "";
+      for (let i = 0; i < 150; i++) g += rond(R() * W, R() * W, .6 + R() * 2.3, `fill="${pick(R, ["#5d5a55", "#77726b", "#9a9183", "#4a4744", "#b39a6e", "#6b655c"])}"`);
+      return g; } },
+    acier: { nom: "Acier", fond: "#7b8693", svg() {
+      const R = rng(17); let g = `<defs><linearGradient id="a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".18"/></linearGradient></defs><rect width="${W}" height="${W}" fill="url(#a)"/>`;
+      for (let y = 0; y < W; y += 1.5) g += `<path d="M0 ${y}H${W}" stroke="${R() < .5 ? "#fff" : "#1d2228"}" stroke-opacity="${f1(R() * .14)}" stroke-width="1"/>`;
+      return g; } },
+    aluminium: { nom: "Aluminium", fond: "#c3c9cf", svg() {
+      const R = rng(19); let g = `<defs><linearGradient id="a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset=".6" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity=".25"/></linearGradient></defs><rect width="${W}" height="${W}" fill="url(#a)"/>`;
+      for (let y = 0; y < W; y += 1.5) g += `<path d="M0 ${y}H${W}" stroke="${R() < .5 ? "#fff" : "#5b6570"}" stroke-opacity="${f1(R() * .2)}" stroke-width="1"/>`;
+      return g; } },
+    bois: { nom: "Bois", fond: "#c79058", svg() {
+      const R = rng(23); let g = "";
+      for (let y = -6; y < W + 6; y += 5 + R() * 4) {
+        const a = 1.5 + R() * 3, k = 1 + Math.floor(R() * 2), ph = R() * 6.28; let d = "";
+        for (let x = 0; x <= W; x += 6) d += (x ? "L" : "M") + x + " " + f1(y + a * Math.sin(x / W * 6.283 * k + ph));
+        g += `<path d="${d}" fill="none" stroke="${R() < .75 ? "#8a5428" : "#e2b47c"}" stroke-opacity="${f1(.25 + R() * .3)}" stroke-width="${f1(.8 + R() * 1.6)}"/>`;
+      }
+      return g; } }
+  };
+  const cache = {};
+  const url = m => cache[m] || (cache[m] = `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${W}"><rect width="${W}" height="${W}" fill="${MATIERES[m].fond}"/>${MATIERES[m].svg()}</svg>`)}")`);
+  const MOTS = [["enrob", "enrobe"], ["bitum", "enrobe"], ["asphalt", "enrobe"], ["alumin", "aluminium"], ["acier", "acier"], ["metal", "acier"], ["métal", "acier"],
+    ["bois", "bois"], ["granul", "granulats"], ["constitu", "granulats"], ["chantier", "paves"], ["pav", "paves"], ["maçon", "paves"], ["béton", "beton"], ["beton", "beton"], ["durci", "beton"], ["base", "plan"]];
+  const devine = p => { const t = ((p.id || "") + " " + (p.titre || "")).toLowerCase(); const m = MOTS.find(([k]) => t.includes(k)); return m ? m[1] : "beton"; };
+
+  /* ---------- scène de chantier (accueil) ---------- */
+  function scene() {
+    const R = rng(31), P = a => a.map(([x, y]) => `${f1(x)},${f1(y)}`).join(" ");
+    const boite = (x, y, w, h, [dx, dy], c, extra = "") =>
+      `<polygon points="${P([[x, y], [x + w, y], [x + w + dx, y + dy], [x + dx, y + dy]])}" fill="${c[1]}"/>` +
+      `<polygon points="${P([[x + w, y], [x + w + dx, y + dy], [x + w + dx, y + h + dy], [x + w, y + h]])}" fill="${c[2]}"/>` +
+      `<rect x="${f1(x)}" y="${f1(y)}" width="${w}" height="${h}" fill="${c[0]}"/>` + extra;
+    let g = `<defs>
+      <linearGradient id="ms-sable" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e2bd72"/><stop offset="1" stop-color="#b8873f"/></linearGradient>
+      <linearGradient id="ms-gravier" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b9b3a8"/><stop offset="1" stop-color="#857e73"/></linearGradient>
+      <linearGradient id="ms-cyl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#000" stop-opacity=".28"/><stop offset=".45" stop-color="#fff" stop-opacity=".12"/><stop offset="1" stop-color="#000" stop-opacity=".35"/></linearGradient>
+      <linearGradient id="ms-rou" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbfaf6"/><stop offset=".6" stop-color="#e6e4dc"/><stop offset="1" stop-color="#c9c6bc"/></linearGradient>
+      <radialGradient id="ms-ombre"><stop offset="0" stop-color="#000" stop-opacity=".22"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+    </defs>`;
+    g += `<ellipse cx="290" cy="330" rx="285" ry="34" fill="url(#ms-ombre)"/>`;
+    /* barres d'armature appuyées */
+    [[150, 64], [160, 60], [170, 66]].forEach(([x, y]) => g += `<line x1="${x}" y1="${y}" x2="${x - 70}" y2="250" stroke="#8e4a24" stroke-width="4" stroke-linecap="round"/><line x1="${x}" y1="${y}" x2="${x - 70}" y2="250" stroke="#c9774a" stroke-width="4" stroke-dasharray="1.2 4" stroke-linecap="round"/>`);
+    /* pile de bois d'œuvre (bouts de planches) */
+    const dB = [64, -36];
+    for (let r = 3; r >= 0; r--) for (let c = 0; c < 3; c++) {
+      const x = 22 + c * 46, y = 166 + r * 20;
+      let bout = ""; const cx = x + 10 + R() * 26, cy = y + 4 + R() * 12;
+      for (let k = 1; k < 5; k++) bout += `<ellipse cx="${f1(cx)}" cy="${f1(cy)}" rx="${k * 6}" ry="${k * 4}" fill="none" stroke="#a8743f" stroke-opacity=".55" stroke-width=".9"/>`;
+      g += boite(x, y, 46, 20, dB, [pick(R, ["#e2b880", "#dcae72", "#e8c491"]), "#efd0a2", "#b5803f"], `<clipPath id="ms-b${r}${c}"><rect x="${x}" y="${y}" width="46" height="20"/></clipPath><g clip-path="url(#ms-b${r}${c})">${bout}</g><rect x="${x}" y="${y}" width="46" height="20" fill="none" stroke="#9a6a35" stroke-width=".8"/>`);
+    }
+    /* palette + blocs de béton */
+    const dP = [40, -22];
+    g += boite(196, 248, 160, 12, dP, ["#b88a55", "#cfa36d", "#946a3c"]);
+    [[200, 260], [270, 260], [340, 260]].forEach(([x, y]) => g += `<rect x="${x}" y="${y}" width="14" height="8" fill="#8a6236"/>`);
+    for (let r = 0; r < 2; r++) for (let c = 0; c < 3; c++) {
+      const x = 198 + c * 52, y = 220 - r * 28, top = r === 1;
+      const trous = top ? [0, 1].map(k => { const tx = x + 14 + k * 24, ty = y - 7; return `<polygon points="${P([[tx, ty], [tx + 16, ty], [tx + 30, ty - 8], [tx + 14, ty - 8]])}" fill="#5d5850"/>`; }).join("") : "";
+      g += boite(x, y, 52, 28, dP, [pick(R, ["#a9a398", "#b3ada2", "#a29c91"]), "#c8c2b7", "#8a847a"], `<rect x="${x}" y="${y}" width="52" height="28" fill="none" stroke="#7b766d" stroke-width=".8"/>` + trous);
+    }
+    /* éprouvette de béton sur les blocs */
+    g += `<rect x="250" y="122" width="34" height="62" fill="#aaa59c"/><rect x="250" y="122" width="34" height="62" fill="url(#ms-cyl)"/><ellipse cx="267" cy="184" rx="17" ry="5" fill="#9d978d"/><ellipse cx="267" cy="122" rx="17" ry="5" fill="#cfcac0" stroke="#8f8a81" stroke-width=".8"/>`;
+    for (let i = 0; i < 18; i++) g += `<circle cx="${f1(253 + R() * 28)}" cy="${f1(128 + R() * 52)}" r="${f1(.6 + R() * 1.2)}" fill="#5d5850" fill-opacity=".5"/>`;
+    /* empilement circulaire de pavés */
+    const cx = 476, r0 = 62, ry = 16, hR = 14, n = 8, base = 286;
+    const yAt = (t, y) => y + ry * Math.cos(t);
+    for (let k = 0; k < n; k++) {
+      const yb = base - k * hR, yt = yb - hR, off = k % 2 ? .19 : 0;
+      for (let t = -Math.PI / 2 - off; t < Math.PI / 2; t += .38) {
+        const a = Math.max(t, -Math.PI / 2), b = Math.min(t + .38, Math.PI / 2); if (b <= a) continue;
+        const pts = []; for (let s = 0; s <= 4; s++) { const u = a + (b - a) * s / 4; pts.push([cx + r0 * Math.sin(u), yAt(u, yt)]); }
+        for (let s = 4; s >= 0; s--) { const u = a + (b - a) * s / 4; pts.push([cx + r0 * Math.sin(u), yAt(u, yb)]); }
+        const sh = Math.sin((a + b) / 2), base2 = pick(R, [[190, 183, 172], [168, 160, 148], [205, 197, 184], [150, 143, 133], [184, 171, 150]]);
+        const l = .82 + .18 * (1 - Math.abs(sh + .25));
+        g += `<polygon points="${P(pts)}" fill="rgb(${base2.map(v => Math.round(v * l)).join(",")})" stroke="#6d675e" stroke-width=".7"/>`;
+      }
+    }
+    const yTop = base - n * hR;
+    g += `<ellipse cx="${cx}" cy="${yTop}" rx="${r0}" ry="${ry}" fill="#cbc3b5" stroke="#6d675e" stroke-width=".8"/><ellipse cx="${cx}" cy="${yTop}" rx="${r0 * .55}" ry="${ry * .55}" fill="#b9b1a3" stroke="#6d675e" stroke-width=".7"/>`;
+    for (let t = 0; t < 6.28; t += .5) g += `<line x1="${f1(cx + r0 * .55 * Math.cos(t))}" y1="${f1(yTop + ry * .55 * Math.sin(t))}" x2="${f1(cx + r0 * Math.cos(t))}" y2="${f1(yTop + ry * Math.sin(t))}" stroke="#6d675e" stroke-width=".7"/>`;
+    /* tas de sable et de gravier */
+    g += `<path d="M150 322 C 190 300, 215 252, 246 250 C 278 252, 300 296, 340 322 Z" fill="url(#ms-sable)"/>`;
+    for (let i = 0; i < 70; i++) { const x = 170 + R() * 150, y = 262 + R() * 58; if (y < 258 + Math.abs(x - 246) * .62 || y > 319) continue; g += `<circle cx="${f1(x)}" cy="${f1(y)}" r="${f1(.5 + R())}" fill="${R() < .5 ? "#9a6e30" : "#f3d89c"}" fill-opacity=".8"/>`; }
+    g += `<path d="M300 328 C 330 312, 360 266, 392 264 C 424 266, 446 306, 478 328 Z" fill="url(#ms-gravier)"/>`;
+    for (let i = 0; i < 130; i++) { const x = 312 + R() * 156, y = 268 + R() * 60; if (y < 266 + Math.abs(x - 392) * .72) continue; g += `<ellipse cx="${f1(x)}" cy="${f1(y)}" rx="${f1(1.4 + R() * 2.6)}" ry="${f1(1 + R() * 1.8)}" fill="${pick(R, ["#6f685e", "#938b7f", "#c7c0b3", "#58524a", "#a89f90"])}"/>`; }
+    /* plan étalé et rouleaux */
+    g += `<polygon points="12,306 214,292 246,348 30,360" fill="#f7f8f6" stroke="#9fb2c6" stroke-width="1"/>`;
+    for (let i = 1; i < 10; i++) { const t = i / 10; g += `<line x1="${f1(12 + 18 * t)}" y1="${f1(306 + 54 * t)}" x2="${f1(214 + 32 * t)}" y2="${f1(292 + 56 * t)}" stroke="#7fa3c8" stroke-opacity=".45" stroke-width=".6"/>`; }
+    for (let i = 1; i < 14; i++) { const t = i / 14; g += `<line x1="${f1(12 + 202 * t)}" y1="${f1(306 - 14 * t)}" x2="${f1(30 + 216 * t)}" y2="${f1(360 - 12 * t)}" stroke="#7fa3c8" stroke-opacity=".45" stroke-width=".6"/>`; }
+    g += `<path d="M70 336 l40 -4 l0 -12 l30 -2 l0 12 l34 -3" fill="none" stroke="#2c5a85" stroke-width="1.4"/><path d="M60 344 l130 -10" stroke="#c0392b" stroke-width=".9" stroke-dasharray="6 2 1 2"/>`;
+    const rouleau = (x, y, L, r, rot) => `<g transform="rotate(${rot} ${x} ${y})"><rect x="${x}" y="${y - r}" width="${L}" height="${2 * r}" fill="url(#ms-rou)" stroke="#a9a69c" stroke-width=".8"/><ellipse cx="${x + L}" cy="${y}" rx="${r * .42}" ry="${r}" fill="#f4f3ee" stroke="#a9a69c" stroke-width=".8"/><path d="M${x + L} ${y} m-${r * .12} 0 a ${r * .12} ${r * .3} 0 1 0 ${r * .24} 0 a ${r * .22} ${r * .55} 0 1 0 -${r * .36} 0 a ${r * .32} ${r * .8} 0 1 0 ${r * .5} 0" fill="none" stroke="#b8b5ab" stroke-width=".7"/><line x1="${x + 18}" y1="${y - r + 3}" x2="${x + L * .7}" y2="${y - r + 3}" stroke="#2c5a85" stroke-opacity=".35" stroke-width="1"/></g>`;
+    g += rouleau(26, 300, 118, 12, -8) + rouleau(70, 324, 104, 10, -4);
+    /* bacs d'échantillons */
+    const bac = (x, y, fond, grains) => {
+      let s = `<polygon points="${P([[x, y], [x + 50, y - 6], [x + 58, y + 14], [x + 6, y + 22]])}" fill="#e9e6df" stroke="#8f8a81" stroke-width="1"/><polygon points="${P([[x + 4, y + 2], [x + 48, y - 3], [x + 54, y + 12], [x + 8, y + 18]])}" fill="${fond}"/>`;
+      for (let i = 0; i < 22; i++) { const u = R(), v = R(); s += `<circle cx="${f1(x + 8 + u * 42 + v * 4)}" cy="${f1(y + 1 + v * 14 - u * 4)}" r="${f1(.6 + R() * 1.6)}" fill="${pick(R, grains)}"/>`; }
+      return s;
+    };
+    g += bac(368, 330, "#d8c39a", ["#b08a50", "#f1e2c0", "#8d8478"]) + bac(430, 322, "#8f8b84", ["#5d5850", "#c9c3b8", "#3f3b36"]) + bac(492, 316, "#3a3734", ["#77726b", "#a39a8c", "#5d5a55"]);
+    /* poutrelle en I (profil) */
+    g += `<g transform="translate(500 236)"><path d="M0 0h40v6h-17v28h17v6h-40v-6h17v-28h-17z" fill="#6f7b88" stroke="#3f4954" stroke-width="1"/></g>`;
+    return `<svg viewBox="0 0 580 370" role="img" aria-label="Cour à matériaux : bois d'œuvre, barres d'armature, blocs de béton sur une palette, éprouvette, empilement de pavés, tas de sable et de gravier, plans roulés et bacs d'échantillons"><g stroke-linejoin="round">${g}</g></svg>`;
+  }
+
+  return {
+    MATIERES, url,
+    decor(cfg = {}) {
+      const mat = id => { const p = PARTIES.find(x => x.id === id) || { id }; return (cfg.matieres || {})[id] || devine(p); };
+      const pastille = m => { const s = document.createElement("span"); s.className = "mat-pastille"; s.style.setProperty("--tex", url(m)); s.title = MATIERES[m].nom; s.setAttribute("aria-hidden", "true"); return s; };
+      const dalle = (m, a, b) => {
+        const d = document.createElement("div"); d.className = "mat-dalle"; d.style.setProperty("--tex", url(m)); d.setAttribute("aria-hidden", "true");
+        d.innerHTML = `<span class="mat-etiquette"><b>${a}</b><span>${b}</span></span>`; return d;
+      };
+      const num = mod => `${String(PARTIES.findIndex(x => x.id === mod.partie) + 1)}-${String(MODULES.indexOf(mod) + 1).padStart(2, "0")}`;
+      return {
+        accueil(head) {
+          head.classList.add("mat-accueil");
+          const h = document.createElement("div"); h.className = "mat-hero"; h.innerHTML = scene(); h.setAttribute("aria-hidden", "true");
+          const nu = document.createElement("div"); nu.className = "mat-nuancier"; nu.setAttribute("aria-hidden", "true");
+          const vus = [...new Set(PARTIES.filter(p => MODULES.some(m => m.partie === p.id)).map(p => mat(p.id)))];
+          vus.forEach(m => { const t = document.createElement("span"); t.className = "mat-ech"; t.style.setProperty("--tex", url(m)); t.innerHTML = `<i></i>${MATIERES[m].nom}`; nu.append(t); });
+          head.append(nu); head.prepend(h);
+        },
+        carte(card, mod) {
+          const m = mat(mod.partie); card.classList.add("mat-carte"); card.style.setProperty("--tex", url(m)); card.dataset.ech = "Éch. " + num(mod);
+          setTimeout(() => { const ph = card.closest(".part")?.querySelector(".part-head"); if (ph && !ph.querySelector(".mat-pastille")) ph.prepend(pastille(m)); }, 0);
+        },
+        sujet(head, mod) {
+          head.classList.add("mat-sujet");
+          head.prepend(dalle(mat(mod.partie), `Échantillon ${num(mod)}`, PARTIES.find(p => p.id === mod.partie)?.titre || ""));
+        },
+        page(head, vue) {
+          head.classList.add("mat-sujet");
+          head.prepend(dalle("plan", COURSE.code, ({ fiche: "Fiche de synthèse", examen: "Liste du prof", quiz: "Quiz aléatoire" })[vue] || vue || ""));
+        }
+      };
+    }
+  };
+})();
+
+/* Thème « matériaux » : une matière par partie (échantillons sur les cartes, dalle en tête des sujets) */
+const DECOR = THEME.decor({ matieres: { base: "plan", constituants: "granulats", durci: "beton", chantier: "paves", enrobes: "enrobe", acier: "acier", aluminium: "aluminium", bois: "bois" } });
 
 /* ============================ Vues ============================ */
 /* examen.js (facultatif) : EXAMEN_DATA = { titre, intro, liste, ponderation }, même rôle que COURSE.examen / COURSE.ponderation */
