@@ -153,6 +153,15 @@ table.res th:first-child,table.res td:first-child{text-align:left}
 table.res th{font-weight:500;color:var(--muted)}
 table.res td.bad{color:var(--alert)}
 table.res td.ok{color:var(--sage)}
+table.synth{font:.86rem/1.45 var(--body)}
+table.synth th,table.synth td{text-align:left;white-space:normal;vertical-align:top;padding:8px 10px}
+table.synth td:first-child{font:600 .95rem var(--mono);color:var(--steel);white-space:nowrap}
+table.synth td:last-child{font-family:var(--mono);font-size:.8rem}
+table.synth tbody tr:nth-child(odd){background:color-mix(in srgb,var(--bg) 55%,transparent)}
+table.synth .ico-profil{display:inline-block;vertical-align:middle;margin-right:8px;color:var(--steel)}
+@media (max-width:600px){table.synth thead{display:none}table.synth,table.synth tbody,table.synth tr,table.synth td{display:block}
+  table.synth tr{padding:8px 4px;border-bottom:1px solid var(--line)}table.synth td{border:0;padding:3px 6px}
+  table.synth td:not(:first-child)::before{content:attr(data-l) " : ";color:var(--muted);font:500 .72rem var(--mono)}}
 .btn{background:var(--bg);border:1px solid var(--line);border-radius:3px;padding:5px 12px;font-size:.82rem;color:var(--ink);cursor:pointer}
 .btn:hover{border-color:var(--steel)}
 .btn:disabled{opacity:.5;cursor:default}
@@ -4938,6 +4947,7 @@ MODULES.push({
   ]
 });
 
+const ICO_PROFIL = k => `<svg class="ico-profil" viewBox="0 0 24 24" width="30" height="30" aria-hidden="true" fill="currentColor">${({"W": '<path d="M3 3h18v3h-7.5v12H21v3H3v-3h7.5V6H3z"/>', "HP": '<path d="M2 3h20v3.5h-7v11h7V21H2v-3.5h7v-11H2z"/>', "S": '<path d="M5 3h14v2l-5.5 2v10l5.5 2v2H5v-2l5.5-2V7L5 5z"/>', "C": '<path d="M6 3h12v3h-8.5v12H18v3H6z"/>', "WT": '<path d="M3 4h18v3h-7.5v13h-3V7H3z"/>', "L": '<path d="M6 3h3.5v14.5H20V21H6z"/>', "HSS": '<path fill-rule="evenodd" d="M4 5h11v14H4zM6.5 7.5v9h6v-9z"/><circle cx="19" cy="15" r="3.6" fill="none" stroke="currentColor" stroke-width="2"/>', "WWF": '<path d="M3 3h18v3h-7.5v12H21v3H3v-3h7.5V6H3z"/><circle cx="9" cy="7.6" r="1.2" fill="var(--rebar)"/><circle cx="15" cy="7.6" r="1.2" fill="var(--rebar)"/><circle cx="9" cy="16.4" r="1.2" fill="var(--rebar)"/><circle cx="15" cy="16.4" r="1.2" fill="var(--rebar)"/>', "WRF": '<path d="M6 3h12v3h-4.5v12H21v3H3v-3h7.5V6H6z"/>'})[k]}</svg>`;
 /* ===================== Module 15 — L'acier : composition, produits et nuances ===================== */
 MODULES.push({
   id: "acier-composition",
@@ -5059,11 +5069,29 @@ MODULES.push({
       D.text(ctx, L[k], w / 2, h - 12, { align: "center", size: 11, color: C.ink });
     }},
     texte: [
-      "Désignation des profilés en I : lettre + hauteur nominale (mm) × masse linéaire (kg/m). Ex. W460×106 : hauteur nominale 460 mm, 106 kg/m. Dans une même série W, la hauteur entre les ailes h est constante (série W610 : h = 573 mm, profondeur d de 599 à 711 mm) ; sinon on écrit M. HP : d ≈ b et âme aussi épaisse que les ailes, pour les pieux. S : ailes inclinées d'environ 17 % (les premiers profilés laminés). Depuis 1999, aucun W ni HP n'est laminé au Canada.",
-      "Profilés en C (C, MC) : dans une série, d et t sont constants (C250 : 254 mm et 11,1 mm). WT : un W coupé en deux (W460×106 → 2 WT230×53). Cornières L a×b×t (L127×89×13). Tubes HSS carrés, rectangulaires (HSS 254×152×13) ou ronds (HSS 114 OD×8), catégorie H (formés à chaud ou relaxés) ou C (formés à froid). Profilés soudés : WWF (ailes égales, jusqu'à 2000 mm), WRF (ailes inégales, poutres de pont), WWT.",
+      "Chaque produit d'acier se reconnaît à sa désignation : <strong>une lettre pour la forme, puis des chiffres pour les dimensions</strong>. Pour un profilé en I, c'est la hauteur nominale (mm) × la masse linéaire (kg/m) : un W460×106 fait environ 460 mm de haut et pèse 106 kg par mètre.",
+      "Le tableau ci-dessous range les familles une par ligne : leur forme, comment lire leur nom, et un exemple. Les plus courantes : <strong>W</strong> (le profilé en I standard), <strong>WT</strong> (un W coupé en deux), <strong>L</strong> (cornière), <strong>HSS</strong> (tube) et <strong>WWF</strong> (profilé soudé).",
+      "Série W : tous les profilés d'une même série ont la même hauteur entre les ailes h (série W610 : h = 573 mm), mais leur profondeur totale d varie (599 à 711 mm) parce que l'épaisseur des ailes change. Un profilé en I qui ne respecte pas cette règle s'appelle M. Depuis 1999, aucun W ni HP n'est laminé au Canada.",
+      "Tubes HSS : on précise la catégorie, H (formés à chaud ou relaxés) ou C (formés à froid).",
       "Tôles : forte ≥ 6 mm, moyenne de 3 à 6 mm, mince (feuillard) < 3 mm ; les tôles minces ondulées ou nervurées (0,50 à 2,75 mm) servent de toiture, de coffrage de plancher ou de bardage. Autres produits : profilés formés à froid, palplanches, câbles et torons, barres d'armature, boulons (A325, A490), goujons à tête pour la construction mixte. Le Handbook of Steel Construction donne les propriétés (A, I, S, r, Z…) ; les profilés laminés sont classés en 5 groupes (tableau 2.3) qu'on croise avec les nuances (tableau 2.4)."
     ],
-    cle: { label: "Lire une désignation", html: "<span class=\"formula\">W460×106</span> = profilé en I, hauteur nominale 460 mm, 106 kg/m · <strong>W</strong> h constant dans la série · <strong>C</strong> d et t constants · <strong>WT</strong> = W coupé · <strong>L</strong> a×b×t · <strong>HSS</strong> tube · <strong>WWF</strong> soudé · tôle forte ≥ 6 mm, moyenne 3 à 6, mince < 3" },
+    cle: { label: "Lire une désignation", html: "Lettre = forme · chiffres = dimensions<br><span class=\"formula\">W460×106</span> = profilé en I, hauteur nominale 460 mm, 106 kg/m<br>Tôle : forte ≥ 6 mm · moyenne 3 à 6 mm · mince < 3 mm" },
+    tableau: {
+      titre: "Les profilés en un coup d'œil",
+      entetes: ["Lettre", "Forme", "Comment lire le nom", "Exemple"],
+      lignes: [
+        [ICO_PROFIL("W") + "<span>W</span>", "En I, ailes parallèles : le profilé courant", "hauteur nominale (mm) × masse (kg/m) ; h constant dans la série", "W460×106"],
+        [ICO_PROFIL("HP") + "<span>HP</span>", "En I pour les pieux : d ≈ b, âme aussi épaisse que les ailes", "comme W", "HP250×85"],
+        [ICO_PROFIL("S") + "<span>S</span>", "En I, ailes inclinées d'environ 17 % (les premiers profilés laminés)", "comme W", "S200×34"],
+        [ICO_PROFIL("C") + "<span>C, MC</span>", "En C (ou U)", "profondeur × masse ; d et t constants dans la série", "C250×37<br>(d = 254 mm, t = 11,1 mm)"],
+        [ICO_PROFIL("WT") + "<span>WT</span>", "En T : un W coupé en deux", "hauteur et masse du W divisées par 2", "W460×106 → 2 WT230×53"],
+        [ICO_PROFIL("L") + "<span>L</span>", "Cornière", "aile a × aile b × épaisseur t (mm)", "L127×89×13"],
+        [ICO_PROFIL("HSS") + "<span>HSS</span>", "Tube carré, rectangulaire ou rond", "dimensions extérieures × paroi ; OD = diamètre extérieur", "HSS 254×152×13<br>HSS 114 OD×8"],
+        [ICO_PROFIL("WWF") + "<span>WWF</span>", "Soudé (3 tôles), ailes égales, jusqu'à 2000 mm", "profondeur d (mm)", "WWF1100"],
+        [ICO_PROFIL("WRF") + "<span>WRF, WWT</span>", "Soudés : ailes inégales (poutres de pont) ; T soudé", "comme WWF", "—"]
+      ],
+      note: "d = profondeur totale, b = largeur des ailes, t = épaisseur des ailes, h = hauteur entre les ailes."
+    },
     widget: box => etapesWidget(box, {
       titre: "Décoder une désignation", label: "Désignation",
       etapes: [
@@ -6769,6 +6797,10 @@ function renderModule(mod, cible) {
     if (s.anim) duo.append(buildStage(s.anim)); else duo.style.gridTemplateColumns = "1fr";
     duo.append(text);
     sec.append(duo);
+    /* { tableau: { titre, entetes: [...], lignes: [[...]], note } } : tableau de synthèse pleine largeur sous le texte (HTML permis dans les cellules) */
+    if (s.tableau) { const tb = s.tableau, w = el("div", { class: "chart tableau" });
+      w.innerHTML = `${tb.titre ? `<div class="chart-top"><h3>${tb.titre}</h3></div>` : ""}<div class="tbl-wrap"><table class="res synth"><thead><tr>${tb.entetes.map(x => `<th>${x}</th>`).join("")}</tr></thead><tbody>${tb.lignes.map(l => `<tr>${l.map((x, j) => `<td data-l="${tb.entetes[j]}">${x}</td>`).join("")}</tr>`).join("")}</tbody></table></div>${tb.note ? `<p class="note">${tb.note}</p>` : ""}`;
+      sec.append(w); }
     if (s.graphique) sec.append(buildChart(s.graphique));
     if (s.widget) { const w = el("div", { class: "chart" }); s.widget(w); sec.append(w); }
     const tb = testBlock(mod, i); if (tb) sec.append(tb);
