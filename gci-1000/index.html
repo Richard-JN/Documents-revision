@@ -6,7 +6,7 @@
 <title>Révision GCI-1000</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&family=STIX+Two+Text:ital,wght@0,400;0,500;1,400&display=swap">
 <style>
 /* Mise en page : carnet d'étude — bande d'en-tête, notions empilées (animation | texte), outil interactif pleine largeur, puis « Teste-toi » */
 :root{
@@ -14,6 +14,7 @@
   --display:"Barlow Condensed","Arial Narrow",sans-serif;
   --body:"IBM Plex Sans",system-ui,sans-serif;
   --mono:"IBM Plex Mono",ui-monospace,monospace;
+  --math:"STIX Two Text","Cambria Math",Cambria,Georgia,"Times New Roman",serif;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
   --bg:#1a1714;--surface:#25211c;--ink:#ece4d6;--muted:#b3a796;--line:#40382f;--steel:#86b4d8;--rebar:#e8925f;--sage:#8cbf86;--alert:#e87a70;--water:#2d5674;--hydrate:#8d939b;--grain:#c9ccd1;--sand:#b0925a;--stone:#8a8277;--magma:#f07450;--ice:#3a5763;--sea:#5b9ec6;--veg:#86b45f;--clay:#a88d6d;color-scheme:dark}}
@@ -79,6 +80,35 @@ button,input,select{font:inherit}
 .formula{font-family:var(--mono);font-size:.86rem}
 .next{margin-top:28px;display:flex;justify-content:flex-end}
 .next button{background:var(--ink);color:var(--bg);border:0;border-radius:3px;padding:10px 16px;font:500 .9rem var(--body);cursor:pointer}
+
+/* Formules lisibles (v23) : {{ … }} dans un texte, bloc « formules » d'une notion */
+.fx{font-family:var(--math);font-size:1.12em;letter-spacing:.01em;color:var(--ink);overflow-wrap:normal}
+.fx-bloc .fx,.fx-sym td:first-child .fx{white-space:nowrap}
+.fx i{font-style:italic;padding-right:.04em}
+.fx sub,.fx sup{font-size:.68em;line-height:0;font-style:normal}
+.fx sub i,.fx sup i{font-style:italic}
+.fx .op{padding:0 .18em}
+.fx .fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 .1em;line-height:1.25}
+.fx .fr>span{padding:.05em .25em}
+.fx .fr>span+span{border-top:1.2px solid currentColor}
+.fx .bp{font-size:1.75em;line-height:1;vertical-align:-.16em;font-weight:400;padding:0 .04em}
+.text .fx .fr,.key .fx .fr,td .fx .fr,dd .fx .fr{font-size:.92em}
+.formules{gap:22px}
+.fx-item{display:grid;gap:12px;min-width:0;padding-top:16px;border-top:1px dashed var(--line)}
+.fx-item:first-of-type{border-top:0;padding-top:0}
+.fx-item h4{margin:0;font:600 1.05rem/1.2 var(--display);letter-spacing:.02em;color:var(--steel)}
+.fx-bloc{background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:18px 14px;text-align:center;font-size:1.5rem;overflow-x:auto}
+@media (max-width:560px){.fx-bloc{font-size:1.18rem;padding:14px 8px}}
+.fx-mots{margin:0;max-width:70ch}
+.formules>*,.fx-ex,.fx-ex li{min-width:0}
+.fx-mots b,.fx-ex>b{display:block;font:500 .7rem var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--steel);margin-bottom:2px}
+.fx-sym td:first-child{white-space:nowrap;text-align:center;width:6.5em}
+.fx-sym td:first-child .fx{font-size:1.25em}
+.fx-ex{border-left:3px solid var(--sage);background:var(--bg);padding:10px 14px;border-radius:0 4px 4px 0}
+.fx-ex p{margin:4px 0}
+.fx-ex ol{margin:6px 0;padding-left:22px;display:grid;gap:6px}
+.fx-ex li .fx .fr{font-size:.95em}
+.fx-res{font-weight:600}
 
 /* Graphique */
 .chart{background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:18px;display:grid;gap:14px;min-width:0}
@@ -586,11 +616,11 @@ const COURSE = {
     { titre: "Bois", items: [
       ["Histoire", "1800–1900 l'acier supplante le bois · 1900–2000 le béton · regain depuis les années 70"],
       ["Produits", "contreplaqué · OSB · BLC (années 60) · LVL · PSL · LSL · CLT · poutrelles · fermettes"],
-      ["Masse volumique", "ρc ≈ 1530 kg/m³ · C = (1 − ρ₀/ρc) × 100 % · balsa 100 (93 %), épicéa 400 (73 %), hêtre 650 (57 %)"],
-      ["Humidité", "w = (Mw − M₀)/M₀ · bois sur pied 80 à 500 % · PSF ≈ 30 % · équilibre ≈ 12 % · retrait seulement sous le PSF (T > R ≫ L)"],
-      ["Mécanique", "E_L ≫ E_R > E_T · Hankinson f_α = f∥ f⊥ / (f∥ sin²α + f⊥ cos²α) · faible en traction ⊥ et cisaillement"],
-      ["Guitard (6 à 20 %)", "E_L = E_L,12 [1 − 0,015 (w − 12)] · E_R, E_T, G : 0,030"],
-      ["Classement", "visuel · mécanique · ondes radioactives · ultrasons (v_L² = E_L / 1,35 ρ) · CSA O86-14, EN 338"],
+      ["Masse volumique", "{{ρ_c ≈ 1530}} kg/m³ · {{C = (1 − ρ_0/ρ_c) × 100 %}} · balsa 100 (93 %), épicéa 400 (73 %), hêtre 650 (57 %)"],
+      ["Humidité", "{{w = (M_w − M_0)/M_0}} · bois sur pied 80 à 500 % · PSF ≈ 30 % · équilibre ≈ 12 % · retrait seulement sous le PSF (T > R ≫ L)"],
+      ["Mécanique", "{{E_L ≫ E_R > E_T}} · Hankinson {{f_α = f_∥ f_⊥ / (f_∥ sin^2α + f_⊥ cos^2α)}} · faible en traction ⊥ et cisaillement"],
+      ["Guitard (6 à 20 %)", "{{E_L = E_{L,12} [1 − 0,015 (w − 12)]}} · {{E_R}}, {{E_T}}, {{G}} : 0,030"],
+      ["Classement", "visuel · mécanique · ondes radioactives · ultrasons ({{v_L^2 = E_L / 1,35 ρ}}) · CSA O86-14, EN 338"],
       ["Pathologie", "défauts · erreurs de conception · eau · biologique (insectes, champignons) · manque d'entretien · boulon en partie inférieure"],
       ["Préservation, feu", "constructive / chimique · injection curative · pulvérisation, trempage, autoclave (1 à 8 bars) préventifs · feu : charbon + humidité = temporisateur"]
     ]},
@@ -917,7 +947,7 @@ Object.assign(QUIZ_DATA, {
         ["Four à oxygène", "Le plus utilisé : 250 t en moins d'une heure"],
         ["Four électrique", "Aciers alliés, recyclage de la ferraille, peut être arrêté"]],
         e: "Le four à oxygène (marche basique) domine ; le four électrique recycle la ferraille ; le réverbère est historique." },
-      { q: "L'affinage de l'acier est un procédé…", o: ["de réduction : on retire l'oxygène", "d'oxydation : on retire le carbone et les impuretés avec de l'oxygène", "d'électrolyse", "de recristallisation"], r: 1, e: "On combine le carbone et les impuretés avec de l'oxygène ; les oxydes vont au laitier." }
+      { q: "L'affinage de l'acier est un procédé…", o: ["de réduction", "d'oxydation", "d'électrolyse", "de recristallisation"], r: 1, e: "On combine le carbone et les impuretés avec de l'oxygène ; les oxydes vont au laitier." }
     ],
     4: [
       { q: "Les aciers produits en coulée continue sont…", o: ["toujours effervescents", "toujours calmés", "toujours semi-calmés", "impossibles à laminer"], r: 1, e: "La coulée continue donne des aciers plus homogènes, toujours calmés (oxygène bien réduit)." },
@@ -936,7 +966,7 @@ Object.assign(QUIZ_DATA, {
   },
   "acier-composition": {
     0: [
-      { q: "Que fait une augmentation du carbone dans l'acier ?", o: ["↑ résistance, ↑ ductilité", "↑ résistance, ↓ ductilité et résilience", "↓ résistance, ↑ résilience", "Aucun effet sous 1 %"], r: 1, e: "Le carbone augmente résistance et dureté, mais réduit ductilité et résilience. Le manganèse corrige en partie : il augmente la résilience." },
+      { q: "Que fait une augmentation du carbone dans l'acier ?", o: ["↑ résistance, ↑ ductilité", "↑ résistance, ↓ ductilité", "↓ résistance, ↑ résilience", "↓ résistance, ↓ ductilité"], r: 1, e: "Le carbone augmente résistance et dureté, mais réduit ductilité et résilience. Le manganèse corrige en partie : il augmente la résilience." },
       { q: "Quelle est la plage de carbone des aciers structuraux ? Et du manganèse ?", e: "Carbone : 0,05 à 0,26 %. Manganèse : 0,5 à 1,75 %. Fer : plus de 95 %. La fonte, elle, contient 2 à 4 % de carbone." }
     ],
     1: [
@@ -962,7 +992,7 @@ Object.assign(QUIZ_DATA, {
         x: ["Tôle mince de moins de 3 mm"], e: "Aussi : C et MC (profilés en C), WRF (soudé à ailes inégales, ponts), WWT. Tôle forte ≥ 6 mm, moyenne 3 à 6, mince < 3." }
     ],
     4: [
-      { q: "Dans la nuance G40.21-350W, que signifient « 350 » et « W » ?", o: ["Fu = 350 MPa, acier patinable", "Fy minimale garantie de 350 MPa, acier soudable", "350 kg/m, profilé W", "Fy moyenne de 350 MPa, acier trempé"], r: 1, e: "Le chiffre = limite élastique minimale garantie (MPa) ; la lettre = type d'acier. W = soudable." },
+      { q: "Dans la nuance G40.21-350W, que signifient « 350 » et « W » ?", o: ["Fu minimale de 350 MPa, acier soudable", "Fy minimale de 350 MPa, acier soudable", "Fy minimale de 350 MPa, acier patinable", "Fy moyenne de 350 MPa, acier soudable"], r: 1, e: "Le chiffre = limite élastique minimale garantie (MPa) ; la lettre = type d'acier. W = soudable." },
       { q: "Associe chaque type à sa définition.", a: [
         ["W", "Soudable"], ["WT", "Soudable, résilience améliorée"], ["R", "Patinable"], ["A", "Patinable et soudable"], ["AT", "Patinable, soudable, résilience améliorée"], ["Q", "Faiblement allié, trempé et revenu"], ["QT", "Trempé et revenu, résilience améliorée"]],
         e: "T = résilience améliorée (ponts, froid). 350W : bâtiments ; 350AT : ponts." }
@@ -976,11 +1006,11 @@ Object.assign(QUIZ_DATA, {
       { q: "Une poutre d'acier de 20 m subit une hausse de 30 °C. De combien s'allonge-t-elle si elle est libre ?", o: ["0,7 mm", "7,0 mm", "14,4 mm", "70 mm"], r: 1, e: "ΔL = α L ΔT = 11,7 × 10⁻⁶ × 20 000 mm × 30 = 7,0 mm. (Aluminium : 14,4 mm.)" }
     ],
     1: [
-      { q: "Sur la courbe σ–ε d'un acier doux, le plateau plastique, c'est…", o: ["la zone où la contrainte augmente linéairement", "la zone où la déformation augmente sans hausse de contrainte", "la striction juste avant la rupture", "la zone où l'acier redevient élastique"], r: 1, e: "Après Fy, la déformation augmente à contrainte constante jusqu'à 10 à 15 fois εy ; vient ensuite l'écrouissage, puis Fu et la striction." },
+      { q: "Sur la courbe σ–ε d'un acier doux, le plateau plastique, c'est…", o: ["la zone où contrainte et déformation augmentent ensemble", "la zone où la déformation augmente sans hausse de contrainte", "la zone où la section se rétrécit avant la rupture", "la zone où la contrainte remonte par écrouissage"], r: 1, e: "Après Fy, la déformation augmente à contrainte constante jusqu'à 10 à 15 fois εy ; vient ensuite l'écrouissage, puis Fu et la striction." },
       { q: "Comment détermine-t-on Fy pour un acier qui n'a pas de plateau plastique ?", e: "On trace une droite de pente E partant de 0,2 % de déformation sur l'axe des ε ; son intersection avec la courbe donne Fy (décalage de 0,2 %). On peut aussi prendre la contrainte à 0,5 % d'allongement." }
     ],
     2: [
-      { q: "Exemple 2.1 (trois barres, poutre rigide) : quelle barre plastifie la première, et pourquoi ?", o: ["Les barres d'extrémité, parce qu'elles sont deux", "La barre centrale, parce qu'elle est plus courte (même allongement → plus grande déformation)", "Toutes en même temps", "La barre la plus longue, parce qu'elle s'allonge plus"], r: 1, e: "Même v pour les trois : ε = v / L, donc la barre la plus courte (3 m) a la plus grande ε et la plus grande σ (σ₂ = 0,75 σ₁). Elle atteint 300 MPa à P = 1800 kN." },
+      { q: "Exemple 2.1 (trois barres, poutre rigide) : quelle barre plastifie la première, et pourquoi ?", o: ["Les barres d'extrémité, parce qu'elles sont deux", "La barre centrale, parce qu'elle est la plus courte", "Toutes en même temps, car elles s'allongent autant", "La barre la plus longue, parce qu'elle s'allonge plus"], r: 1, e: "Même v pour les trois : ε = v / L, donc la barre la plus courte (3 m) a la plus grande ε et la plus grande σ (σ₂ = 0,75 σ₁). Elle atteint 300 MPa à P = 1800 kN." },
       { q: "Exemple 2.1 : charge à la première plastification et charge ultime ?", e: "Première plastification : P = 6000 mm² × 300 MPa = 1800 kN (v = 4,5 mm, σ₂ = 225 MPa). Charge ultime, quand toutes les barres sont à Fy : P_u = 300 × (3000 + 2 × 2000) = 2100 kN (v = 6 mm). La ductilité permet cette redistribution : c'est l'adaptation plastique." }
     ],
     3: [
@@ -994,7 +1024,7 @@ Object.assign(QUIZ_DATA, {
         e: "E = m g (h₀ − h) ; transition sous 20, 27 ou 34 J ; T = résilience améliorée." }
     ],
     4: [
-      { q: "Quel est le principal désavantage des essais de dureté pour l'ingénieur ?", o: ["Ils détruisent la pièce", "Ils ne donnent pas d'indication sur la limite élastique Fy", "Ils exigent une éprouvette de 200 mm", "Ils ne fonctionnent que sur l'aluminium"], r: 1, e: "La dureté se corrèle à Fu (aciers au carbone et faiblement alliés), pas à Fy, la donnée essentielle du calcul. L'essai est pourtant facile et non destructif." },
+      { q: "Quel est le principal désavantage des essais de dureté pour l'ingénieur ?", o: ["Ils détruisent la pièce", "Ils ne renseignent pas sur Fy", "Ils exigent une éprouvette de 200 mm", "Ils ne fonctionnent que sur l'aluminium"], r: 1, e: "La dureté se corrèle à Fu (aciers au carbone et faiblement alliés), pas à Fy, la donnée essentielle du calcul. L'essai est pourtant facile et non destructif." },
       { q: "Associe chaque essai de dureté à son pénétrateur.", a: [["Brinell", "Bille d'acier trempé"], ["Vickers", "Pyramide de diamant"]], x: ["Mouton-pendule"], e: "Rockwell (B ou C) est le troisième essai nommé dans les notes. Le mouton-pendule, c'est l'essai Charpy." }
     ],
     5: [
@@ -1027,7 +1057,7 @@ Object.assign(QUIZ_DATA, {
       { q: "En quoi la fabrication de l'aluminium diffère-t-elle de celle de l'acier ?", e: "L'aluminium s'obtient en une seule étape de production du métal : la réduction de l'alumine par électrolyse (après l'extraction Bayer). L'acier demande deux étapes : la fonte au haut-fourneau (réduction par le coke), puis l'affinage (oxydation). La basse température de fusion de l'aluminium simplifie ensuite la mise en forme." }
     ],
     2: [
-      { q: "L'extrusion de l'aluminium consiste à…", o: ["couler le métal liquide dans un moule de sable", "pousser une billette chauffée (350 à 600 °C) à travers une matrice", "laminer des lingots entre deux rouleaux", "souder des tôles par friction"], r: 1, e: "La matrice impose la forme ; le profilé est ensuite traité thermiquement (refroidissement rapide, vieillissement)." },
+      { q: "L'extrusion de l'aluminium consiste à…", o: ["couler le métal liquide dans un moule de sable", "pousser une billette chaude à travers une matrice", "laminer des lingots entre deux rouleaux", "souder des tôles par friction"], r: 1, e: "La matrice impose la forme ; le profilé est ensuite traité thermiquement (refroidissement rapide, vieillissement)." },
       { q: "Mise en forme de l'aluminium", forme: "faux", vf: [
         ["Le moulage sous pression est un procédé de fonderie.", true, "Exact, comme le moulage au sable."],
         ["Les alliages de corroyage sont mis en forme à l'état liquide.", false, "Non : à l'état solide (laminage, extrusion, forgeage…)."],
@@ -1059,11 +1089,11 @@ Object.assign(QUIZ_DATA, {
         e: "CSA S157-2017 : E 70 000 vs 200 000 MPa ; ρ 2700 vs 7850 ; α 24 vs 12 × 10⁻⁶ ; 185 vs 46 W/m·°C ; 660 vs 1500 °C." }
     ],
     4: [
-      { q: "Pourquoi la zone affectée thermiquement (ZAT) est-elle grande quand on soude l'aluminium ?", o: ["Parce que l'aluminium fond à 1500 °C", "Parce que l'aluminium a une grande conductivité thermique", "Parce que la soudure ajoute du cuivre", "Parce que l'aluminium est très dense"], r: 1, e: "La chaleur se répand loin ; dès 350 °C, l'écrouissage (ou le traitement) est perdu. 6061-T6 : Fy 240 → 105 MPa dans la ZAT." },
+      { q: "Pourquoi la zone affectée thermiquement (ZAT) est-elle grande quand on soude l'aluminium ?", o: ["Parce que l'aluminium fond à très haute température", "Parce que l'aluminium a une grande conductivité thermique", "Parce que la soudure ajoute du cuivre", "Parce que l'aluminium conduit mal la chaleur"], r: 1, e: "La chaleur se répand loin ; dès 350 °C, l'écrouissage (ou le traitement) est perdu. 6061-T6 : Fy 240 → 105 MPa dans la ZAT." },
       { q: "Nomme les avantages de la soudure par friction-malaxage et les autres solutions au problème de la ZAT.", e: "Friction-malaxage : aucun métal d'apport, rapide, sans chaleur externe, une très petite zone touchée, pas de vraie fusion, peut joindre des matériaux différents. Autres solutions : souder vite et à plus basse température (automatisation), bien placer les soudures, refroidir plus vite, traiter thermiquement la pièce soudée (limité par sa taille)." }
     ],
     5: [
-      { q: "Qu'est-ce que l'anodisation de l'aluminium ?", o: ["Un revêtement de zinc", "Une couche d'oxyde forcée par courant électrique, ≈ 100 µm", "Un traitement thermique T6", "Une peinture époxy"], r: 1, e: "On force la formation d'une couche d'oxyde qui croît vers l'intérieur (≈ 100 µm), bien plus épaisse que la couche naturelle (5 à 10 nm)." },
+      { q: "Qu'est-ce que l'anodisation de l'aluminium ?", o: ["Un dépôt de zinc", "Une couche d'oxyde épaissie volontairement", "Un traitement thermique T6", "La couche d'oxyde naturelle"], r: 1, e: "On force la formation d'une couche d'oxyde qui croît vers l'intérieur (≈ 100 µm), bien plus épaisse que la couche naturelle (5 à 10 nm)." },
       { q: "Corrosion de l'aluminium", forme: "faux", vf: [
         ["Une mince couche d'oxyde naturelle (5 à 10 nm) le rend passif.", true, "Exact : invisible, dure, insoluble."],
         ["L'aluminium ne subit jamais de corrosion.", false, "Si : par piqûres ou galvanique."],
@@ -1085,7 +1115,7 @@ Object.assign(QUIZ_DATA, {
       { q: "Surface bio-productive disponible par habitant en 1900, 1950 et 1995 ?", o: ["1,5 · 3 · 5,6 ha", "5,6 · 3 · 1,5 ha", "10 · 5 · 2 ha", "3 · 3 · 3 ha"], r: 1, e: "Elle fond : 5,6 ha (1900), 3 ha (1950), 1,5 ha (1995). Contexte d'empreinte écologique en hausse exponentielle." }
     ],
     2: [
-      { q: "Quel système constructif a permis les bâtiments multiétages en bois comme Origine (13 étages, Québec) ?", o: ["Le bois rond", "L'ossature légère", "Le CLT (bois lamellé-croisé)", "Le colombage"], r: 2, e: "Le CLT (Cross-Laminated Timber), panneaux de couches croisées : Origine (Nordic Structures), tour de 18 étages à Vancouver, Arbora à Montréal." },
+      { q: "Quel système constructif a permis les bâtiments multiétages en bois comme Origine (13 étages, Québec) ?", o: ["Le bois rond", "L'ossature légère", "Le CLT", "Le colombage"], r: 2, e: "Le CLT (Cross-Laminated Timber), panneaux de couches croisées : Origine (Nordic Structures), tour de 18 étages à Vancouver, Arbora à Montréal." },
       { q: "Nomme les systèmes constructifs modernes en bois et les types d'assemblage du système poteaux-poutres.", e: "Systèmes : poteaux-poutres (bois massif), bois rond (peu utilisé), ossature bois (construction légère), bois lamellé-collé (grandes portées, ex. 103 m à Avignon), CLT (multiétage). Assemblages : embrèvements, tenon-mortaise ou organes métalliques (vis, broches, boulons, sabots)." }
     ],
     3: [
@@ -1098,7 +1128,7 @@ Object.assign(QUIZ_DATA, {
   },
   "bois-proprietes": {
     0: [
-      { q: "Composition de la paroi cellulaire du bois ?", o: ["Cellulose 20–30 %, lignine 40–50 %, hémicellulose 20–30 %", "Cellulose 40–50 %, hémicellulose 20–30 %, lignine 20–30 %", "Cellulose 90 %, lignine 10 %", "Lignine 60 %, eau 40 %"], r: 1, e: "Cellulose 40 à 50 %, hémicellulose 20 à 30 %, lignine 20 à 30 %." },
+      { q: "Composition de la paroi cellulaire du bois ?", o: ["Cellulose 20–30 %, lignine 40–50 %, hémicellulose 20–30 %", "Cellulose 40–50 %, hémicellulose 20–30 %, lignine 20–30 %", "Cellulose 40–50 %, lignine 20–30 %, eau 20–30 %", "Hémicellulose 40–50 %, cellulose 20–30 %, lignine 20–30 %"], r: 1, e: "Cellulose 40 à 50 %, hémicellulose 20 à 30 %, lignine 20 à 30 %." },
       { q: "Nomme les trois axes du bois et explique la différence entre bois de printemps et bois d'été.", e: "Axes : longitudinal L (le fil, axe du tronc), radial R (du cœur vers l'écorce), tangentiel T (tangent aux cernes). Bois de printemps : grosses cellules à parois minces ; bois d'été : cellules à parois épaisses, plus dense. Ensemble, ils forment un cerne annuel." }
     ],
     1: [
@@ -1142,7 +1172,7 @@ Object.assign(QUIZ_DATA, {
         q: "Associe chaque cause à un exemple.", a: [
         ["Défauts du bois", "Nœuds, fentes, pente du fil"], ["Erreurs de conception / dimensionnement", "Appui écrasé en compression transversale"], ["Dégradation par l'eau", "Appui mouillé, dégât d'eau"], ["Altérations biologiques", "Capricorne des maisons, mérule"], ["Manque d'entretien", "Ouvrage laissé sans inspection ni réparation"]],
         e: "La durabilité naturelle varie selon l'essence (antiseptiques du duramen)." },
-      { q: "Quelles réparations les diapos montrent-elles pour un appui en bois écrasé en compression transversale ?", o: ["Remplacer par de l'acier", "Renforcement par plaque et vis, ou par goujons en bois collés", "Injection d'insecticide", "Autoclave sur place"], r: 1, e: "Deux renforcements montrés : plaque et vis, goujons en bois collés." }
+      { q: "Quelles réparations les diapos montrent-elles pour un appui en bois écrasé en compression transversale ?", o: ["Remplacement de l'appui par un sabot en acier", "Renforcement par plaque et vis, ou goujons collés", "Injection d'un produit curatif dans l'appui", "Traitement en autoclave de la pièce sur place"], r: 1, e: "Deux renforcements montrés : plaque et vis, goujons en bois collés." }
     ],
     1: [
       { q: "Dans un assemblage boulonné d'une pièce posée humide, où les diapos recommandent-elles de placer le boulon ?", o: ["En partie supérieure", "En partie inférieure", "Deux boulons aux extrémités de la hauteur", "Peu importe"], r: 1, e: "En partie inférieure : la pièce peut se rétracter sans être retenue. Deux boulons éloignés l'empêchent de rétrécir et provoquent une fente." },
@@ -1156,7 +1186,7 @@ Object.assign(QUIZ_DATA, {
         ["La mérule est un champignon lignivore.", true, "Exact, comme le lenzite des poutres."],
         ["Les termites sont des champignons.", false, "Non : des insectes (« fourmis blanches »)."]],
         e: "Insectes : bois vert ou bois sec. Champignons : dégradants ou bleuissants." },
-      { q: "Quel facteur précède presque toujours une dégradation biologique du bois ?", o: ["Le froid", "Un excès d'humidité (eau)", "Une surcharge", "L'exposition au soleil"], r: 1, e: "Dégâts d'eau, appuis mouillés : l'eau ouvre la porte aux champignons et à certains insectes. D'où les protections constructives." }
+      { q: "Quel facteur précède presque toujours une dégradation biologique du bois ?", o: ["Le froid", "Un excès d'humidité", "Une surcharge", "L'exposition au soleil"], r: 1, e: "Dégâts d'eau, appuis mouillés : l'eau ouvre la porte aux champignons et à certains insectes. D'où les protections constructives." }
     ],
     3: [
       { q: "Associe chaque traitement chimique à son rôle.", a: [["Injection", "Curative"], ["Pulvérisation", "Préventive"], ["Trempage", "Préventive"], ["Autoclave (1 à 8 bars)", "Préventive"]],
@@ -1167,7 +1197,7 @@ Object.assign(QUIZ_DATA, {
       { liste: { q: "Nomme les caractéristiques du bois face au feu vues au cours.", items: [["Conductivité thermique faible", "conduct"], ["Dilatation négligeable", "dilat"], ["Couche de charbon (temporisateur)", "charbon", "tempor"], ["Gaz combustibles", "gaz"]] },
         q: "Classe chaque caractéristique.", a: [["Conductivité thermique faible", "Atout"], ["Dilatations thermiques négligeables", "Atout"], ["Couche de charbon et humidité", "Atout"], ["Gaz combustibles", "Faiblesse"]],
         e: "Le charbon et l'humidité jouent le rôle de temporisateur ; les gaz combustibles alimentent le feu." },
-      { q: "Selon le cours, pourquoi le feu est-il la voie la plus radicale de dégradation du bois ?", o: ["Parce qu'il dilate le bois", "Parce que ce que les micro-organismes détruisent en années, le feu le détruit en quelques heures", "Parce qu'il rend le bois conducteur", "Parce qu'il augmente l'humidité"], r: 1, e: "Citation de la diapo 127. Pourtant, une forte section garde un cœur sain grâce au charbon." }
+      { q: "Selon le cours, pourquoi le feu est-il la voie la plus radicale de dégradation du bois ?", o: ["Parce qu'il dilate le bois et ouvre ses assemblages", "Parce qu'il détruit en heures ce que les micro-organismes détruisent en années", "Parce qu'il détruit la lignine plus vite que la cellulose", "Parce qu'il fait gonfler l'eau liée des parois"], r: 1, e: "Citation de la diapo 127. Pourtant, une forte section garde un cœur sain grâce au charbon." }
     ]
   }
 });
@@ -1237,6 +1267,378 @@ Object.assign(QUIZ_DATA, {
     ]
   }
 });
+
+/* ---------- Vague 1 (2026-12-13) : questions de compréhension (bois, acier, aluminium)
+   Inspirées des concepts des quiz du prof envoyés par Jean-Nicolas, en mises en situation : prédire, expliquer, choisir, diagnostiquer, calculer.
+   Jamais les énoncés ni les valeurs du prof. CHOIX TRAÎTRES (demande du 2026-12-14) : tous les choix ont la même longueur et le même ton,
+   chaque mauvais choix est une erreur réelle (bonne idée mais mauvaise raison, cause inversée, un mot qui change, « toujours », erreur de calcul typique) ;
+   beaucoup de « la ou les réponses » ; ordre mélangé (fixe seulement quand il y a « aucune de ces réponses »). */
+const SVG_SIGMA_BOIS = `<svg viewBox="0 0 300 200" width="300" style="max-width:100%;display:block;margin:8px 0" role="img" aria-label="Quatre courbes contrainte-déformation du bois">
+<g fill="none" stroke="currentColor" stroke-width="1" opacity=".6"><path d="M20 100H290M170 195V8"/><path d="M286 97l4 3-4 3M167 12l3-4 3 4"/></g>
+<g font-size="10" fill="currentColor"><text x="164" y="16" text-anchor="end">σ (traction)</text><text x="176" y="194">compression</text><text x="250" y="114">ε</text></g>
+<path d="M170 100L232 18" stroke="currentColor" stroke-width="2.2" fill="none"/><text x="236" y="20" font-size="11" fill="currentColor">1</text>
+<path d="M170 100L262 88" stroke="currentColor" stroke-width="2.2" stroke-dasharray="6 3" fill="none"/><text x="266" y="88" font-size="11" fill="currentColor">2</text>
+<path d="M170 100L140 150Q122 166 96 168L30 162" stroke="currentColor" stroke-width="2.2" fill="none"/><text x="18" y="160" font-size="11" fill="currentColor">3</text>
+<path d="M170 100L162 112L150 116L80 118Q50 124 36 150" stroke="currentColor" stroke-width="2.2" stroke-dasharray="2 3" fill="none"/><text x="26" y="146" font-size="11" fill="currentColor">4</text>
+</svg>`;
+const QUIZ_PLUS = [{
+  "bois-construction": {
+    1: [
+      { q: "Une municipalité veut réduire l'empreinte carbone de son futur centre communautaire. Quels arguments du cours appuient le choix du bois ? <b>Cochez la ou les réponses exactes</b> :", source: "mise en situation",
+        o: ["Le bois stocke le CO₂ absorbé pendant la croissance de l'arbre", "Le bois vient d'une ressource renouvelable si la forêt est bien gérée", "Le bois ne brûle pas, ce qui évite les émissions en cas d'incendie", "Le bois n'a besoin d'aucun entretien pendant toute sa vie utile"], r: [0, 1],
+        oe: ["Exact.", "Exact.", "Faux : il brûle, mais de façon prévisible (couche de charbon).", "Faux : le manque d'entretien est une des 5 causes de pathologie."],
+        e: "Regain depuis les années 70 : environnement, pouvoirs publics, énergie, technologies, normalisation." }
+    ],
+    2: [
+      { q: "Choisis le système constructif le mieux adapté à chaque projet.", source: "mise en situation", a: [
+        ["Tour de bureaux de 12 étages", "CLT (panneaux lamellés-croisés)"], ["Aréna avec une portée libre de 80 m", "Bois lamellé-collé (BLC)"], ["Maison unifamiliale de 2 étages", "Ossature légère"], ["Halle avec gros poteaux et poutres apparents assemblés par tenons", "Poteaux-poutres"]],
+        x: ["Bois rond"],
+        e: "CLT : multiétage · BLC : grandes portées · ossature légère : petits bâtiments · poteaux-poutres : bois massif apparent." }
+    ],
+    3: [
+      { q: "Une poutrelle en I met l'essentiel de son bois dans les semelles, en haut et en bas. Pourquoi ?", source: "mise en situation",
+        o: ["Parce que la matière éloignée de l'axe neutre travaille le plus en flexion", "Parce que les semelles reprennent le cisaillement, qui est maximal en haut et en bas de la poutre", "Parce que l'âme en OSB est plus résistante que le bois scié, donc on peut la faire très mince", "Parce que le bois des semelles sèche plus vite, ce qui limite le retrait de la poutrelle"], r: 0,
+        oe: ["Exact.", "Piège : le cisaillement est maximal au milieu (dans l'âme), pas aux semelles.", "Piège : l'âme est mince parce qu'elle travaille peu en flexion, pas parce qu'elle est plus résistante.", "Sans rapport avec la forme en I."],
+        e: "Même idée que le profilé W en acier." },
+      { q: "Comparée à une solive de bois scié de même hauteur, une poutrelle en I… <b>Cochez la ou les réponses exactes</b> :", source: "mise en situation",
+        o: ["est plus rigide en flexion pour son poids", "coûte généralement moins cher à l'achat", "reste plus droite et bouge moins avec l'humidité", "peut être entaillée ou percée n'importe où dans l'âme", "permet de plus grandes portées"], r: [0, 2, 4],
+        oe: ["Exact : grande inertie, bon rapport résistance/masse.", "Faux : elle coûte plus cher.", "Exact : bois séché et panneaux (OSB, LVL).", "Piège : les ouvertures sont limitées à certains endroits ; on ne coupe jamais les semelles.", "Exact."],
+        e: "Avantages : inertie, rapport résistance/masse, stabilité, portées. Inconvénients : prix, ouvertures et clouage encadrés." },
+      { q: "Pourquoi une pièce de LVL ou de BLC a-t-elle des propriétés plus constantes qu'une pièce de bois massif de même taille ?", source: "mise en situation",
+        o: ["Parce que les nœuds et les fentes sont dispersés ou retirés lors du tri et du recollage", "Parce que la colle est plus résistante que le bois et renforce les zones faibles", "Parce qu'on y utilise des essences plus denses que pour le bois massif", "Parce que le collage sous pression réduit la porosité de chaque lamelle"], r: 0,
+        oe: ["Exact : un défaut ne traverse plus toute la section.", "Piège : ce n'est pas la colle qui uniformise, c'est la répartition des défauts.", "Non : souvent les mêmes essences.", "Non : la porosité des lamelles ne change pas."],
+        e: "Produits d'ingénierie : découpé, trié, recollé → défauts répartis, grandes dimensions, propriétés constantes." }
+    ]
+  },
+  "bois-proprietes": {
+    0: [
+      { q: "Pourquoi le bois est-il beaucoup plus rigide dans le sens du fil (L) qu'en travers ?", source: "mise en situation",
+        o: ["Parce que ses cellules sont allongées dans l'axe du tronc et que les microfibrilles de S2 sont presque parallèles au fil", "Parce que la lignine, plus rigide que la cellulose, est concentrée dans les parois orientées selon L", "Parce que les microfibrilles de S2 sont presque perpendiculaires au fil et le renforcent en travers", "Parce que l'eau liée est surtout présente en travers du fil, ce qui assouplit le bois dans ces directions"], r: 0,
+        oe: ["Exact.", "Piège : la lignine est surtout dans la lamelle moyenne composée, le « ciment » entre les cellules.", "Piège : presque parallèles, pas perpendiculaires.", "Piège : l'eau liée est dans toute la paroi ; ce n'est pas l'origine de l'orthotropie."],
+        e: "Structure cellulaire → orthotropie : E_L ≫ E_R > E_T." },
+      { q: "La paroi cellulaire du bois. <b>Cochez la ou les réponses exactes</b> :", source: "mise en situation",
+        o: ["La lignine est la plus concentrée dans la lamelle moyenne composée", "La couche S2 est la plus épaisse de la paroi secondaire", "La lignine est la plus concentrée dans la couche S2, parce qu'elle est la plus épaisse", "Le lumen est la couche la plus riche en cellulose", "La cellulose est le constituant principal de la paroi (40 à 50 %)"], r: [0, 1, 4],
+        oe: ["Exact.", "Exact.", "Piège : S2 contient le plus de matière en tout, mais la concentration de lignine est maximale dans la lamelle moyenne composée.", "Faux : le lumen est un vide.", "Exact."],
+        e: "Lamelle moyenne composée, S1, S2 (épaisse), S3, lumen (vide)." }
+    ],
+    1: [
+      { q: "Une pièce pèse 4,14 kg à 15 % d'humidité et 3,60 kg à l'état anhydre ; son volume anhydre est de 0,0080 m³. Que vaut sa masse volumique anhydre ρ₀ ?", source: "mise en situation", fixe: true,
+        o: ["≈ 222 kg/m³", "≈ 450 kg/m³", "≈ 518 kg/m³", "aucune de ces réponses"], r: 1,
+        oe: ["Piège : volume ÷ masse inversés, puis × 10⁵…", "Exact : 3,60 / 0,0080 = 450 kg/m³.", "Piège : on a pris la masse humide (4,14 / 0,0080) ; ρ₀ = masse ET volume anhydres.", "Il y a une bonne réponse."],
+        e: "ρ₀ = M₀ / V₀." },
+      { q: "Quel est le volume des pores d'un bois dont ρ₀ = 450 kg/m³ ?", source: "mise en situation", fixe: true,
+        o: ["≈ 29 %", "≈ 55 %", "≈ 71 %", "aucune de ces réponses"], r: 2,
+        oe: ["Piège : c'est la part de matière (450 / 1530), pas de vides.", "Piège : on a divisé par la masse volumique de l'eau (1000) au lieu de ρc ≈ 1530.", "Exact : (1 − 450/1530) × 100 ≈ 70,6 %.", "Il y a une bonne réponse."],
+        e: "C = (1 − ρ₀ / ρc) × 100 %, avec ρc ≈ 1530 kg/m³." },
+      { q: "Deux essences : A a ρ₀ = 350 kg/m³, B a ρ₀ = 700 kg/m³. <b>Cochez la ou les réponses exactes</b> :", source: "mise en situation",
+        o: ["Les parois cellulaires de A et de B ont environ la même masse volumique", "B a environ deux fois moins de vides que A", "La paroi de B est environ deux fois plus dense que celle de A", "B a moins de vides que A", "A est plus léger parce que sa matière ligneuse est moins dense"], r: [0, 3],
+        oe: ["Exact : ≈ 1530 kg/m³ pour toutes.", "Piège : C(A) ≈ 77 %, C(B) ≈ 54 % : pas la moitié.", "Faux.", "Exact.", "Piège : il est plus léger parce qu'il est plus poreux."],
+        e: "Les essences diffèrent par la porosité, pas par la matière des parois." },
+      { q: "Un procédé de densification comprime un bois pour en réduire les vides. <b>Cochez la ou les réponses exactes</b> :", source: "mise en situation",
+        o: ["Sa masse volumique anhydre ρ₀ augmente", "Sa porosité C diminue", "La masse volumique de ses parois ρc augmente", "Sa porosité augmente, car les cellules écrasées se fissurent", "Sa masse anhydre M₀ augmente"], r: [0, 1],
+        oe: ["Exact : même masse, moins de volume.", "Exact.", "Piège : on écrase les vides ; la matière ligneuse reste à ≈ 1530 kg/m³.", "Faux.", "Piège : la masse ne change pas, seul le volume diminue."],
+        e: "C = (1 − ρ₀ / ρc) × 100 % : si ρ₀ monte, C baisse." }
+    ],
+    2: [
+      { q: "Une pièce pèse 7,80 kg ; anhydre, elle pèse 6,00 kg. <b>Cochez la ou les réponses exactes</b> :", source: "mise en situation",
+        o: ["Sa teneur en eau est de 30 %", "Sa teneur en eau est d'environ 23 %", "Elle est environ au point de saturation des fibres", "Elle contient encore beaucoup d'eau libre dans ses cavités", "Si elle sèche encore, elle commencera à se rétracter"], r: [0, 2, 4],
+        oe: ["Exact : (7,80 − 6,00) / 6,00 = 0,30.", "Piège : on a divisé par la masse humide (1,80 / 7,80).", "Exact : PSF ≈ 30 %.", "Piège : au PSF, l'eau libre est partie ; il reste l'eau liée.", "Exact : sous le PSF, l'eau liée part et le bois se rétracte."],
+        e: "w = (M_w − M₀) / M₀ ; au PSF, l'eau libre est partie." },
+      { q: "Une même poutre est posée soit dans un aréna non chauffé et humide, soit dans un bureau chauffé l'hiver. Où sa teneur en humidité d'équilibre sera-t-elle la plus élevée ?", source: "mise en situation",
+        o: ["Dans l'aréna, parce que l'humidité relative de l'air y est plus élevée", "Dans le bureau, parce que la chaleur fait migrer l'humidité vers le bois", "Pareil aux deux endroits, parce que l'humidité d'équilibre dépend surtout de l'essence", "Dans l'aréna, parce que le froid augmente la masse volumique du bois"], r: 0,
+        oe: ["Exact.", "Piège : l'air chauffé l'hiver est sec ; le bois s'assèche.", "Piège : elle dépend de l'air (température et humidité relative), presque pas de l'essence.", "Bonne réponse, mauvaise raison : ce n'est pas la masse volumique qui change."],
+        e: "Le bois s'équilibre avec l'air ambiant." },
+      { q: "On fait sécher une pièce de 90 % à 35 % d'humidité. Elle perd beaucoup de masse, mais ses dimensions ne changent pas. Pourquoi ?", source: "mise en situation",
+        o: ["Parce que c'est l'eau libre des cavités qui part ; les parois restent saturées", "Parce que c'est l'eau liée des parois qui part ; les cavités restent pleines", "Parce que le retrait longitudinal compense le retrait tangentiel", "Parce que le retrait ne commence qu'à l'humidité d'équilibre, vers 12 %"], r: 0,
+        oe: ["Exact : on reste au-dessus du PSF.", "Piège : c'est l'inverse (eau libre d'abord).", "Non : les deux iraient dans le même sens.", "Piège : le retrait commence dès qu'on passe sous le PSF (≈ 30 %), pas à 12 %."],
+        e: "Au-dessus du PSF : pas de variation de volume." },
+      { q: "Des montants livrés à 19 % d'humidité sont posés dans une maison chauffée où le bois s'équilibrera vers 8 %. <b>Cochez la ou les réponses exactes</b> :", source: "mise en situation",
+        o: ["Ils vont se rétracter, car ils perdent de l'eau liée", "Ils ne bougeront pas, car ils sont déjà sous le PSF", "Leur rigidité va augmenter un peu en séchant", "Les assemblages risquent de prendre du jeu", "Ils vont surtout raccourcir dans le sens de leur longueur"], r: [0, 2, 3],
+        oe: ["Exact.", "Piège : sous le PSF, tout séchage cause du retrait.", "Exact (Guitard : E augmente quand w baisse).", "Exact.", "Piège : la longueur est dans le fil, où le retrait est presque nul."],
+        e: "Poser un bois proche de son humidité d'équilibre." }
+    ],
+    3: [
+      { q: "Le retrait radial total d'une essence est de 4,5 %. Une pièce sèche de 50 % à 20 %. Quel est son retrait radial ?", source: "mise en situation", fixe: true,
+        o: ["1,5 %", "2,7 %", "3,0 %", "aucune de ces réponses"], r: 0,
+        oe: ["Exact : 4,5 % × (30 − 20) / 30.", "Piège : 4,5 × 30 / 50 ; on a compté depuis 50 % au lieu du PSF.", "Piège : 4,5 × 20 / 30 ; on a mis w_f au lieu de (PSF − w_f).", "Il y a une bonne réponse."],
+        e: "β = β_tot × (PSF − w_f) / PSF ; rien au-dessus du PSF." },
+      { q: "Une lame de 140 mm de large (sens tangentiel, retrait tangentiel total 8 %) est posée à 16 % et s'équilibre à 8 %. De combien rétrécit-elle ?", source: "mise en situation", fixe: true,
+        o: ["≈ 3,0 mm", "≈ 5,6 mm", "≈ 11,2 mm", "aucune de ces réponses"], r: 0,
+        oe: ["Exact : 8 % × (16 − 8) / 30 ≈ 2,13 % → ≈ 3,0 mm.", "Piège : 8 % × 8 / 16 ; on divise toujours par le PSF.", "Piège : c'est le retrait total (séchage jusqu'à 0 %).", "Il y a une bonne réponse."],
+        e: "Chaque point d'humidité sous le PSF vaut β_tot / 30." },
+      { q: "Un plancher de lames posé à la fin de l'été ouvre ses joints l'hiver. Pourquoi les lames rétrécissent-elles en largeur mais presque pas en longueur ?", source: "mise en situation",
+        o: ["Parce que la longueur est dans le sens du fil, où le retrait est presque nul", "Parce que la largeur est dans le sens radial, où le retrait est le plus grand", "Parce que la longueur est retenue par les clous, ce qui empêche le retrait", "Parce que le bois gonfle en longueur l'hiver, ce qui compense le retrait"], r: 0,
+        oe: ["Exact.", "Piège : le plus grand retrait est tangentiel, pas radial.", "Non : même libre, la longueur ne bougerait presque pas.", "Non."],
+        e: "Retrait tangentiel > radial ≫ longitudinal." },
+      { q: "Dans un bâtiment de 6 étages à ossature légère, d'où vient surtout le tassement vertical quand le bois sèche ?", source: "mise en situation",
+        o: ["Des lisses, sablières et solives, dont la hauteur est en travers du fil", "Des montants verticaux, qui raccourcissent un peu à chaque étage", "Des montants, parce que le retrait longitudinal est le plus grand", "Des panneaux de revêtement, qui se rétractent avec l'ossature"], r: 0,
+        oe: ["Exact : retrait tangentiel et radial, cumulé étage par étage.", "Piège : dans le fil, le retrait est presque nul.", "Faux : c'est le plus petit.", "Non."],
+        e: "Les pièces horizontales donnent l'essentiel du tassement." }
+    ],
+    4: [
+      { q: "Avec la formule de Hankinson, f∥ = 36 MPa et f⊥ = 4 MPa. Que vaut la résistance pour une charge inclinée de 60° sur le fil ?", source: "mise en situation", fixe: true,
+        o: ["≈ 5,1 MPa", "≈ 12,0 MPa", "≈ 20,0 MPa", "aucune de ces réponses"], r: 0,
+        oe: ["Exact : 144 / (36 × 0,75 + 4 × 0,25) = 144 / 28.", "Piège : sin² et cos² inversés (144 / 12).", "Piège : moyenne de f∥ et f⊥.", "Il y a une bonne réponse."],
+        e: "f_α = f∥ f⊥ / (f∥ sin²α + f⊥ cos²α) ; sin 60° est grand." },
+      { q: "Une ferrure suspend une lourde charge sous une poutre en bois, vissée dans le bas de la poutre. Pourquoi est-ce un mauvais détail ?", source: "mise en situation",
+        o: ["Parce que la charge tire le bois en travers du fil : traction perpendiculaire, très faible et fragile", "Parce que la charge écrase le bois en travers du fil : compression perpendiculaire, très faible et fragile", "Parce que les vis travaillent en cisaillement roulant, le mode le plus faible des poutres massives", "Parce que la charge crée de la traction parallèle au fil, où le bois casse de façon fragile"], r: 0,
+        oe: ["Exact : on accroche la charge sur le dessus ou par un appui.", "Piège : la compression ⊥ est ductile, et la charge tire, elle n'écrase pas.", "Piège : le cisaillement roulant concerne surtout les panneaux (CLT).", "Piège : la traction ∥ est la résistance la plus forte."],
+        e: "La traction ⊥ au fil est le point faible du bois." },
+      { q: "Le bois est orthotrope. <b>Cochez la ou les réponses exactes</b> :", source: "mise en situation",
+        o: ["Sa résistance chute vite dès que la charge s'écarte un peu du fil", "Sa résistance diminue de façon linéaire avec l'angle entre la charge et le fil", "Il est faible en traction transversale et en cisaillement", "E_R est plus grand que E_L, car les rayons ligneux renforcent le sens radial", "À 90° du fil, la formule de Hankinson redonne f⊥"], r: [0, 2, 4],
+        oe: ["Exact : à 30°, on peut déjà perdre la moitié.", "Piège : la chute n'est pas linéaire, elle est rapide près de 0°.", "Exact.", "Faux : E_L ≫ E_R > E_T.", "Exact."],
+        e: "Hankinson : chute rapide ; f_t,⊥ ≪ f_v ≪ f∥." }
+    ],
+    5: [
+      { q: "Selon Guitard, un bois a E_L = 12 000 MPa à 12 %. Que vaut E_L s'il sèche jusqu'à 8 % ?", source: "mise en situation", fixe: true,
+        o: ["≈ 11 280 MPa", "≈ 12 720 MPa", "≈ 13 440 MPa", "aucune de ces réponses"], r: 1,
+        oe: ["Piège : signe inversé ; un bois plus sec est plus rigide.", "Exact : 12 000 × [1 − 0,015 × (8 − 12)] = 12 000 × 1,06.", "Piège : coefficient 0,030, qui vaut pour E_R, E_T et G, pas pour E_L.", "Il y a une bonne réponse."],
+        e: "E_L = E_L,12 [1 − 0,015 (w − 12)], valable de 6 à 20 %." },
+      { q: "Une passerelle extérieure en bois passe de 12 % à 20 % d'humidité à l'automne. Comment évolue sa flèche sous la même charge ?", source: "mise en situation", fixe: true,
+        o: ["Elle diminue d'environ 12 %", "Elle augmente d'environ 12 %", "Elle augmente d'environ 14 %", "Elle augmente d'environ 24 %"], r: 2,
+        oe: ["Piège : le bois humide est moins rigide, la flèche grandit.", "Piège : c'est E qui baisse de 12 % ; la flèche varie comme 1/E.", "Exact : 1 / 0,88 ≈ 1,14.", "Piège : coefficient 0,030 (pour E_R, E_T, G)."],
+        e: "Flèche ∝ 1/E." },
+      { q: "Une planche a ρ = 500 kg/m³ et l'onde ultrasonore la traverse à v_L = 5200 m/s. Que vaut E_L ?", source: "mise en situation", fixe: true,
+        o: ["≈ 10 000 MPa", "≈ 13 500 MPa", "≈ 18 300 MPa", "aucune de ces réponses"], r: 2,
+        oe: ["Piège : on a divisé par 1,35 au lieu de multiplier.", "Piège : on a oublié le facteur 1,35.", "Exact : 1,35 × 500 × 5200² ≈ 1,83 × 10¹⁰ Pa.", "Il y a une bonne réponse."],
+        e: "v_L² = E_L / (1,35 ρ) → E_L = 1,35 ρ v_L²." },
+      { q: "Bois classé visuellement ou mécaniquement. <b>Cochez la ou les réponses exactes</b> :", source: "mise en situation",
+        o: ["Le classement mécanique mesure la rigidité en flexion de chaque pièce", "Le classement mécanique garantit la résistance en flexion", "Le bois classé mécaniquement a une teneur en humidité plus basse", "Le classement visuel estime la résistance d'après les défauts visibles", "Le bois classé mécaniquement a des dimensions plus précises"], r: [0, 1, 3],
+        oe: ["Exact.", "Exact : c'est la différence principale.", "Piège : même humidité pour les deux.", "Exact.", "Piège : mêmes dimensions."],
+        e: "Visuel : estimé ; mécanique (MSR) : mesuré." }
+    ],
+    6: [
+      { q: "Des essais en traction et en compression, dans le fil et en travers, sur un bois sans défauts donnent les courbes ci-dessous (1 : traction dans le fil ; 2 : traction en travers ; 3 : compression dans le fil ; 4 : compression en travers)." + SVG_SIGMA_BOIS + "<b>Cochez la ou les conclusions exactes</b> :", source: "mise en situation", fixe: true,
+        o: ["La courbe 2 casse tôt et sans palier : traction perpendiculaire faible et fragile", "La courbe 3 fait un palier : en compression dans le fil, le bois est ductile", "La courbe 4 s'aplatit tôt : en compression transversale, le bois est fragile", "La pente de la courbe 1 est la plus forte : E_L est le plus grand module", "La courbe 3 casse brutalement au bout du palier : rupture fragile en compression", "aucune de ces réponses"], r: [0, 1, 3],
+        oe: ["Exact.", "Exact : plissement des fibres.", "Piège : s'aplatir sur une grande déformation = écrasement ductile, pas fragile.", "Exact.", "Piège : le palier montre au contraire une déformation progressive (ductile).", "Il y a des bonnes réponses."],
+        e: "Traction : élastique et fragile. Compression : ductile. E_L ≫ E_R, E_T." },
+      { q: "Une poutre de bois sans défauts est surchargée en flexion. Que se passe-t-il, dans l'ordre ?", source: "mise en situation",
+        o: ["Des plis apparaissent du côté comprimé, puis la face tendue casse brutalement", "La face tendue plastifie d'abord, puis la face comprimée casse brutalement", "Des plis apparaissent du côté tendu, puis la face comprimée s'écrase", "Toute la section s'écrase uniformément, sans rupture nette"], r: 0,
+        oe: ["Exact : compression ductile d'abord, traction fragile ensuite.", "Piège : inversé ; la traction est fragile, elle ne plastifie pas.", "Piège : les plis sont du côté comprimé.", "Non."],
+        e: "Les plis côté comprimé avertissent avant la rupture en traction." },
+      { q: "Ordres de grandeur du bois sans défauts. <b>Cochez la ou les réponses exactes</b> :", source: "mise en situation",
+        o: ["La résistance en flexion est de l'ordre de 70 MPa", "La traction perpendiculaire est la résistance la plus faible", "La compression perpendiculaire est la résistance la plus faible", "La traction parallèle est plus forte que la compression parallèle", "La résistance en flexion est de l'ordre de 7 MPa"], r: [0, 1, 3],
+        oe: ["Exact (≈ 60 à 90 MPa).", "Exact (≈ 2 à 4 MPa).", "Piège : elle est faible (≈ 4 à 8 MPa), mais la traction ⊥ l'est encore plus.", "Exact (≈ 80-100 contre 40-50 MPa).", "Piège : facteur 10 ; c'est l'ordre du cisaillement ou de la compression ⊥."],
+        e: "Traction L > flexion > compression L ≫ cisaillement > compression ⊥ > traction ⊥." },
+      { q: "Une poutre courbe en lamellé-collé est chargée de façon à ouvrir sa courbure. Quelle contrainte risque de la rompre brutalement ?", source: "mise en situation",
+        o: ["La traction perpendiculaire aux fibres, qui écarte les lamelles", "La compression perpendiculaire aux fibres, qui écrase les lamelles", "La traction parallèle aux fibres, sur la face extérieure de la courbe", "Le cisaillement roulant entre les lamelles collées"], r: 0,
+        oe: ["Exact : contraintes radiales.", "Piège : ductile, donc pas brutale.", "Piège : le bois y est très fort.", "Piège : rare hors des panneaux CLT."],
+        e: "Élément cintré : rupture fragile par traction ⊥." }
+    ]
+  },
+  "bois-pathologie": {
+    0: [
+      { q: "Le bout d'une poutre de toit pourrit là où elle s'appuie sur un mur de béton humide. Quelle intervention vise la cause ?", source: "mise en situation",
+        o: ["Couper le contact avec l'humidité par une membrane ou un appui ventilé", "Injecter un fongicide dans la zone pourrie, puis remettre la poutre en place telle quelle", "Remplacer la poutre par une essence plus dense, donc plus résistante aux champignons", "Ajouter un poteau sous la poutre pour réduire la charge sur l'appui"], r: 0,
+        oe: ["Exact : sans eau, pas de champignon.", "Piège : traite le symptôme ; l'eau reviendra.", "Piège : la densité ne règle pas l'humidité (et la durabilité dépend du duramen, pas de la densité).", "Sans rapport avec la pourriture."],
+        e: "L'eau précède presque toujours la dégradation biologique." }
+    ],
+    1: [
+      { q: "Pourquoi deux boulons éloignés sur la hauteur d'une pièce posée humide la font-ils fendre en séchant ?", source: "mise en situation",
+        o: ["Parce qu'ils empêchent le retrait en travers du fil, ce qui crée de la traction perpendiculaire", "Parce qu'ils empêchent le retrait dans le sens du fil, ce qui crée de la traction parallèle", "Parce que les boulons se dilatent plus que le bois et écartent les fibres", "Parce que l'humidité fait rouiller les boulons, qui gonflent dans leurs trous"], r: 0,
+        oe: ["Exact : d'où un seul boulon en partie inférieure.", "Piège : dans le fil, le retrait est presque nul.", "Non.", "Pas la cause de la fente."],
+        e: "Retrait + liaison rigide = fente de retrait." }
+    ],
+    2: [
+      { q: "Altérations biologiques. <b>Cochez la ou les réponses exactes</b> :", source: "mise en situation",
+        o: ["Une charpente toujours sèche risque peu les champignons", "Une charpente toujours sèche ne risque aucune attaque biologique", "Un bois bleui n'a pas forcément perdu sa résistance", "Le capricorne des maisons attaque le bois sec de construction", "Tous les champignons dégradent les propriétés mécaniques"], r: [0, 2, 3],
+        oe: ["Exact.", "Piège : certains insectes (capricorne) attaquent le bois sec.", "Exact : champignons bleuissants.", "Exact.", "Faux."],
+        e: "Champignons : humidité. Insectes : bois vert ou bois sec." }
+    ],
+    3: [
+      { q: "Des poteaux de clôture neufs seront enfoncés dans le sol. Quel traitement convient ?", source: "mise en situation",
+        o: ["Un traitement préventif sous pression en autoclave avant la pose", "Une injection curative juste après la pose, pendant que le bois est sain", "Une pulvérisation préventive, suffisante pour un contact permanent avec le sol", "Un trempage curatif une fois les premiers signes de pourriture visibles"], r: 0,
+        oe: ["Exact : imprégnation profonde.", "Piège : curatif = quand l'attaque est déjà là.", "Piège : pénétration superficielle, insuffisante dans le sol.", "Piège : trop tard, et le trempage est préventif."],
+        e: "Préventif : autoclave (1 à 8 bars), trempage, pulvérisation. Curatif : injection." }
+    ],
+    4: [
+      { q: "Pourquoi une grosse poutre de bois peut-elle mieux tenir au feu qu'une poutre d'acier non protégée ?", source: "mise en situation",
+        o: ["Le charbon isole le cœur, alors que l'acier chauffe vite et perd sa résistance", "Le bois ne s'enflamme qu'au-delà de la température de fusion de l'acier", "Le bois devient plus rigide en séchant sous la chaleur, ce qui compense la section brûlée", "Le bois se dilate peu, alors que l'acier fond rapidement dans un incendie ordinaire"], r: 0,
+        oe: ["Exact.", "Faux.", "Piège : l'effet du séchage existe, mais ce n'est pas ce qui protège la section.", "Piège : moitié vrai ; l'acier perd sa résistance bien avant de fondre."],
+        e: "Faible conductivité, dilatation négligeable, charbon + humidité = temporisateur." }
+    ]
+  },
+  "acier-fabrication": {
+    0: [
+      { q: "Atouts et limites de l'acier en construction. <b>Cochez la ou les réponses exactes</b> :", source: "mise en situation",
+        o: ["La préfabrication en usine réduit le temps de chantier", "Les soudures se font de préférence au chantier, où l'on ajuste les pièces", "Les aciers doux sont ductiles", "Sa fabrication est peu polluante grâce au recyclage", "On produit une grande variété d'alliages aux propriétés différentes"], r: [0, 2, 4],
+        oe: ["Exact.", "Piège : souder au chantier est délicat ; on soude en usine et on boulonne sur place.", "Exact.", "Piège : le recyclage aide, mais la filière haut-fourneau reste très polluante.", "Exact."],
+        e: "Atouts : alliages, préfabrication, ductilité. Limites : pollution, soudage au chantier, corrosion, feu." },
+      { q: "En tonnes par année, la production mondiale de ciment est…", source: "mise en situation",
+        o: ["un peu plus de deux fois celle de l'acier", "un peu plus de deux fois moins que celle de l'acier", "environ vingt fois celle de l'acier", "à peu près égale à celle de l'acier"], r: 0,
+        oe: ["Exact (≈ 2,3 fois).", "Piège : inversé.", "Piège : facteur 10.", "Non."],
+        e: "Acier ≈ 1,87 milliard de tonnes (2019)." }
+    ],
+    2: [
+      { q: "Pourquoi la fonte qui sort du haut-fourneau ne sert-elle pas telle quelle d'acier de structure ?", source: "mise en situation",
+        o: ["Elle contient trop de carbone (3 à 5 %) : dure mais fragile, il faut l'affiner", "Elle contient trop peu de carbone : ductile mais trop molle, il faut en ajouter", "Elle contient encore trop d'oxygène : il faut la réduire dans un second haut-fourneau", "Elle est trop pure : il faut lui ajouter des impuretés pour la durcir"], r: 0,
+        oe: ["Exact : l'affinage (oxydation) retire carbone et impuretés.", "Piège : inversé.", "Piège : le haut-fourneau réduit ; l'étape suivante oxyde (affinage).", "Non."],
+        e: "Haut-fourneau = réduction (minerai → fonte) ; affinage = oxydation (fonte → acier)." }
+    ],
+    3: [
+      { q: "Une aciérie veut produire de l'acier à partir de 100 % de ferraille, sans haut-fourneau. Quel four ?", source: "mise en situation",
+        o: ["Le four électrique à arc, qui refond la ferraille", "Le four à oxygène, qui accepte surtout de la ferraille froide", "Le four à oxygène, parce qu'il n'a pas besoin de fonte liquide", "Un second haut-fourneau, plus petit"], r: 0,
+        oe: ["Exact.", "Piège : il prend un peu de ferraille, mais surtout de la fonte liquide.", "Piège : il en a besoin.", "Non."],
+        e: "Four électrique à arc = filière du recyclage." }
+    ],
+    4: [
+      { q: "On coupe un vieux lingot en deux : le cœur est plein de porosités et d'impuretés. Pourquoi ?", source: "mise en situation",
+        o: ["Il a refroidi de l'extérieur vers l'intérieur : les impuretés ont été repoussées au cœur", "Il a refroidi de l'intérieur vers l'extérieur : les impuretés ont été repoussées à la peau", "Il a été trop calmé : le silicium ajouté a formé des bulles au centre", "Il a été mal laminé : les cylindres n'ont pas comprimé le centre"], r: 0,
+        oe: ["Exact : ségrégation et retassure.", "Piège : inversé.", "Piège : calmer réduit justement les gaz.", "Piège : le défaut vient de la coulée."],
+        e: "La coulée continue, plus homogène, a remplacé le lingot." },
+      { q: "Lesquels sont des produits <b>semi-finis</b> ? <b>Cochez la ou les réponses exactes</b> :", source: "mise en situation",
+        o: ["Brames", "Billettes", "Profilés W", "Blooms", "Tôles fortes", "Feuillards", "Cornières", "Ronds"], r: [0, 1, 3, 5, 7],
+        oe: ["Exact.", "Exact.", "Produit fini.", "Exact.", "Piège : produit fini (tiré d'une brame).", "Exact (selon le prof).", "Produit fini.", "Exact (selon le prof)."],
+        e: "Semi-finis : blooms, billettes, brames, ronds, feuillards." },
+      { q: "Associe chaque produit semi-fini au produit fini qu'on en tire le plus logiquement.", source: "mise en situation", a: [
+        ["Brame (large et plate)", "Tôles et plaques"], ["Bloom (grosse section)", "Profilés lourds (W)"], ["Billette (petite section carrée)", "Barres d'armature, fils"]],
+        x: ["Tubes HSS soudés"],
+        e: "La forme du semi-fini est proche de celle du produit fini." }
+    ],
+    5: [
+      { q: "Un profilé formé à froid a une limite élastique plus haute que la tôle d'origine. <b>Cochez la ou les réponses exactes</b> :", source: "mise en situation",
+        o: ["Il a perdu une partie de sa ductilité", "Son module E a augmenté", "C'est l'effet de l'écrouissage", "Un recuit lui redonnerait sa ductilité", "Sa limite élastique plus haute le rend aussi plus rigide"], r: [0, 2, 3],
+        oe: ["Exact.", "Piège : E ne change pas (≈ 200 GPa).", "Exact.", "Exact.", "Piège : résistance ≠ rigidité ; E reste le même."],
+        e: "À froid : résistance ↑, ductilité ↓, E inchangé." }
+    ]
+  },
+  "acier-composition": {
+    0: [
+      { q: "On augmente la teneur en carbone d'un acier. <b>Cochez la ou les réponses exactes</b> :", source: "mise en situation",
+        o: ["Sa résistance augmente", "Sa ductilité augmente", "Il devient plus difficile à souder", "Son module E augmente", "Il devient plus fragile"], r: [0, 2, 4],
+        oe: ["Exact.", "Piège : elle diminue.", "Exact.", "Piège : E ne dépend presque pas du carbone.", "Exact."],
+        e: "Carbone : résistance ↑, ductilité ↓, soudabilité ↓, E inchangé." }
+    ],
+    3: [
+      { q: "On remplace un W310×60 par un W310×79. <b>Cochez la ou les réponses exactes</b> :", source: "mise en situation",
+        o: ["Le nouveau profilé pèse 79 kg par mètre", "Il fait environ 790 mm de haut", "Il est de la même série de hauteur nominale", "Ses ailes ou son âme sont plus épaisses", "Il est fait d'un acier de nuance plus résistante"], r: [0, 2, 3],
+        oe: ["Exact.", "Piège : 79 est la masse linéaire.", "Exact (310).", "Exact.", "Piège : la désignation ne donne pas la nuance."],
+        e: "W hauteur nominale × masse linéaire." }
+    ]
+  },
+  "acier-proprietes": {
+    0: [
+      { q: "Une poutre d'acier de 18 m est posée à −10 °C ; l'été, elle atteint +30 °C. De combien s'allonge-t-elle ? (α = 11,7 × 10⁻⁶ /°C)", source: "mise en situation", fixe: true,
+        o: ["≈ 4,2 mm", "≈ 8,4 mm", "≈ 17,3 mm", "aucune de ces réponses"], r: 1,
+        oe: ["Piège : ΔT = 30 − 10 = 20 ; le bon écart est 30 − (−10) = 40 °C.", "Exact : 11,7 × 10⁻⁶ × 18 000 × 40.", "Piège : α de l'aluminium (24 × 10⁻⁶).", "Il y a une bonne réponse."],
+        e: "ΔL = α L ΔT ; attention au signe des températures." },
+      { q: "Une poutre d'acier de 25 m s'allonge de 9 mm à cause de la température. Quel changement de température ? (α = 11,7 × 10⁻⁶ /°C)", source: "mise en situation", fixe: true,
+        o: ["≈ +15 °C", "≈ −31 °C", "≈ +31 °C", "aucune de ces réponses"], r: 2,
+        oe: ["Piège : α de l'aluminium.", "Piège : elle s'allonge, donc elle se réchauffe.", "Exact : 9 / (11,7 × 10⁻⁶ × 25 000).", "Il y a une bonne réponse."],
+        e: "ΔT = ΔL / (α L)." },
+      { q: "Un pont d'acier de 300 m subit de −35 °C à +35 °C dans l'année. Quel mouvement total les joints doivent-ils permettre ? (α = 11,7 × 10⁻⁶ /°C)", source: "mise en situation", fixe: true,
+        o: ["≈ 25 mm", "≈ 123 mm", "≈ 246 mm", "aucune de ces réponses"], r: 2,
+        oe: ["Piège : facteur 10.", "Piège : ΔT = 35 °C au lieu de 70 °C.", "Exact : 11,7 × 10⁻⁶ × 300 000 × 70.", "Il y a une bonne réponse."],
+        e: "Sans joint, ce mouvement empêché créerait de grands efforts." },
+      { q: "La masse volumique de l'acier. <b>Cochez la ou les réponses exactes</b> :", source: "mise en situation",
+        o: ["Elle vaut environ 3 fois celle de l'aluminium", "Elle vaut environ 3 fois celle du béton", "Elle vaut environ 10 fois celle du béton", "Elle est d'environ 7850 kg/m³", "Elle est d'environ 2700 kg/m³"], r: [0, 1, 3],
+        oe: ["Exact (7850 / 2700).", "Exact (7850 / 2400 ≈ 3,3).", "Piège : facteur 3 seulement.", "Exact.", "Piège : c'est l'aluminium."],
+        e: "Acier 7850 · béton ≈ 2400 · aluminium 2700 kg/m³." }
+    ],
+    1: [
+      { q: "Un acier a Fy = 350 MPa et E = 200 000 MPa. On le tire jusqu'à ε = 1 % (sur le plateau), puis on décharge. <b>Cochez la ou les réponses exactes</b> :", source: "mise en situation",
+        o: ["εy = Fy / E = 0,175 %", "Il reste une déformation permanente d'environ 0,825 %", "Il reste une déformation permanente de 1 %", "La droite de déchargement a la même pente E", "L'écrouissage a forcément commencé à ε = 1 %"], r: [0, 1, 3],
+        oe: ["Exact.", "Exact : 1 − 0,175 (le retour élastique est récupéré).", "Piège : on oublie le retour élastique.", "Exact.", "Piège : le plateau va jusqu'à 10 à 15 fois εy (≈ 1,75 à 2,6 %) ; on y est encore."],
+        e: "Déchargement parallèle à E : déformation permanente = ε − σ/E." },
+      { q: "Conception et ductilité. <b>Cochez la ou les réponses exactes</b> :", source: "mise en situation",
+        o: ["On conçoit avec Fy, car au-delà les déformations deviennent permanentes", "On conçoit avec Fu, car c'est la vraie capacité de la pièce", "Un acier à Fu très élevé est en général moins ductile qu'un acier doux", "En zone sismique, on préfère un acier ductile, qui absorbe de l'énergie et avertit", "Un acier à haute résistance a un plateau plastique plus long"], r: [0, 2, 3],
+        oe: ["Exact.", "Piège : Fu sert à l'ultime, pas au comportement en service.", "Exact.", "Exact.", "Piège : il n'a souvent pas de plateau (Fy à 0,2 %)."],
+        e: "La ductilité est la propriété la plus fondamentale de l'acier." }
+    ],
+    2: [
+      { q: "Dans une charpente hyperstatique en acier ductile, un premier élément atteint Fy. Pourquoi peut-elle encore porter plus ?", source: "mise en situation",
+        o: ["L'élément plastifié garde sa charge et les autres éléments reprennent le surplus ", "L'élément plastifié s'écrouit aussitôt, ce qui augmente sa limite élastique et sa rigidité", "La structure devient plus rigide une fois qu'un élément a plastifié", "L'élément plastifié se décharge entièrement sur ses voisins, qui sont encore élastiques"], r: 0,
+        oe: ["Exact (exemple 2.1).", "Piège : sur le plateau, pas d'écrouissage, et E ne change pas.", "Faux : moins rigide.", "Piège : il garde sa charge (Fy × section), il ne se décharge pas."],
+        e: "La ductilité permet la redistribution des efforts." }
+    ],
+    3: [
+      { q: "Un pendule Charpy de 6 kg lâché de 1,2 m remonte à 0,9 m après avoir cassé l'éprouvette. Énergie absorbée ?", source: "mise en situation", fixe: true,
+        o: ["≈ 17,7 J", "≈ 53,0 J", "≈ 70,6 J", "aucune de ces réponses"], r: 0,
+        oe: ["Exact : 6 × 9,81 × (1,2 − 0,9).", "Piège : c'est l'énergie qui reste (hauteur finale), pas celle absorbée.", "Piège : c'est l'énergie de départ.", "Il y a une bonne réponse."],
+        e: "E = m g (h₀ − h)." },
+      { q: "Résilience et température de transition. <b>Cochez la ou les réponses exactes</b> :", source: "mise en situation",
+        o: ["Plus le pendule remonte haut, plus l'acier est fragile", "Plus le pendule remonte haut, plus l'acier est résilient", "Sous la température de transition, la rupture est considérée comme fragile", "L'essai Charpy caractérise la résistance à la fatigue", "Pour un pont nordique, on exige une énergie Charpy minimale à basse température"], r: [0, 2, 4],
+        oe: ["Exact : moins d'énergie absorbée.", "Piège : inversé.", "Exact.", "Piège : Charpy = chocs (résilience).", "Exact."],
+        e: "Charpy = résilience ; on n'utilise pas une nuance sous sa température de transition." }
+    ],
+    4: [
+      { q: "La dureté de l'acier. <b>Cochez la ou les réponses exactes</b> :", source: "mise en situation",
+        o: ["L'essai Vickers utilise une pyramide de diamant", "L'essai Brinell utilise une bille d'acier trempé", "L'essai Charpy mesure la dureté par la hauteur de remontée du pendule", "On mesure la dureté par l'empreinte laissée dans le métal", "L'essai Rockwell mesure l'énergie absorbée au choc"], r: [0, 1, 3],
+        oe: ["Exact.", "Exact.", "Piège : Charpy = résilience.", "Exact.", "Piège : Rockwell est un essai de dureté (pénétration)."],
+        e: "Dureté : Brinell, Vickers, Rockwell (B ou C)." }
+    ],
+    5: [
+      { q: "Un détail est chargé entre σmax = 180 MPa et σmin = −60 MPa. Selon les définitions du cours… <b>cochez la ou les réponses exactes</b> :", source: "mise en situation",
+        o: ["L'amplitude S = σa = 240 MPa", "L'amplitude S = 120 MPa", "Le rapport R = σmin / σmax ≈ −0,33", "Le rapport R ≈ −3", "Ce chargement est cyclique, donc la fatigue est à vérifier même sous Fy"], r: [0, 2, 4],
+        oe: ["Exact : 180 − (−60).", "Piège : la moitié ; le cours définit σa = σmax − σmin.", "Exact.", "Piège : rapport inversé.", "Exact."],
+        e: "σa = σmax − σmin ; R = σmin / σmax." },
+      { q: "La fatigue de l'acier. <b>Cochez la ou les réponses exactes</b> :", source: "mise en situation",
+        o: ["La poutre de roulement d'un pont roulant y est plus exposée qu'une poutre de toit", "Les essais demandent des machines très rigides et robustes", "Les résultats d'essais sont peu dispersés, un seul essai suffit", "Les soudures sont des points faibles, à cause des concentrations de contraintes", "Sous la limite d'endurance, la rupture survient seulement après un très grand nombre de cycles"], r: [0, 1, 3],
+        oe: ["Exact : nombreux cycles chargés.", "Exact.", "Piège : très dispersés, il faut beaucoup d'essais.", "Exact.", "Piège : sous la limite d'endurance, pas de rupture du tout."],
+        e: "Fatigue : cycles, courbe S–N, limite d'endurance, résultats dispersés." }
+    ]
+  },
+  "aluminium-fabrication": {
+    0: [
+      { q: "Une passerelle en bord de mer doit être posée d'un seul morceau par une petite grue. <b>Cochez les atouts de l'aluminium qui jouent ici</b> :", source: "mise en situation",
+        o: ["Sa résistance à la corrosion", "Son bon rapport résistance/poids", "Son module d'élasticité plus élevé que celui de l'acier", "Sa dilatation thermique plus faible que celle de l'acier", "Sa grande rigidité, qui limite la flèche"], r: [0, 1],
+        oe: ["Exact.", "Exact.", "Piège : 70 GPa, 3 fois moins.", "Piège : 2 fois plus.", "Piège : E faible = plus de flèche, à vérifier."],
+        e: "Léger et résistant à la corrosion, mais peu rigide." }
+    ],
+    1: [
+      { q: "La production de l'aluminium. <b>Cochez la ou les réponses exactes</b> :", source: "mise en situation",
+        o: ["Le procédé Bayer tire l'alumine de la bauxite", "Le procédé Hall-Héroult est une électrolyse qui consomme beaucoup d'électricité", "Le procédé Hall-Héroult tire l'alumine de la bauxite", "Le procédé Bayer est une électrolyse", "Il n'y a qu'une étape de production du métal (l'acier en a deux)"], r: [0, 1, 4],
+        oe: ["Exact.", "Exact : d'où les alumineries près de l'hydroélectricité.", "Piège : inversé.", "Piège : Bayer = soude + chaleur.", "Exact."],
+        e: "Bauxite → Bayer → alumine → Hall-Héroult → aluminium." }
+    ],
+    2: [
+      { q: "On veut un profilé de fenêtre à section creuse et complexe, sur de grandes longueurs. Quel procédé ?", source: "mise en situation",
+        o: ["L'extrusion d'une billette chaude dans une matrice", "Le laminage à froid de la tôle, suivi d'un pliage", "Le moulage au sable, puis un usinage de la section", "Le forgeage de la billette entre deux matrices"], r: 0,
+        oe: ["Exact.", "Piège : donne des formes simples, pas des sections creuses complexes.", "Piège : pour des pièces de forme, pas des profilés longs.", "Non."],
+        e: "Extrusion : billette 350 à 600 °C → profilé de section constante." }
+    ]
+  },
+  "aluminium-alliages": {
+    1: [
+      { q: "Alliages et états. <b>Cochez la ou les réponses exactes</b> :", source: "mise en situation",
+        o: ["Une tôle 5xxx se durcit par écrouissage (état H)", "Une tôle 5xxx se durcit par traitement thermique (T6)", "Le 6061-T6 a été mis en solution, trempé puis vieilli artificiellement", "L'état O est le plus résistant, car il a été recuit", "Les séries 2xxx, 6xxx et 7xxx sont traitables thermiquement"], r: [0, 2, 4],
+        oe: ["Exact.", "Piège : les 5xxx ne sont pas traitables.", "Exact.", "Piège : recuit = le plus mou.", "Exact."],
+        e: "F fabriqué · O recuit · H écroui · W en solution · T traité." }
+    ],
+    2: [
+      { q: "Associe chaque usage à l'alliage le plus logique.", source: "mise en situation", a: [
+        ["Poutre structurale extrudée", "6061 (compromis résistance-extrudabilité)"], ["Garde-corps à profil complexe, facile à extruder", "6063"], ["Pièce décorative brillante", "6463 (lustre)"]],
+        x: ["1100 (aluminium presque pur)"],
+        e: "Structure : série 6xxx." }
+    ],
+    3: [
+      { q: "Une poutre d'acier fléchit de 12 mm. Même section, même charge, mais en aluminium : quelle flèche ?", source: "mise en situation", fixe: true,
+        o: ["≈ 4 mm", "≈ 12 mm", "≈ 34 mm", "aucune de ces réponses"], r: 2,
+        oe: ["Piège : divisé au lieu de multiplié.", "Piège : la flèche dépend de E.", "Exact : × 2,85 (200 / 70).", "Il y a une bonne réponse."],
+        e: "δ alu ≈ 2,85 δ acier à même section." },
+      { q: "Pour qu'une poutre d'aluminium ait la même flèche que la poutre d'acier d'origine, quelle modification est la plus efficace ?", source: "mise en situation",
+        o: ["Multiplier la hauteur par environ 1,4", "Multiplier la largeur par environ 1,4", "Multiplier la hauteur par environ 2,85", "Choisir un alliage 7xxx, plus résistant"], r: 0,
+        oe: ["Exact : I ∝ h³ et 1,4³ ≈ 2,85.", "Piège : il faudrait la largeur × 2,85 (I ∝ b).", "Piège : trop ; la hauteur compte au cube.", "Piège : résistance ≠ rigidité ; E ≈ 70 GPa pour tous les alliages."],
+        e: "Augmenter la hauteur est bien plus efficace." },
+      { q: "Une poutre d'aluminium de 6 m subit une hausse de 50 °C. De combien s'allonge-t-elle ? (α = 24 × 10⁻⁶ /°C)", source: "mise en situation", fixe: true,
+        o: ["≈ 3,5 mm", "≈ 7,2 mm", "≈ 14,4 mm", "aucune de ces réponses"], r: 1,
+        oe: ["Piège : α de l'acier.", "Exact : 24 × 10⁻⁶ × 6000 × 50.", "Piège : α doublé une seconde fois.", "Il y a une bonne réponse."],
+        e: "L'aluminium se dilate environ 2 fois plus que l'acier." }
+    ],
+    4: [
+      { q: "Soudage du 6061-T6. <b>Cochez la ou les réponses exactes</b> :", source: "mise en situation",
+        o: ["La zone affectée thermiquement est large parce que l'aluminium conduit bien la chaleur", "La zone affectée thermiquement est petite parce que l'aluminium fond à basse température", "La limite élastique chute fortement près de la soudure", "L'écrouissage est perdu dès environ 350 °C", "Le friction-malaxage fait fondre le métal sans apport"], r: [0, 2, 3],
+        oe: ["Exact.", "Piège : inversé.", "Exact (≈ 240 → 105 MPa).", "Exact.", "Piège : sans apport, mais aussi sans fusion."],
+        e: "D'où une résistance réduite à prévoir près des soudures." }
+    ],
+    5: [
+      { q: "Un revêtement d'aluminium extérieur est fixé avec des vis en acier ordinaire, sous la pluie. Quel risque ?", source: "mise en situation",
+        o: ["Une corrosion galvanique : l'aluminium se corrode au contact du métal plus noble et de l'eau", "Une corrosion galvanique : l'acier se corrode à la place de l'aluminium, qui est protégé", "Aucun, car la couche d'oxyde de l'aluminium le protège de tout contact", "Une corrosion par piqûres de l'acier, causée par l'oxyde d'aluminium"], r: 0,
+        oe: ["Exact : isoler les métaux ou choisir des fixations compatibles.", "Piège : inversé ; l'aluminium est l'anode.", "Piège : la couche passive ne suffit pas contre le couple galvanique.", "Non."],
+        e: "Risques : piqûres et corrosion galvanique ; anodisation ≈ 100 µm." }
+    ]
+  }
+}];
 
 /* Quiz diagnostique — une question par notion, posée au début du sujet avant d'étudier.
    Format : { q, o: [options], r: index de la bonne, e: explication, p: [pièges] }
@@ -1336,25 +1738,25 @@ Object.assign(DIAG_DATA, {
   "acier-fabrication": {
     0: { q: "Parmi les matériaux de construction usuels, lequel offre la plus grande résistance pour une section donnée ?", o: ["Le béton à haute performance", "L'acier", "L'aluminium", "Le bois lamellé-collé"], r: 1, e: "Les notes le disent : quel que soit l'effort, l'acier offre la plus grande résistance pour une section donnée.", p: ["Le BHP est très fort en compression, mais faible en traction.", null, "L'aluminium est léger, mais moins résistant et 3 fois moins rigide.", "Le BLC est très performant pour son poids, pas pour sa section."] },
     1: { q: "Dans quel ordre fabrique-t-on l'acier ?", o: ["Affinage → haut-fourneau → coulée → laminage", "Minerai → haut-fourneau → affinage → coulée → laminage", "Minerai → électrolyse → coulée → laminage", "Minerai → coulée → haut-fourneau → laminage"], r: 1, e: "On produit d'abord la fonte au haut-fourneau, puis on l'affine avant de la couler et de la laminer.", p: ["L'affinage traite la fonte : il vient après le haut-fourneau.", null, "L'électrolyse, c'est l'aluminium.", "On ne coule l'acier qu'une fois affiné."] },
-    2: { q: "Le haut-fourneau transforme le minerai de fer en…", o: ["acier prêt à laminer", "fonte contenant 3 à 5 % de carbone", "fer pur à 100 %", "alumine"], r: 1, e: "Il réduit le minerai, mais le coke laisse 3 à 5 % de carbone : la fonte de première fusion, encore à affiner.", p: ["Il faut encore l'affinage pour retirer carbone et impuretés.", null, "Il reste du carbone et des impuretés (S, P).", "L'alumine vient de la bauxite (aluminium)."] },
-    3: { q: "Pour passer de la fonte à l'acier, il faut surtout…", o: ["ajouter du carbone", "retirer du carbone et des impuretés avec de l'oxygène", "ajouter du coke", "refroidir lentement la fonte"], r: 1, e: "L'affinage est une oxydation : on combine carbone et impuretés avec de l'oxygène.", p: ["C'est l'inverse : la fonte en a déjà trop.", null, "Le coke sert à réduire le minerai au haut-fourneau, pas à affiner.", "Le refroidissement ne retire pas le carbone."] },
+    2: { q: "Le haut-fourneau transforme le minerai de fer en…", o: ["acier", "fonte", "fer pur", "alumine"], r: 1, e: "Il réduit le minerai, mais le coke laisse 3 à 5 % de carbone : la fonte de première fusion, encore à affiner.", p: ["Il faut encore l'affinage pour retirer carbone et impuretés.", null, "Il reste du carbone et des impuretés (S, P).", "L'alumine vient de la bauxite (aluminium)."] },
+    3: { q: "Pour passer de la fonte à l'acier, il faut surtout…", o: ["ajouter du carbone", "retirer du carbone", "ajouter du coke", "refroidir lentement la fonte"], r: 1, e: "L'affinage est une oxydation : on combine carbone et impuretés avec de l'oxygène.", p: ["C'est l'inverse : la fonte en a déjà trop.", null, "Le coke sert à réduire le minerai au haut-fourneau, pas à affiner.", "Le refroidissement ne retire pas le carbone."] },
     4: { q: "Aujourd'hui, la plupart de l'acier est coulé…", o: ["en lingots", "en coulée continue", "dans des moules en sable", "directement en profilés finis"], r: 1, e: "La coulée continue est le procédé privilégié : aciers plus homogènes, toujours calmés, produits semi-finis.", p: ["Les lingots sont devenus minoritaires (moins uniformes).", null, "Le moulage au sable sert à la fonderie (fonte, aluminium).", "On obtient des produits semi-finis, laminés ensuite."] },
-    5: { q: "Une tôle d'acier est laminée à froid plusieurs fois. Sa résistance…", o: ["augmente, et sa ductilité aussi", "augmente, mais sa ductilité diminue", "diminue", "ne change pas"], r: 1, e: "L'écrouissage durcit l'acier mais le rend moins ductile ; à l'extrême, il fissure : il faut un recuit.", p: ["Résistance et ductilité vont en sens inverse dans l'écrouissage.", null, "Le laminage à froid durcit, il n'affaiblit pas.", "C'est le laminage à chaud qui maintient les propriétés (recristallisation)."] }
+    5: { q: "Une tôle d'acier est laminée à froid plusieurs fois. Sa résistance…", o: ["augmente, et sa ductilité aussi", "augmente, mais sa ductilité diminue", "diminue, et sa ductilité augmente", "ne change pas, ni sa ductilité"], r: 1, e: "L'écrouissage durcit l'acier mais le rend moins ductile ; à l'extrême, il fissure : il faut un recuit.", p: ["Résistance et ductilité vont en sens inverse dans l'écrouissage.", null, "Le laminage à froid durcit, il n'affaiblit pas.", "C'est le laminage à chaud qui maintient les propriétés (recristallisation)."] }
   },
   "acier-composition": {
-    0: { q: "On ajoute du carbone à un acier. Que se passe-t-il ?", o: ["Il devient plus ductile", "Il devient plus résistant mais moins ductile", "Il devient plus résilient", "Rien sous 2 %"], r: 1, e: "Le carbone augmente résistance et dureté, mais diminue ductilité et résilience.", p: ["C'est l'inverse : le carbone fragilise.", null, "C'est le manganèse qui augmente la résilience.", "Même 0,05 à 0,26 % change beaucoup les propriétés."] },
-    1: { q: "Quel élément ajoute-t-on pour rendre un acier patinable (résistant à la corrosion atmosphérique) ?", o: ["Du soufre", "Du chrome (avec cuivre et nickel)", "Du carbone", "Du silicium"], r: 1, e: "Chrome, cuivre et nickel : la pellicule d'oxyde formée scelle l'acier.", p: ["Le soufre est une impureté.", null, "Le carbone ne protège pas de la corrosion.", "Le silicium est un désoxydant."] },
+    0: { q: "On ajoute du carbone à un acier. Que se passe-t-il ?", o: ["Il devient plus ductile mais moins résistant", "Il devient plus résistant mais moins ductile", "Il devient plus résistant et plus ductile", "Rien ne change sous 2 % de carbone"], r: 1, e: "Le carbone augmente résistance et dureté, mais diminue ductilité et résilience.", p: ["C'est l'inverse : le carbone fragilise.", null, "Avec le carbone, résistance et ductilité vont en sens inverse.", "Même 0,05 à 0,26 % change beaucoup les propriétés."] },
+    1: { q: "Quel élément ajoute-t-on pour rendre un acier patinable (résistant à la corrosion atmosphérique) ?", o: ["Du soufre", "Du chrome", "Du carbone", "Du silicium"], r: 1, e: "Chrome, cuivre et nickel : la pellicule d'oxyde formée scelle l'acier.", p: ["Le soufre est une impureté.", null, "Le carbone ne protège pas de la corrosion.", "Le silicium est un désoxydant."] },
     2: { q: "À quelle famille appartiennent la plupart des aciers de construction modernes ?", o: ["Aciers au carbone", "Aciers faiblement alliés", "Aciers alliés (inox, à outils)", "Fontes"], r: 1, e: "Faiblement alliés : HSLA, patinables, trempés et revenus.", p: ["Les aciers au carbone ne sont presque plus utilisés en construction.", null, "Les aciers alliés n'ont pas d'application structurale.", "Les fontes ne se laminent pas."] },
     3: { q: "Dans « W310×39 », que représente 39 ?", o: ["La largeur des ailes en mm", "La masse en kg par mètre", "La limite élastique en MPa", "L'épaisseur de l'âme en dixièmes de mm"], r: 1, e: "W + hauteur nominale (mm) × masse linéaire (kg/m).", p: ["La largeur n'apparaît pas dans la désignation d'un W.", null, "Fy vient de la nuance (ex. 350W), pas du profilé.", "Aucune épaisseur dans la désignation d'un W."] },
     4: { q: "Quelle nuance d'acier est la plus utilisée au Canada pour les bâtiments ?", o: ["300W", "350W", "350AT", "700Q"], r: 1, e: "350W pour les bâtiments ; 350AT pour les ponts ; 300W était la norme avant 1997.", p: ["C'était avant 1997.", null, "350AT est celle des ponts (patinable, résilience améliorée).", "700Q (trempé et revenu) sert à des charpentes légères très résistantes."] }
   },
   "acier-proprietes": {
     0: { q: "Quel est le module d'élasticité de l'acier ?", o: ["25 GPa", "70 GPa", "200 GPa", "2000 GPa"], r: 2, e: "E = 200 GPa (≈ 3 fois l'aluminium, ≈ 8 fois le béton).", p: ["C'est l'ordre de grandeur du béton.", "C'est l'aluminium.", null, "Dix fois trop."] },
-    1: { q: "Que se passe-t-il quand on décharge un acier après l'avoir tiré au-delà de Fy ?", o: ["Il reprend exactement sa longueur initiale", "Il garde une déformation permanente ; le retour est parallèle à la pente élastique", "Il casse", "Il revient selon la même courbe qu'au chargement"], r: 1, e: "Au-delà de Fy, il reste une déformation plastique ; le déchargement suit une droite de pente E.", p: ["Ce n'est vrai que sous Fy (domaine élastique).", null, "La rupture n'arrive qu'après Fu et la striction.", "Le retour est une droite parallèle à E, pas la courbe."] },
-    2: { q: "Trois barres d'acier de longueurs différentes portent ensemble une poutre rigide. Quand la première atteint Fy, la structure…", o: ["s'effondre aussitôt", "peut encore porter plus : les autres barres reprennent la charge", "ne peut plus se déformer", "devient fragile"], r: 1, e: "Adaptation plastique : grâce à la ductilité, la charge se redistribue (1800 → 2100 kN dans l'exemple 2.1).", p: ["La barre plastifiée continue de porter Fy pendant que les autres prennent le surplus.", null, "Au contraire, elle se déforme davantage.", "La ductilité est justement ce qui permet la redistribution."] },
-    3: { q: "À basse température, un acier ordinaire risque…", o: ["de devenir plus ductile", "de casser de façon fragile sous un choc", "de fluer", "de perdre sa rigidité E"], r: 1, e: "Sous la température de transition, l'énergie Charpy chute : rupture fragile, soudaine, sans déformation.", p: ["C'est l'inverse.", null, "Le fluage de l'acier concerne les hautes températures (> 250 °C).", "E change peu ; c'est la résilience qui chute."] },
+    1: { q: "Que se passe-t-il quand on décharge un acier après l'avoir tiré au-delà de Fy ?", o: ["Il reprend exactement sa longueur initiale", "Il garde une déformation permanente", "Il casse au déchargement", "Il revient selon la même courbe qu'au chargement"], r: 1, e: "Au-delà de Fy, il reste une déformation plastique ; le déchargement suit une droite de pente E.", p: ["Ce n'est vrai que sous Fy (domaine élastique).", null, "La rupture n'arrive qu'après Fu et la striction.", "Le retour est une droite parallèle à E, pas la courbe."] },
+    2: { q: "Trois barres d'acier de longueurs différentes portent ensemble une poutre rigide. Quand la première atteint Fy, la structure…", o: ["s'effondre aussitôt", "peut encore porter plus", "ne peut plus se déformer", "devient fragile"], r: 1, e: "Adaptation plastique : grâce à la ductilité, la charge se redistribue (1800 → 2100 kN dans l'exemple 2.1).", p: ["La barre plastifiée continue de porter Fy pendant que les autres prennent le surplus.", null, "Au contraire, elle se déforme davantage.", "La ductilité est justement ce qui permet la redistribution."] },
+    3: { q: "À basse température, un acier ordinaire risque…", o: ["de devenir plus ductile", "de casser de façon fragile", "de fluer davantage", "de perdre sa rigidité E"], r: 1, e: "Sous la température de transition, l'énergie Charpy chute : rupture fragile, soudaine, sans déformation.", p: ["C'est l'inverse.", null, "Le fluage de l'acier concerne les hautes températures (> 250 °C).", "E change peu ; c'est la résilience qui chute."] },
     4: { q: "Un essai de dureté Brinell permet d'estimer…", o: ["la limite élastique Fy", "la résistance à la traction Fu", "la température de transition", "le coefficient de Poisson"], r: 1, e: "Corrélation empirique avec Fu (aciers au carbone et faiblement alliés), mais pas avec Fy.", p: ["C'est justement ce qu'il ne donne pas.", null, "C'est l'essai Charpy.", "Le Poisson se mesure en traction avec des jauges."] },
-    5: { q: "Une pièce d'acier peut-elle casser sous une contrainte inférieure à sa limite élastique ?", o: ["Non, jamais", "Oui, si la charge est répétée de nombreuses fois (fatigue)", "Seulement si elle est en aluminium", "Seulement en compression"], r: 1, e: "Rupture par fatigue : chargement cyclique, σ < Fy, fissure qui se forme, se propage puis rompt.", p: ["La fatigue le permet.", null, "L'acier aussi est concerné (ponts, ponts roulants).", "La fissure progresse surtout en traction."] },
+    5: { q: "Une pièce d'acier peut-elle casser sous une contrainte inférieure à sa limite élastique ?", o: ["Non, jamais sous Fy", "Oui, sous une charge répétée", "Seulement si elle est en aluminium", "Oui, sous une charge permanente"], r: 1, e: "Rupture par fatigue : chargement cyclique, σ < Fy, fissure qui se forme, se propage puis rompt.", p: ["La fatigue le permet.", null, "L'acier aussi est concerné (ponts, ponts roulants).", "Une charge permanente sous Fy ne fait pas rompre l'acier : il faut des cycles."] },
     6: { q: "Une charpente métallique date de 1850. Le matériau le plus probable ?", o: ["Acier 350W", "Fonte", "Aluminium", "Acier A7"], r: 1, e: "Avant 1860 : fonte (non soudable) ; 1860-1900 : fer forgé ; 1900-1950 : acier doux A7/A9.", p: ["Aciers modernes : après 1950.", null, "L'aluminium était alors un métal précieux.", "A7/A9 : 1900 à 1950."] }
   },
   "aluminium-fabrication": {
@@ -1363,32 +1765,33 @@ Object.assign(DIAG_DATA, {
     2: { q: "Comment obtient-on un profilé d'aluminium de forme complexe (cadre de fenêtre, mur-rideau) ?", o: ["Par laminage", "Par extrusion", "Par coulée continue", "Par forgeage"], r: 1, e: "Extrusion : billette chauffée poussée à travers une matrice.", p: ["Le laminage donne des tôles et plaques.", null, "La coulée continue donne des produits semi-finis simples.", "Le forgeage donne des pièces massives, pas de longs profilés creux."] }
   },
   "aluminium-alliages": {
-    0: { q: "Dans le code d'alliage 6061, que désigne le premier chiffre (6) ?", o: ["La résistance en centaines de MPa", "L'élément d'alliage principal (série Mg + Si)", "L'état de traitement thermique", "Le pourcentage de magnésium"], r: 1, e: "1er chiffre = élément principal (série 6xxx : magnésium + silicium).", p: ["Le code ne donne pas la résistance.", null, "L'état est le suffixe (O, H, T…).", "Ce n'est pas un pourcentage."] },
+    0: { q: "Dans le code d'alliage 6061, que désigne le premier chiffre (6) ?", o: ["La résistance en centaines de MPa", "L'élément d'alliage principal", "L'état de traitement thermique", "Le pourcentage de magnésium"], r: 1, e: "1er chiffre = élément principal (série 6xxx : magnésium + silicium).", p: ["Le code ne donne pas la résistance.", null, "L'état est le suffixe (O, H, T…).", "Ce n'est pas un pourcentage."] },
     1: { q: "Que veut dire le suffixe -O d'un alliage d'aluminium ?", o: ["Oxydé", "Recuit (« mou »)", "Original, tel que fabriqué", "Ouvré à froid"], r: 1, e: "O = recuit ; F = tel que fabriqué ; H = écroui ; T = traité thermiquement.", p: ["Le suffixe n'indique pas l'oxydation.", null, "Tel que fabriqué, c'est F.", "Écroui, c'est H."] },
     2: { q: "Quelle série d'alliages choisit-on d'abord pour une structure en aluminium extrudé ?", o: ["2xxx", "5xxx", "6xxx", "7xxx"], r: 2, e: "6xxx : résistance, corrosion et soudabilité ; 6061 en tête.", p: ["Surtout aérospatiale ; corrosion moyenne.", "Plutôt maritime ; non traitable thermiquement.", null, "Aéronautique ; corrosion moyenne."] },
     3: { q: "À section égale, une poutre d'aluminium fléchit, par rapport à une poutre d'acier…", o: ["moins", "autant", "environ 3 fois plus", "environ 10 fois plus"], r: 2, e: "E alu ≈ 70 GPa = E acier / 2,85 : flèche ≈ 2,85 fois plus grande.", p: ["Il est moins rigide.", "La rigidité E diffère.", null, "Trop : E n'est que 3 fois plus faible."] },
-    4: { q: "On soude une pièce de 6061-T6. Que devient la résistance près de la soudure ?", o: ["Elle augmente", "Elle baisse beaucoup (Fy 240 → 105 MPa)", "Elle ne change pas", "Elle devient nulle"], r: 1, e: "La chaleur (> 350 °C) annule le traitement ; la grande conductivité élargit la ZAT.", p: ["Le soudage ne durcit pas l'aluminium.", null, "Seul l'état recuit (ex. 5083-O) ne perd rien.", "Elle baisse, mais il en reste."] },
-    5: { q: "Pourquoi l'aluminium résiste-t-il naturellement bien à la corrosion ?", o: ["Il ne réagit pas avec l'oxygène", "Une mince couche d'oxyde (5 à 10 nm) le rend passif", "Il est toujours peint en usine", "Il contient du chrome"], r: 1, e: "Couche d'oxyde naturelle, invisible, dure et insoluble. L'anodisation l'épaissit (≈ 100 µm).", p: ["Il réagit justement : c'est l'oxyde formé qui protège.", null, "Il n'a pas besoin de peinture dans bien des cas.", "C'est le cas des aciers patinables ou inox."] }
+    4: { q: "On soude une pièce de 6061-T6. Que devient la résistance près de la soudure ?", o: ["Elle augmente un peu", "Elle baisse beaucoup", "Elle ne change pas", "Elle devient nulle"], r: 1, e: "La chaleur (> 350 °C) annule le traitement ; la grande conductivité élargit la ZAT.", p: ["Le soudage ne durcit pas l'aluminium.", null, "Seul l'état recuit (ex. 5083-O) ne perd rien.", "Elle baisse, mais il en reste."] },
+    5: { q: "Pourquoi l'aluminium résiste-t-il naturellement bien à la corrosion ?", o: ["Il ne réagit pas avec l'oxygène", "Une couche d'oxyde le rend passif", "Il est toujours peint en usine", "Il contient du chrome"], r: 1, e: "Couche d'oxyde naturelle, invisible, dure et insoluble. L'anodisation l'épaissit (≈ 100 µm).", p: ["Il réagit justement : c'est l'oxyde formé qui protège.", null, "Il n'a pas besoin de peinture dans bien des cas.", "C'est le cas des aciers patinables ou inox."] }
   },
   "bois-construction": {
     0: { q: "Quel matériau a supplanté le bois au 19e siècle (1800-1900) ?", o: ["Le béton", "L'acier", "La brique", "L'aluminium"], r: 1, e: "L'acier entre 1800 et 1900 ; le béton s'impose ensuite de 1900 à 2000.", p: ["Le béton, c'est 1900-2000.", null, "Pas mentionné comme tel.", "Encore un métal précieux à l'époque."] },
     1: { q: "Depuis quand observe-t-on un regain d'intérêt pour la construction en bois ?", o: ["Depuis la Deuxième Guerre mondiale", "Depuis les années 70", "Depuis 2015", "Depuis le Moyen Âge"], r: 1, e: "Depuis les années 70 : environnement, pouvoirs publics, énergie, technologie, normalisation.", p: ["Après-guerre, c'est le béton qui domine.", null, "Le mouvement est bien plus ancien.", "Le bois a ensuite été supplanté."] },
-    2: { q: "Quel produit permet de construire des tours de 13 à 18 étages en bois ?", o: ["L'ossature légère", "Le CLT (bois lamellé-croisé)", "Le bois rond", "Le contreplaqué"], r: 1, e: "Les panneaux CLT : Origine (13 étages), Vancouver (18 étages).", p: ["L'ossature légère sert aux petits bâtiments.", null, "Le bois rond est peu utilisé.", "Le contreplaqué est un panneau de revêtement."] },
+    2: { q: "Quel produit permet de construire des tours de 13 à 18 étages en bois ?", o: ["L'ossature légère", "Le CLT", "Le bois rond", "Le contreplaqué"], r: 1, e: "Les panneaux CLT : Origine (13 étages), Vancouver (18 étages).", p: ["L'ossature légère sert aux petits bâtiments.", null, "Le bois rond est peu utilisé.", "Le contreplaqué est un panneau de revêtement."] },
     3: { q: "Que signifie BLC ?", o: ["Bois léger composite", "Bois lamellé-collé", "Bloc de lamelles croisées", "Bois laminé à chaud"], r: 1, e: "Bois lamellé-collé, depuis les années 60 (grandes portées). Le lamellé-croisé, c'est le CLT.", p: ["Ce n'est pas un sigle du cours.", null, "Lamelles croisées : CLT.", "Le laminage à chaud concerne les métaux."] }
   },
   "bois-proprietes": {
     0: { q: "Quel est le principal constituant de la paroi cellulaire du bois ?", o: ["La lignine", "La cellulose", "L'eau", "La résine"], r: 1, e: "Cellulose 40 à 50 % ; hémicellulose et lignine 20 à 30 % chacune.", p: ["20 à 30 % seulement.", null, "L'eau n'est pas un constituant de la paroi sèche.", "Non mentionnée comme constituant principal."] },
-    1: { q: "Pourquoi le balsa est-il si léger ?", o: ["Sa matière ligneuse est moins dense", "Il est très poreux (≈ 93 % de vides)", "Il contient de l'air entraîné", "Il est toujours sec"], r: 1, e: "La matière ligneuse a ≈ 1530 kg/m³ pour toutes les essences ; c'est la porosité qui change.", p: ["ρc ≈ 1530 kg/m³ quelle que soit l'essence.", null, "L'air entraîné, c'est le béton.", "L'humidité n'explique pas l'écart."] },
+    1: { q: "Pourquoi le balsa est-il si léger ?", o: ["Sa matière ligneuse est moins dense", "Il est très poreux", "Il contient de l'air entraîné", "Il est toujours sec"], r: 1, e: "La matière ligneuse a ≈ 1530 kg/m³ pour toutes les essences ; c'est la porosité qui change.", p: ["ρc ≈ 1530 kg/m³ quelle que soit l'essence.", null, "L'air entraîné, c'est le béton.", "L'humidité n'explique pas l'écart."] },
     2: { q: "Le bois sèche de 60 % à 35 % d'humidité. Que fait son volume ?", o: ["Il diminue beaucoup", "Il ne change presque pas", "Il augmente", "Il diminue seulement dans le sens du fil"], r: 1, e: "Au-dessus du PSF (≈ 30 %), seule l'eau libre part : pas de changement de volume.", p: ["Le retrait commence sous le PSF.", null, "Le bois ne gonfle pas en séchant.", "Et sous le PSF, c'est surtout en travers du fil."] },
-    3: { q: "Pourquoi une planche se déforme-t-elle (tuile) en séchant ?", o: ["Parce que le retrait est le même partout", "Parce que le retrait est différent selon la direction (tangentiel > radial)", "Parce qu'elle perd sa lignine", "Parce que le retrait longitudinal est le plus grand"], r: 1, e: "Retrait anisotrope : les deux faces ne se rétractent pas pareil.", p: ["Un retrait uniforme ne déformerait pas la pièce.", null, "La lignine ne part pas au séchage.", "Le retrait longitudinal est presque nul."] },
+    3: { q: "Pourquoi une planche se déforme-t-elle (tuile) en séchant ?", o: ["Parce que le retrait est le même partout", "Parce que le retrait varie selon la direction", "Parce qu'elle perd sa lignine", "Parce que le retrait longitudinal est le plus grand"], r: 1, e: "Retrait anisotrope : les deux faces ne se rétractent pas pareil.", p: ["Un retrait uniforme ne déformerait pas la pièce.", null, "La lignine ne part pas au séchage.", "Le retrait longitudinal est presque nul."] },
     4: { q: "Une poutre en bois est chargée en compression perpendiculairement au fil. Par rapport à une charge parallèle au fil, elle résiste…", o: ["mieux", "autant", "beaucoup moins", "pareil en traction, mieux en compression"], r: 2, e: "Le bois est orthotrope : résistance maximale parallèle au fil, minimale perpendiculaire (Hankinson pour les angles intermédiaires).", p: ["C'est l'inverse.", "Le bois n'est pas isotrope.", null, "En compression aussi, ⊥ < ∥."] },
-    5: { q: "Un bois de structure passe de 12 % à 20 % d'humidité. Sa rigidité E_L…", o: ["augmente", "diminue d'environ 12 %", "ne change pas", "double"], r: 1, e: "Guitard : E_L × [1 − 0,015 × 8] = 0,88 E_L,12.", p: ["L'eau assouplit le bois.", null, "Elle varie avec l'humidité.", "Beaucoup trop."] }
+    5: { q: "Un bois de structure passe de 12 % à 20 % d'humidité. Sa rigidité E_L…", o: ["augmente d'environ 12 %", "diminue d'environ 12 %", "ne change pas", "diminue d'environ 24 %"], r: 1, e: "Guitard : E_L × [1 − 0,015 × 8] = 0,88 E_L,12.", p: ["L'eau assouplit le bois.", null, "Elle varie avec l'humidité.", "Beaucoup trop."] },
+    6: { q: "En traction perpendiculaire au fil, le bois sans défauts…", o: ["est ductile et très résistant", "est fragile et très faible", "est ductile et très faible", "est fragile et très résistant"], r: 1, e: "Traction : élastique et fragile ; perpendiculaire au fil, c'est la résistance la plus faible du bois (pièces cintrées).", p: ["La ductilité, c'est en compression.", null, "La ductilité, c'est en compression.", "Fragile, oui, mais c'est sa résistance la plus faible."] }
   },
   "bois-pathologie": {
     0: { q: "Laquelle n'est <b>pas</b> une cause de pathologie du bois citée au cours ?", o: ["Les défauts du bois", "Les erreurs de conception", "La carbonatation", "Le manque d'entretien"], r: 2, e: "Carbonatation : béton. Causes du bois : défauts, erreurs de conception/dimensionnement, eau, biologique, manque d'entretien.", p: ["Elle est citée (nœuds, fentes, pente du fil).", "Elle est citée.", null, "Il est cité."] },
-    1: { q: "Un bois posé trop humide dans un assemblage boulonné risque surtout…", o: ["de gonfler et de se bloquer", "de se rétracter en séchant : jeu et fentes", "de rouiller", "de perdre sa lignine"], r: 1, e: "Il sèche en place sous le PSF : retrait, jeu d'assemblage, fentes près des boulons.", p: ["Il sèche, donc il se rétracte.", null, "Le bois ne rouille pas (les boulons, oui).", "Non."] },
-    2: { q: "Un bois bleui par un champignon est-il forcément affaibli ?", o: ["Oui, toujours", "Non : certains champignons ne font que le bleuir", "Seulement s'il est sec", "Seulement en hiver"], r: 1, e: "Il y a les champignons qui dégradent (mérule, lenzite) et ceux qui ne provoquent que le bleuissement.", p: ["Pas tous les champignons sont lignivores destructeurs.", null, "Non lié.", "Non lié."] },
-    3: { q: "Un traitement curatif sert à…", o: ["empêcher une attaque future", "éliminer des champignons ou larves déjà installés", "protéger le bois de l'eau", "ignifuger le bois"], r: 1, e: "Curatif = détruire ce qui est déjà là (ex. injection). Préventif = rendre le bois impropre aux prédateurs.", p: ["C'est préventif.", null, "C'est la protection constructive.", "Non abordé ainsi au cours."] },
+    1: { q: "Un bois posé trop humide dans un assemblage boulonné risque surtout…", o: ["de gonfler et de se bloquer", "de se rétracter en séchant", "de rouiller", "de perdre sa lignine"], r: 1, e: "Il sèche en place sous le PSF : retrait, jeu d'assemblage, fentes près des boulons.", p: ["Il sèche, donc il se rétracte.", null, "Le bois ne rouille pas (les boulons, oui).", "Non."] },
+    2: { q: "Un bois bleui par un champignon est-il forcément affaibli ?", o: ["Oui, toujours", "Non, pas forcément", "Seulement s'il est sec", "Seulement en hiver"], r: 1, e: "Il y a les champignons qui dégradent (mérule, lenzite) et ceux qui ne provoquent que le bleuissement.", p: ["Pas tous les champignons sont lignivores destructeurs.", null, "Non lié.", "Non lié."] },
+    3: { q: "Un traitement curatif sert à…", o: ["empêcher une attaque future", "éliminer une attaque déjà en place", "protéger le bois de l'eau", "ignifuger le bois"], r: 1, e: "Curatif = détruire ce qui est déjà là (ex. injection). Préventif = rendre le bois impropre aux prédateurs.", p: ["C'est préventif.", null, "C'est la protection constructive.", "Non abordé ainsi au cours."] },
     4: { q: "Une grosse poutre en bois exposée au feu…", o: ["se dilate et pousse sur ses appuis", "se protège en partie par sa couche de charbon", "conduit la chaleur jusqu'au cœur en quelques minutes", "ne brûle pas"], r: 1, e: "Faible conductivité, dilatation négligeable, charbon + humidité = temporisateur.", p: ["Ses dilatations sont négligeables.", null, "Sa conductivité est faible.", "Elle brûle (gaz combustibles)."] }
   }
 });
@@ -1445,7 +1848,7 @@ const EXAMEN_DATA = {
       { t: "1. Bref historique / introduction", cible: [["bois-construction", 0], ["bois-construction", 1]] },
       { t: "2. Les systèmes constructifs modernes en bois", cible: [["bois-construction", 2]] },
       { t: "3. Les produits dérivés du bois", cible: [["bois-construction", 3]] },
-      { t: "4. Propriétés physiques et mécaniques", cible: [["bois-proprietes", 0], ["bois-proprietes", 1], ["bois-proprietes", 2], ["bois-proprietes", 3], ["bois-proprietes", 4], ["bois-proprietes", 5]] },
+      { t: "4. Propriétés physiques et mécaniques", cible: [["bois-proprietes", 0], ["bois-proprietes", 1], ["bois-proprietes", 2], ["bois-proprietes", 3], ["bois-proprietes", 4], ["bois-proprietes", 5], ["bois-proprietes", 6]] },
       { t: "5. La pathologie du bois", cible: [["bois-pathologie", 0], ["bois-pathologie", 1], ["bois-pathologie", 2], ["bois-pathologie", 3], ["bois-pathologie", 4]] }
     ]},
     { titre: "Le développement durable (3 vidéos)", items: [
@@ -1506,6 +1909,59 @@ function el(tag, attrs = {}, html) {
   for (const k in attrs) e.setAttribute(k, attrs[k]);
   if (html != null) e.innerHTML = html;
   return e;
+}
+/* ---------- formules lisibles (v23) ----------
+   formule("C = ((1 − {ρ_0}/{ρ_c})) × 100 %") → HTML : vraies fractions, indices, exposants, police mathématique.
+   Syntaxe : {haut}/{bas} fraction · x_c ou x_{c,∥} indice · x^2 ou x^{…} exposant · (( … )) et [[ … ]] grandes parenthèses / crochets
+   Une lettre seule (latine ou grecque) est en italique (variable) ; les mots (sin, cos) et les indices restent droits.
+   maths(html) : remplace chaque {{ … }} d'un texte par la formule mise en forme (texte, encadrés, tableaux, fiche). */
+function formule(src, droit) {
+  let i = 0;
+  const esc = c => c === "<" ? "&lt;" : c === ">" ? "&gt;" : c === "&" ? "&amp;" : c;
+  const lettre = c => /[A-Za-zÀ-ÖØ-öø-ÿΑ-Ωα-ωϕϑ]/.test(c), grec = c => /[Α-Ωα-ωϕϑ]/.test(c);
+  function groupe(fin) {                       // lit jusqu'à fin (ou la fin de la chaîne)
+    let out = "";
+    while (i < src.length) {
+      if (fin && src.startsWith(fin, i)) { i += fin.length; return out; }
+      out += atome();
+    }
+    if (fin) throw new Error("formule : « " + fin + " » manquant dans " + src);
+    return out;
+  }
+  function bloc() {                            // {…}, ou un seul caractère / une lettre
+    if (src[i] === "{") { i++; return groupe("}"); }
+    const c = src[i++]; return c === undefined ? "" : (lettre(c) && grec(c) ? "<i>" + c + "</i>" : esc(c));
+  }
+  function atome() {
+    const c = src[i];
+    if (c === "{") {                           // {a}/{b} ou simple groupe
+      i++; const a = groupe("}");
+      if (src[i] === "/" && src[i + 1] === "{") { i += 2; const b = groupe("}"); return `<span class="fr"><span>${a}</span><span>${b}</span></span>`; }
+      return a;
+    }
+    if (c === "_" || c === "^") { i++; const sauve = droit; droit = true; const b = bloc(); droit = sauve; return c === "_" ? `<sub>${b}</sub>` : `<sup>${b}</sup>`; }
+    if (src.startsWith("((", i)) { i += 2; return `<span class="bp">(</span>${groupe("))")}<span class="bp">)</span>`; }
+    if (src.startsWith("[[", i)) { i += 2; return `<span class="bp">[</span>${groupe("]]")}<span class="bp">]</span>`; }
+    if (lettre(c)) {
+      let m = ""; while (i < src.length && lettre(src[i])) m += src[i++];
+      if (m.length === 1 && (!droit || grec(m))) return `<i>${m}</i>`;
+      return m;
+    }
+    if ("=+−×·≈≤≥<>".includes(c) && !droit) { i++; return `<span class="op">${esc(c)}</span>`; }
+    i++; return esc(c);
+  }
+  return groupe(null);
+}
+function maths(html) {
+  if (html == null) return html; html = String(html);
+  let out = "", i = 0, a;
+  while ((a = html.indexOf("{{", i)) >= 0) {
+    let j = a + 2, d = 0;
+    for (; j < html.length; j++) { if (html[j] === "{") d++; else if (html[j] === "}") { if (d === 0 && html[j + 1] === "}") break; d--; } }
+    if (j >= html.length) break;
+    out += html.slice(i, a) + `<span class="fx">${formule(html.slice(a + 2, j).trim())}</span>`; i = j + 2;
+  }
+  return out + html.slice(i);
 }
 function seeded(seed) { return () => (seed = (seed * 16807) % 2147483647) / 2147483647; }
 function niceTicks(min, max, n = 5) {
@@ -4837,10 +5293,11 @@ MODULES.push({
     }},
     texte: [
       "L'acier est un matériau de construction versatile et très répandu : une multitude d'alliages répondent à de nombreux besoins, et les traitements thermiques ajoutent encore des choix. De tous les matériaux usuels, c'est lui qui offre la plus grande résistance pour une section donnée, quel que soit l'effort. Gros avantage : la préfabrication en usine.",
-      "Les métaux ferreux (fers, fontes, aciers) font environ 90 % de la production mondiale de métaux ; les non ferreux (aluminium, titane, cuivre, nickel, magnésium) environ 10 %. En 2019, il s'est produit environ 1,87 milliard de tonnes d'acier.",
+      "Les métaux ferreux (fers, fontes, aciers) font environ 90 % de la production mondiale de métaux ; les non ferreux (aluminium, titane, cuivre, nickel, magnésium) environ 10 %. En 2019, il s'est produit environ 1,87 milliard de tonnes d'acier. Repère du quiz : en tonnes, on produit environ <strong>2,3 fois plus de ciment que d'acier</strong> chaque année.",
       "Repères historiques : premiers outils tirés de météorites (vers 2000 av. J.-C.) ; fer extrait du minerai dans des fours au charbon, plein d'impuretés ; au 14e siècle, on sait fondre et couler le fer (peu malléable) ; au milieu du 19e siècle, le procédé Bessemer (souffler de l'air dans le fer en fusion) retire les impuretés et le carbone : c'est l'acier. Ouvrages du cours : Iron Bridge (Angleterre, 1778, arc de 30,6 m), pont de Brooklyn (1883, suspendu, 487 m), tour Eiffel (1889), pont de Québec (1903-1917, 549 m, 67 546 t), pont Pierre-Laporte (1966-1970, 667 m)."
     ],
-    cle: { label: "À retenir", html: "Ferreux ≈ 90 % des métaux produits · acier = la plus grande résistance pour une section donnée · préfabrication en usine · alliages + traitements thermiques = une immense variété de produits" },
+    tableau: {"titre": "L'acier en construction : atouts et limites", "entetes": ["Atouts", "Limites"], "lignes": [["une immense variété d'<strong>alliages</strong> aux propriétés différentes (et des traitements thermiques)", "fabrication <strong>polluante</strong> et énergivore (haut-fourneau, CO₂)"], ["<strong>préfabrication en usine</strong> : profilés et pièces prêts, moins de temps sur le chantier", "<strong>souder au chantier</strong> est délicat (qualité, météo, contrôle) : on soude en usine et on boulonne sur place"], ["<strong>ductilité</strong> des aciers doux : grandes déformations avant la rupture", "corrosion à protéger ; perte de résistance au feu"], ["la plus grande résistance pour une section donnée", "masse volumique élevée (7850 kg/m³)"]], "note": "Les limites (pollution, soudage au chantier, corrosion, feu) sont regroupées ici pour répondre au genre de question du quiz du prof ; elles reprennent des notions des autres sujets sur l'acier."},
+    cle: { label: "À retenir", html: "Ferreux ≈ 90 % des métaux produits · ciment ≈ <strong>2,3 ×</strong> l'acier (en tonnes par an) · acier = la plus grande résistance pour une section donnée · préfabrication en usine · alliages + traitements thermiques = une immense variété de produits" },
     graphique: {
       titre: "Portée principale des ponts d'acier du cours", source: "cours",
       x: { label: "", min: 0, max: 1 }, y: { label: "Portée (m)", min: 0, max: 700 },
@@ -4997,11 +5454,11 @@ MODULES.push({
     }},
     texte: [
       "L'acier liquide est coulé soit en lingots individuels, soit en coulée continue. Les lingots sont aujourd'hui moins populaires : le refroidissement n'est pas uniforme, ce qui donne porosités, ségrégation chimique, impuretés et vides (retassure) ; ils doivent ensuite être relaminés en produits semi-finis.",
-      "En coulée continue, l'acier passe d'un panier répartiteur dans un moule en cuivre refroidi à l'eau, forme une peau rigide et sort en brame qu'on coupe à longueur : billettes, blooms, brames, ébauches de poutre. Ces aciers sont plus homogènes, ont moins d'imperfections et sont <strong>toujours calmés</strong>. C'est le procédé privilégié.",
+      "En coulée continue, l'acier passe d'un panier répartiteur dans un moule en cuivre refroidi à l'eau, forme une peau rigide et sort en brame qu'on coupe à longueur : billettes, blooms, brames, ébauches de poutre. Ces aciers sont plus homogènes, ont moins d'imperfections et sont <strong>toujours calmés</strong>. C'est le procédé privilégié. Les <strong>produits semi-finis</strong> sont les <strong>blooms, billettes, brames, ronds et feuillards</strong> (selon le prof) ; profilés, tôles et barres d'armature sont des produits finis.",
       "Désoxydation : un acier prêt à couler contient encore trop d'oxygène ; on ajoute du <strong>silicium ou de l'aluminium</strong> (au moins 0,1 % de silicium pour un acier entièrement calmé). Selon le degré de désoxydation, il y a 4 classes d'acier coulé en lingots (tableau). La plupart des aciers de construction sont calmés ou semi-calmés."
     ],
     tableau: {"titre": "Les 4 classes d'acier coulé en lingots", "entetes": ["Classe", "Désoxydation", "Résultat"], "lignes": [["Effervescent", "aucun désoxydant", "beaucoup de soufflures, peau à bas carbone, cœur impur"], ["Bloqué", "un bouchon limite l'effervescence", "intermédiaire"], ["Semi-calmé", "un peu de ferrosilicium", "courant en construction"], ["Calmé", "complète (Si ≥ 0,1 %)", "composition homogène, mais une retassure à couper en haut du lingot · la coulée continue est toujours calmée"]]},
-    cle: { label: "À retenir", html: "Lingot : moins uniforme (porosité, ségrégation, retassure) · <strong>coulée continue</strong> : plus homogène, <strong>toujours calmée</strong>, produits semi-finis (billette, bloom, brame) · 4 classes de lingots : effervescent, bloqué, semi-calmé, calmé" },
+    cle: { label: "À retenir", html: "Lingot : moins uniforme (porosité, ségrégation, retassure) · <strong>coulée continue</strong> : plus homogène, <strong>toujours calmée</strong>, produits semi-finis (selon le prof : <strong>blooms, billettes, brames, ronds et feuillards</strong>) · 4 classes de lingots : effervescent, bloqué, semi-calmé, calmé" },
     widget: box => triWidget(box, {
       titre: "Lingot ou coulée continue ?", consigne: "Classe chaque énoncé.",
       cats: ["Lingot", "Coulée continue", "Les deux"],
@@ -5330,7 +5787,8 @@ MODULES.push({
       "Trois phases : élastique (droite de pente E = 200 GPa, jusqu'à εy = Fy/E) ; plastique, avec un plateau où la déformation augmente sans hausse de contrainte (jusqu'à 10 à 15 fois εy pour les aciers doux) puis l'écrouissage ; rupture, qui commence à Fu avec la striction. La baisse de σ après Fu est « mathématique » : on divise par l'aire initiale. Au déchargement depuis la zone plastique, on revient parallèlement à E et il reste une déformation permanente.",
       "Les aciers à haute résistance n'ont pas de plateau : on prend Fy à 0,2 % de déformation résiduelle (droite de pente E partant de 0,2 %) ou à 0,5 % d'allongement. L'allongement se mesure entre repères de 200 ou 50 mm ; les normes canadiennes exigent au moins 15 %. Les valeurs nominales correspondent à 5 % de probabilité d'avoir moins. En cisaillement : limite ≈ Fy/√3 = 0,58 Fy, rupture ≈ 0,58 Fu (les notes inversent Fy et Fu dans cette phrase). En conception, on parle de comportement en service (sous Fy) et de résistance à l'ultime. ε se mesure avec une jauge électrique : ε = (ΔR/R) / F."
     ],
-    cle: { label: "À retenir", html: "Résistance : <strong>Fy</strong> et <strong>Fu</strong> · ductilité : <strong>εr</strong> (≥ 15 %) · phases : élastique → plateau plastique → écrouissage → striction et rupture ductile · sans plateau : Fy à <strong>0,2 %</strong> de décalage" },
+    tableau: {"titre": "Ce qu'il faut savoir lire sur la courbe σ–ε", "entetes": ["Situation", "Ce qui se passe"], "lignes": [["σ dépasse <strong>Fy</strong> (acier doux)", "on est sur le <strong>plateau plastique</strong> : si on retire la charge, il reste une <strong>déformation permanente</strong> ; l'écrouissage ne vient qu'après le plateau (pas obligatoirement déjà commencé)"], ["On décharge depuis la zone plastique", "la droite de retour a la <strong>même pente E</strong> que la charge initiale : la rigidité ne change pas"], ["Conception", "on calcule avec <strong>Fy</strong> (comportement en service), pas avec la contrainte de rupture Fu"], ["Acier à Fu très élevé (haute résistance)", "pas de plateau, allongement plus faible : <strong>moins ductile, plus fragile</strong> qu'un acier doux"]], "note": "Regroupe des notions de cette notion et des nuances, sous la forme des questions du quiz du prof."},
+    cle: { label: "À retenir", html: "Résistance : <strong>Fy</strong> et <strong>Fu</strong> · on conçoit avec <strong>Fy</strong> · déchargement : <strong>même pente E</strong> · plus Fu est élevé, moins l'acier est ductile · ductilité : <strong>εr</strong> (≥ 15 %) · phases : élastique → plateau plastique → écrouissage → striction et rupture ductile · sans plateau : Fy à <strong>0,2 %</strong> de décalage" },
     graphique: {
       titre: "Courbe σ–ε d'un acier de construction", source: "modele",
       x: { label: "Déformation ε (%)", min: 0, max: 30 }, y: { label: "σ (MPa)", min: 0, max: 800 },
@@ -5471,9 +5929,9 @@ MODULES.push({
     texte: [
       "La rupture par fatigue est la rupture d'une pièce sous chargement cyclique à une contrainte inférieure à la limite élastique. Elle concerne les ponts routiers, les ponts roulants des bâtiments industriels et les structures souples ballottées par le vent. Mécanisme en 3 phases : formation d'une microfissure (à un défaut de surface, un point de contact ou, rarement, une imperfection interne), propagation, puis fracture.",
       "On caractérise la fatigue par l'amplitude des contraintes S = σa = σmax − σmin (traction positive) et le nombre de cycles N avant la rupture : la courbe S–N. Pour chaque détail, il existe une limite d'endurance : sous cette amplitude, pas de rupture même après un nombre infini de cycles. Rapport des contraintes : R = σmin / σmax.",
-      "Facteurs qui réduisent la résistance à la fatigue : corrosion, contraintes résiduelles, discontinuités géométriques, soudures (imperfections et concentrations de contraintes), excentricités dans les assemblages, taux de chargement, usure par contact et glissement. Les résultats sont très dispersés : il faut beaucoup d'essais et une analyse statistique. Message de conclusion des diapos : la résistance à la fatigue est plus faible que la limite élastique, attention en conception !"
+      "Facteurs qui réduisent la résistance à la fatigue : corrosion, contraintes résiduelles, discontinuités géométriques, soudures (imperfections et concentrations de contraintes), excentricités dans les assemblages, taux de chargement, usure par contact et glissement. Les résultats sont très dispersés : il faut beaucoup d'essais et une analyse statistique. Au laboratoire, ces essais demandent des <strong>machines très rigides et robustes</strong> (des millions de cycles), la fissuration progresse de façon <strong>irrégulière</strong> et les résultats se reportent sur une courbe <strong>S–N</strong>. Message de conclusion des diapos : la résistance à la fatigue est plus faible que la limite élastique, attention en conception !"
     ],
-    cle: { label: "À retenir", html: "Fatigue = rupture sous charge <strong>cyclique</strong>, à σ < Fy · 3 phases : formation, propagation, fracture · <span class=\"formula\">σa = σmax − σmin</span> · <span class=\"formula\">R = σmin / σmax</span> · courbe <strong>S–N</strong> et <strong>limite d'endurance</strong>" },
+    cle: { label: "À retenir", html: "Fatigue = rupture sous charge <strong>cyclique</strong>, à σ < Fy · 3 phases : formation, propagation, fracture · <span class=\"formula\">σa = σmax − σmin</span> · <span class=\"formula\">R = σmin / σmax</span> · courbe <strong>S–N</strong> et <strong>limite d'endurance</strong> · essais : machines rigides et robustes, résultats <strong>dispersés</strong>" },
     graphique: {
       titre: "Courbe S–N et chargement cyclique", source: "modele",
       x: { label: "Nombre de cycles N", min: 1e4, max: 1e8, log: true, ticks: [1e4, 1e5, 1e6, 1e7, 1e8], tickFmt: v => "10" + "⁴⁵⁶⁷⁸"[Math.round(Math.log10(v)) - 4] }, y: { label: "Amplitude S = σa (MPa)", min: 0, max: 300 },
@@ -5906,11 +6364,11 @@ MODULES.push({
     }},
     texte: [
       "Les produits dérivés du bois, ou <strong>produits d'ingénierie</strong>, sont des produits recomposés : on découpe le bois en planches, placages, lamelles ou copeaux, on les trie et on les colle (tableau).",
-      "Ils réduisent les défauts du bois naturel (on disperse ou on enlève nœuds et fentes), donnent de plus grandes dimensions et des propriétés plus constantes : c'est l'origine « technologique » de la variabilité, vue dans les propriétés.",
+      "Ils réduisent les défauts du bois naturel (on disperse ou on enlève nœuds et fentes), donnent de plus grandes dimensions et des propriétés plus constantes : c'est l'origine « technologique » de la variabilité, vue dans les propriétés. Exemple : la <strong>poutrelle en I</strong> place le bois loin de l'axe (semelles) et relie les semelles par une âme mince : grande rigidité en flexion et bon rapport résistance/masse, comparée à une solive de bois scié.",
       "Les sigles et leurs développements sont ceux des diapos ; la description de la structure de chaque produit (placages, lamelles, copeaux) est une précision ajoutée pour faciliter la mémorisation, d'après les images des diapos (sources Cecobois)."
     ],
-    tableau: {"titre": "Les produits d'ingénierie", "entetes": ["Produit", "Nom complet", "Fait de", "Catégorie"], "lignes": [["<strong>Contreplaqué</strong>", "—", "placages croisés", "panneau"], ["<strong>OSB</strong>", "<em>Oriented Strand Board</em>", "lamelles orientées", "panneau"], ["<strong>BLC</strong>", "bois lamellé-collé (depuis les années 60)", "lamelles collées", "structure : grandes portées"], ["<strong>LVL</strong>", "<em>Laminated Veneer Lumber</em>", "placages collés dans le même sens", "structure"], ["<strong>PSL</strong>", "<em>Parallel Strand Lumber</em>", "longues lamelles parallèles", "structure"], ["<strong>LSL</strong>", "<em>Laminated Strand Lumber</em>", "longues lamelles", "structure"], ["<strong>CLT</strong>", "<em>Cross Laminated Timber</em> (lamellé-croisé)", "couches croisées", "structure : multiétage"], ["Poutrelles", "en I", "—", "composant"], ["Fermettes légères", "treillis de toit", "—", "composant"]]},
-    cle: { label: "Produits d'ingénierie", html: "Panneaux : <strong>contreplaqué</strong>, <strong>OSB</strong> · structure : <strong>BLC</strong> (lamellé-collé, années 60), <strong>LVL</strong>, <strong>PSL</strong>, <strong>LSL</strong>, <strong>CLT</strong> (lamellé-croisé) · composants : <strong>poutrelles</strong>, <strong>fermettes légères</strong>" }
+    tableau: {"titre": "Les produits d'ingénierie", "entetes": ["Produit", "Nom complet", "Fait de", "Catégorie"], "lignes": [["<strong>Contreplaqué</strong>", "—", "placages croisés", "panneau"], ["<strong>OSB</strong>", "<em>Oriented Strand Board</em>", "lamelles orientées", "panneau"], ["<strong>BLC</strong>", "bois lamellé-collé (depuis les années 60)", "lamelles collées", "structure : grandes portées"], ["<strong>LVL</strong>", "<em>Laminated Veneer Lumber</em>", "placages collés dans le même sens", "structure"], ["<strong>PSL</strong>", "<em>Parallel Strand Lumber</em>", "longues lamelles parallèles", "structure"], ["<strong>LSL</strong>", "<em>Laminated Strand Lumber</em>", "longues lamelles", "structure"], ["<strong>CLT</strong>", "<em>Cross Laminated Timber</em> (lamellé-croisé)", "couches croisées", "structure : multiétage"], ["Poutrelles", "en I : semelles en bois scié ou LVL, âme en OSB ou contreplaqué", "—", "composant : <strong>grande inertie (rigidité en flexion)</strong> pour peu de matière, <strong>bon rapport résistance/masse</strong>, stables et droites, grandes portées ; plus chères que le bois scié"], ["Fermettes légères", "treillis de toit", "—", "composant"]]},
+    cle: { label: "Produits d'ingénierie", html: "Panneaux : <strong>contreplaqué</strong>, <strong>OSB</strong> · structure : <strong>BLC</strong> (lamellé-collé, années 60), <strong>LVL</strong>, <strong>PSL</strong>, <strong>LSL</strong>, <strong>CLT</strong> (lamellé-croisé) · composants : <strong>poutrelles</strong> (en I : grande inertie, bon rapport résistance/masse), <strong>fermettes légères</strong>" }
   }
   ]
 });
@@ -5947,9 +6405,11 @@ MODULES.push({
     texte: [
       "Le bois de construction vient du tronc. C'est un matériau multi-échelles : un ensemble de cellules porteuses (fibres) alignées surtout dans l'axe du tronc. Chaque année, l'arbre forme un cerne : du bois de printemps (grosses cellules à parois minces) puis du bois d'été (cellules à parois épaisses, plus dense).",
       "La paroi cellulaire contient 40 à 50 % de cellulose, 20 à 30 % d'hémicellulose et 20 à 30 % de lignine, dans des proportions qui varient selon la couche de la paroi (Panshin et al., 1970). Les trois axes naturels de croissance définissent les directions du bois : longitudinal L (le fil, l'axe du tronc), radial R (du cœur vers l'écorce) et tangentiel T (tangent aux cernes).",
-      "Sur la coupe transversale, la microstructure varie beaucoup d'une essence à l'autre (exemples des diapos : sapin, un résineux, et hêtre, un feuillu). C'est cette structure cellulaire qui explique la porosité, l'hygroscopie et le comportement orthotrope vus dans les notions suivantes."
+      "Sur la coupe transversale, la microstructure varie beaucoup d'une essence à l'autre (exemples des diapos : sapin, un résineux, et hêtre, un feuillu). C'est cette structure cellulaire qui explique la porosité, l'hygroscopie et le comportement orthotrope vus dans les notions suivantes.",
+      "La paroi n'est pas uniforme : elle est faite de couches (tableau). La <strong>lamelle moyenne composée</strong> (lamelle moyenne + paroi primaire) colle les cellules entre elles : c'est là que la lignine est la <strong>plus concentrée</strong>. La couche <strong>S2</strong> de la paroi secondaire est la plus épaisse et la plus riche en cellulose ; ses microfibrilles presque alignées avec le fil donnent au bois sa rigidité dans l'axe L. Le <strong>lumen</strong> est le vide au centre de la cellule (là où loge l'eau libre)."
     ],
-    cle: { label: "À retenir", html: "Matériau naturel, <strong>multi-échelles</strong>, fait de cellules porteuses · paroi : cellulose 40–50 %, hémicellulose 20–30 %, lignine 20–30 % · cernes : bois de printemps / bois d'été · axes <strong>L, R, T</strong>" }
+    tableau: {"titre": "Les couches de la paroi cellulaire (de l'extérieur vers le centre)", "entetes": ["Couche", "Ce qui la distingue", "À retenir pour le quiz"], "lignes": [["<strong>Lamelle moyenne composée</strong> (lamelle moyenne + paroi primaire)", "ciment entre les cellules, mince", "<strong>teneur en lignine maximale</strong>"], ["Paroi secondaire <strong>S1</strong>", "mince ; microfibrilles très inclinées", "—"], ["Paroi secondaire <strong>S2</strong>", "<strong>la plus épaisse</strong> (la majeure partie de la paroi) ; microfibrilles presque parallèles au fil", "le plus de cellulose ; gouverne la rigidité et la résistance en L"], ["Paroi secondaire <strong>S3</strong>", "mince, côté lumen", "—"], ["<strong>Lumen</strong>", "le vide au centre de la cellule", "pas de paroi : c'est un pore (eau libre)"]], "note": "Précision ajoutée d'après les ouvrages d'anatomie du bois, pour répondre au genre de question du quiz du prof ; vérifie la terminologie dans tes notes de cours."},
+    cle: { label: "À retenir", html: "Matériau naturel, <strong>multi-échelles</strong>, fait de cellules porteuses · paroi : cellulose 40–50 %, hémicellulose 20–30 %, lignine 20–30 % · cernes : bois de printemps / bois d'été · axes <strong>L, R, T</strong> · lignine la plus concentrée dans la <strong>lamelle moyenne composée</strong> · <strong>S2</strong> = couche la plus épaisse" }
   },
   {
     titre: "Masse volumique et porosité",
@@ -5966,11 +6426,25 @@ MODULES.push({
       D.text(ctx, "C = (1 − ρ₀ / 1530) × 100 %", w / 2, h - 8, { align: "center", size: 12, color: C.ink, weight: 500 });
     }},
     texte: [
-      "La masse volumique est le critère le plus important pour caractériser physiquement le bois. Elle varie selon l'essence et la teneur en eau. La matière ligneuse elle-même a une masse volumique ρc ≈ 1530 kg/m³, quelle que soit l'essence ; c'est la porosité qui fait la différence. Masse volumique anhydre : ρ₀ = M₀ / V₀ ; à l'état humide : ρw = Mw / Vw.",
-      "Le volume des pores vaut C = (1 − ρ₀ / ρc) × 100 %. Exemples (Natterer et al., 2001) : balsa ρ₀ = 100 kg/m³, C = 93 % ; épicéa 400 kg/m³, 73 % ; hêtre 650 kg/m³, 57 % ; amourette 1300 kg/m³ (les diapos indiquent 13 %, mais le calcul donne 15 %). Des procédés de densification compriment le bois pour en réduire la porosité.",
-      "En exprimant Mw et Vw en fonction de l'état anhydre : ρw = ρ₀ (1 + w/100) / (1 + βv w/100), où βv est le coefficient de gonflement volumique et w la teneur en eau en %. La masse augmente avec l'eau, mais le volume aussi (tant qu'on est sous le point de saturation des fibres)."
+      "La masse volumique est le critère le plus important pour caractériser physiquement le bois. Elle varie selon l'essence et la teneur en eau. La matière ligneuse elle-même a une masse volumique {{ρ_c ≈ 1530}} kg/m³ (environ 1500), quelle que soit l'essence, feuillu ou résineux ; c'est la porosité qui fait la différence. Masse volumique anhydre : {{ρ_0 = M_0 / V_0}} ; à l'état humide : {{ρ_w = M_w / V_w}}.",
+      "Le volume des pores vaut {{C = (1 − ρ_0 / ρ_c) × 100 %}}. Exemples (Natterer et al., 2001) : balsa {{ρ_0 = 100}} kg/m³, {{C = 93 %}} ; épicéa 400 kg/m³, 73 % ; hêtre 650 kg/m³, 57 % ; amourette 1300 kg/m³ (les diapos indiquent 13 %, mais le calcul donne 15 %). Des procédés de densification compriment le bois pour en réduire la porosité.",
+      "En exprimant {{M_w}} et {{V_w}} en fonction de l'état anhydre : {{ρ_w = ρ_0 (1 + w/100) / (1 + β_v w/100)}}, où {{β_v}} est le coefficient de gonflement volumique et {{w}} la teneur en eau en %. La masse augmente avec l'eau, mais le volume aussi (tant qu'on est sous le point de saturation des fibres)."
     ],
-    cle: { label: "Formules", html: "<span class=\"formula\">ρ₀ = M₀ / V₀</span> · <span class=\"formula\">C = (1 − ρ₀ / ρc) × 100 %</span> avec <strong>ρc ≈ 1530 kg/m³</strong><br><span class=\"formula\">ρw = ρ₀ (1 + w/100) / (1 + βv w/100)</span>" },
+    cle: { label: "Formules", html: "{{ρ_0 = M_0 / V_0}} · {{C = (1 − ρ_0 / ρ_c) × 100 %}} avec <strong>{{ρ_c ≈ 1530}} kg/m³</strong><br>{{ρ_w = ρ_0 (1 + w/100) / (1 + β_v w/100)}}" },
+    formules: [
+      { nom: "Masse volumique anhydre", f: "ρ_0 = {M_0}/{V_0}", lire: "rho zéro égale M zéro sur V zéro",
+        mots: "la masse du bois <strong>complètement sec</strong> divisée par son volume sec. (À l'état humide, même idée avec l'indice w : {{ρ_w = M_w / V_w}}.)",
+        symboles: [["ρ_0", "masse volumique anhydre (bois sec, w = 0 %)", "kg/m³"], ["M_0", "masse du bois anhydre", "kg"], ["V_0", "volume du bois anhydre", "m³"]],
+        exemple: { donnees: "Une pièce d'épicéa sèche pèse {{M_0 = 4,8}} kg pour {{V_0 = 0,012}} m³.", etapes: ["{{ρ_0 = {4,8}/{0,012}}}"], resultat: "{{ρ_0 = 400}} kg/m³ : la valeur de l'épicéa dans les diapos." } },
+      { nom: "Volume des pores (porosité)", f: "C = ((1 − {ρ_0}/{ρ_c})) × 100 %", lire: "C égale 1 moins rho zéro sur rho c, fois 100 pour cent",
+        mots: "la fraction {{ρ_0 / ρ_c}} est la part du volume occupée par la matière ligneuse ; le reste, ce sont les vides.",
+        symboles: [["C", "volume des pores (porosité)", "%"], ["ρ_0", "masse volumique anhydre de l'essence", "kg/m³"], ["ρ_c", "masse volumique de la matière ligneuse (la paroi seule) : <strong>≈ 1530</strong>, la même pour toutes les essences", "kg/m³"]],
+        exemple: { donnees: "Hêtre : {{ρ_0 = 650}} kg/m³.", etapes: ["{{{650}/{1530} = 0,425}} : 42,5 % du volume est de la matière", "{{C = (1 − 0,425) × 100 %}}"], resultat: "{{C ≈ 57,5 %}} de vides (les diapos arrondissent à 57 %)." } },
+      { nom: "Masse volumique à l'état humide", f: "ρ_w = ρ_0 · {1 + {w}/{100}}/{1 + β_v · {w}/{100}}", lire: "rho w égale rho zéro fois 1 plus w sur 100, sur 1 plus bêta v fois w sur 100",
+        mots: "le <strong>haut</strong> de la fraction, c'est la masse qui augmente avec l'eau ; le <strong>bas</strong>, c'est le volume qui gonfle aussi (sous le PSF). La masse gagne un peu plus que le volume, donc {{ρ_w}} est un peu plus grand que {{ρ_0}}.",
+        symboles: [["ρ_w", "masse volumique à la teneur en eau w", "kg/m³"], ["ρ_0", "masse volumique anhydre", "kg/m³"], ["w", "teneur en eau", "%"], ["β_v", "coefficient de gonflement volumique (gonflement en % pour 1 % d'eau)", "—"]],
+        exemple: { donnees: "Épicéa : {{ρ_0 = 400}} kg/m³, {{w = 12 %}}, {{β_v = 0,5}} (valeur choisie pour l'exemple : les diapos n'en donnent pas).", etapes: ["haut : {{1 + 12/100 = 1,12}}", "bas : {{1 + 0,5 × 12/100 = 1,06}}", "{{ρ_w = 400 × {1,12}/{1,06}}}"], resultat: "{{ρ_w ≈ 423}} kg/m³." } }
+    ],
     graphique: {
       titre: "Porosité selon la masse volumique anhydre", source: "calcul",
       x: { label: "ρ₀ (kg/m³)", min: 0, max: 1530 }, y: { label: "Volume des pores C (%)", min: 0, max: 100 },
@@ -6000,12 +6474,18 @@ MODULES.push({
       D.text(ctx, "PSF ≈ 30 % · équilibre ≈ 12 %", w * 0.72, h - 14, { align: "center", size: 11, color: C.muted });
     }},
     texte: [
-      "Le bois est <strong>hygroscopique</strong> : il s'équilibre en humidité avec le milieu ambiant. Sa teneur en eau (taux hygroscopique) se rapporte à la <strong>masse anhydre</strong> : w = (Mw − M₀) / M₀ (en %). À w = 100 %, il pèse deux fois le bois anhydre ; mis en œuvre à 15 %, il pèse 15 % de plus que le bois sec.",
-      "Après l'abattage, on sèche le bois (naturellement ou artificiellement) : d'abord l'<strong>eau libre</strong> (dans les cavités des cellules) jusqu'au point de saturation des fibres, puis l'<strong>eau liée</strong> (dans les parois). Le tableau donne les repères ; le retrait qui suit est dans la notion suivante.",
+      "Le bois est <strong>hygroscopique</strong> : il s'équilibre en humidité avec le milieu ambiant. Sa teneur en eau (taux hygroscopique) se rapporte à la <strong>masse anhydre</strong> : {{w = (M_w − M_0) / M_0}} (en %). À w = 100 %, il pèse deux fois le bois anhydre ; mis en œuvre à 15 %, il pèse 15 % de plus que le bois sec.",
+      "Après l'abattage, on sèche le bois (naturellement ou artificiellement) : d'abord l'<strong>eau libre</strong> (dans les cavités des cellules) jusqu'au point de saturation des fibres, puis l'<strong>eau liée</strong> (dans les parois). Le tableau donne les repères ; le retrait qui suit est dans la notion suivante. En service, le bois tend vers sa <strong>teneur en humidité d'équilibre</strong>, fixée par deux paramètres de l'air ambiant : sa <strong>température</strong> et son <strong>humidité relative</strong>.",
       "Les propriétés mécaniques dépendent aussi de w (formules de Guitard, plus bas)."
     ],
-    tableau: {"titre": "Les repères d'humidité du bois", "entetes": ["Teneur en eau w", "État", "Ce qui se passe"], "lignes": [["80 à 500 %", "bois sur pied (selon la porosité)", "eau libre et eau liée"], ["<strong>≈ 30 %</strong>", "<strong>point de saturation des fibres (PSF)</strong>", "l'eau libre est partie ; au-dessus, le volume ne change pas"], ["≈ 12 %", "équilibre en service", "une partie de l'eau liée est partie : sous le PSF, le bois se rétracte"], ["0 %", "anhydre", "référence pour calculer w"]]},
-    cle: { label: "À retenir", html: "<span class=\"formula\">w = (Mw − M₀) / M₀</span> · bois sur pied 80 à 500 % · <strong>PSF ≈ 30 %</strong> : eau libre partie, au-dessous l'eau liée part et le bois se rétracte · équilibre ≈ <strong>12 %</strong> · au-dessus du PSF : pas de variation de volume" },
+    tableau: {"titre": "Les repères d'humidité du bois", "entetes": ["Teneur en eau w", "État", "Ce qui se passe"], "lignes": [["80 à 500 %", "bois sur pied (selon la porosité)", "eau libre et eau liée"], ["<strong>≈ 30 %</strong>", "<strong>point de saturation des fibres (PSF)</strong>", "l'eau libre est partie ; au-dessus, le volume ne change pas"], ["≈ 12 %", "équilibre en service : dépend de la <strong>température</strong> et de l'<strong>humidité relative de l'air</strong> (≈ 12 % vers 20 °C et 65 % d'humidité relative ; plus l'air est humide, plus w d'équilibre monte)", "une partie de l'eau liée est partie : sous le PSF, le bois se rétracte"], ["0 %", "anhydre", "référence pour calculer w"]]},
+    cle: { label: "À retenir", html: "{{w = (M_w − M_0) / M_0}} · bois sur pied 80 à 500 % · <strong>PSF ≈ 30 %</strong> : eau libre partie, au-dessous l'eau liée part et le bois se rétracte · équilibre ≈ <strong>12 %</strong>, fixé par la <strong>température</strong> et l'<strong>humidité relative</strong> de l'air · au-dessus du PSF : pas de variation de volume" },
+    formules: [
+      { nom: "Teneur en eau (taux hygroscopique)", f: "w = {M_w − M_0}/{M_0} × 100 %", lire: "w égale M w moins M zéro, sur M zéro, fois 100 pour cent",
+        mots: "la masse d'<strong>eau</strong> (en haut) divisée par la masse du bois <strong>sec</strong> (en bas), pas par la masse humide. C'est pourquoi w peut dépasser 100 %.",
+        symboles: [["w", "teneur en eau", "%"], ["M_w", "masse de la pièce humide (bois + eau)", "kg"], ["M_0", "masse de la même pièce anhydre (séchée à 0 %)", "kg"], ["M_w − M_0", "masse de l'eau contenue dans la pièce", "kg"]],
+        exemple: { donnees: "Une pièce pèse {{M_w = 11,5}} kg ; une fois anhydre, {{M_0 = 10}} kg.", etapes: ["eau : {{11,5 − 10 = 1,5}} kg", "{{w = {1,5}/{10} × 100 %}}"], resultat: "{{w = 15 %}} : sous le PSF (30 %), donc le bois peut encore se rétracter s'il sèche." } }
+    ],
     graphique: {
       titre: "Masse d'une pièce selon sa teneur en eau", source: "calcul",
       x: { label: "Teneur en eau w (%)", min: 0, max: 150 }, y: { label: "Mw / M₀", min: 0.8, max: 2.6 },
@@ -6035,8 +6515,15 @@ MODULES.push({
       "Sous le PSF, le bois change de dimensions quand son humidité varie, et pas autant dans tous les sens : c'est le <strong>retrait anisotrope</strong>. Ce tableau est la référence du cours pour le retrait ; la pathologie y renvoie.",
       "Le classement « tangentiel > radial ≫ longitudinal » est l'ordre usuel montré par les figures (Cecobois, Natterer et al., 2001) ; les diapos ne donnent pas de valeurs chiffrées dans le texte, les proportions du graphique sont donc illustratives."
     ],
-    tableau: {"titre": "Le retrait en un coup d'œil", "entetes": ["Question", "Réponse"], "lignes": [["Quand ?", "<strong>sous le PSF</strong> seulement ; au-dessus, aucun changement de volume"], ["Dans quel sens ?", "surtout <strong>tangentiel et radial</strong> ; presque rien en <strong>longitudinal</strong> (le fil)"], ["Quels bois bougent le plus ?", "les plus <strong>denses</strong> : plus de parois, donc plus d'eau liée"], ["Effet sur une pièce sciée", "selon sa position dans le tronc, elle tuile, se gauchit ou se fend (fentes de retrait)"], ["Effet en service", "bois posé trop humide → séchage en place → retrait → <strong>jeu d'assemblage, fentes près des boulons, trous oblongs</strong> (pathologie)"]]},
-    cle: { label: "À retenir", html: "Variations dimensionnelles <strong>sous le PSF</strong> seulement · surtout <strong>tangentielles et radiales</strong>, presque rien en longitudinal · bois denses = plus grandes variations · retrait anisotrope → tuilage, fentes" },
+    tableau: {"titre": "Le retrait en un coup d'œil", "entetes": ["Question", "Réponse"], "lignes": [["Quand ?", "<strong>sous le PSF</strong> seulement ; au-dessus, aucun changement de volume"], ["Dans quel sens ?", "surtout <strong>tangentiel et radial</strong> ; presque rien en <strong>longitudinal</strong> (le fil)"], ["Combien ?", "on part du <strong>retrait total</strong> (du PSF à l'état anhydre) et on prend la part qui correspond à l'eau liée perdue : {{β = β_{tot} × (PSF − w_f) / PSF}} ; si le bois part d'au-dessus du PSF, on compte à partir de 30 % (formule plus bas)"], ["Quels bois bougent le plus ?", "les plus <strong>denses</strong> : plus de parois, donc plus d'eau liée"], ["Effet sur une pièce sciée", "selon sa position dans le tronc, elle tuile, se gauchit ou se fend (fentes de retrait)"], ["Effet en service", "bois posé trop humide → séchage en place → retrait → <strong>jeu d'assemblage, fentes près des boulons, trous oblongs</strong> (pathologie)"]]},
+    cle: { label: "À retenir", html: "Variations dimensionnelles <strong>sous le PSF</strong> seulement · surtout <strong>tangentielles et radiales</strong>, presque rien en longitudinal · bois denses = plus grandes variations · retrait anisotrope → tuilage, fentes · retrait partiel {{β = β_{tot} (PSF − w_f) / PSF}}" },
+    formules: [
+      { nom: "Retrait partiel (séchage jusqu'à une teneur en eau donnée)", f: "β = β_{tot} × {PSF − w_f}/{PSF}", lire: "bêta égale bêta total fois PSF moins w final, sur PSF",
+        mots: "le retrait total {{β_{tot}}} se produit entre le PSF et l'état anhydre (0 %). Si le bois ne sèche que jusqu'à {{w_f}}, il ne fait qu'une <strong>part</strong> de ce retrait, proportionnelle à l'eau liée perdue. Au-dessus du PSF, il n'y a pas de retrait : si le bois part de 60 %, on compte quand même à partir de 30 %.",
+        symboles: [["β", "retrait obtenu dans une direction (tangentielle, radiale…)", "%"], ["β_{tot}", "retrait total dans cette direction, du PSF à l'état anhydre", "%"], ["PSF", "point de saturation des fibres", "≈ 30 %"], ["w_f", "teneur en eau finale (si elle est sous le PSF)", "%"]],
+        exemple: { donnees: "Retrait tangentiel total {{β_{tot} = 9 %}}. La pièce sèche de 45 % à 18 %.", etapes: ["de 45 % à 30 % : eau libre seulement, <strong>aucun retrait</strong>", "de 30 % à 18 % : {{{30 − 18}/{30} = 0,4}} du retrait total", "{{β = 9 % × 0,4}}"], resultat: "{{β = 3,6 %}} de retrait tangentiel. (Piège : diviser par 45 au lieu de 30 donnerait 5,4 %.)" },
+        note: "Méthode proportionnelle (retrait linéaire sous le PSF), comme le modèle du graphique ci-dessous. Si le bois part déjà sous le PSF (ex. de 16 % à 8 %), on garde le PSF en bas et on met l'écart réel en haut : {{β = β_{tot} × (w_i − w_f) / PSF}}." }
+    ],
     graphique: {
       titre: "Retrait selon la teneur en eau et la direction", source: "modele",
       x: { label: "Teneur en eau w (%)", min: 0, max: 60 }, y: { label: "Retrait depuis l'état vert (%)", min: 0, max: 10 },
@@ -6067,11 +6554,17 @@ MODULES.push({
       D.text(ctx, "E_L ≫ E_R > E_T", w * 0.75, h - 12, { align: "center", size: 12, color: C.steel, weight: 600 });
     }},
     texte: [
-      "Le bois est orthotrope (anisotrope) : ses axes d'orthotropie sont les axes naturels de croissance (L, R, T), et E_L ≫ E_R > E_T. Son comportement dépend donc du mode de sollicitation (traction ou compression) et de l'angle entre la charge et le fil. Les résistances en traction et en compression sont maximales parallèlement aux fibres et minimales perpendiculairement.",
-      "Pour une charge inclinée d'un angle α sur le fil, la formule de Hankinson (1921) donne f_c,α = C_c,α · f_c,∥ avec C_c,α = f_c,⊥ / (f_c,∥ sin²α + f_c,⊥ cos²α), et de même en traction (C_t,α avec f_t,⊥ et f_t,∥). À α = 0, on retrouve f∥ ; à α = 90°, f⊥.",
-      "En cisaillement, on distingue le cisaillement longitudinal, le transversal et le cisaillement roulant (peu fréquent, sauf dans les panneaux comme le CLT) ; on retient la résistance dans le sens longitudinal, plus faible que la transversale. Le bois est faible en traction transversale et en cisaillement : f_t,⊥ ≪ f_v ≪ f∥. Son comportement élastique suit la loi de Hooke généralisée avec une matrice de souplesse orthotrope (3 modules E_L, E_R, E_T, 3 modules de cisaillement G_RT, G_LT, G_LR et des coefficients de Poisson ν)."
+      "Le bois est orthotrope (anisotrope) : ses axes d'orthotropie sont les axes naturels de croissance (L, R, T), et {{E_L ≫ E_R > E_T}}. Son comportement dépend donc du mode de sollicitation (traction ou compression) et de l'angle entre la charge et le fil. Les résistances en traction et en compression sont maximales parallèlement aux fibres et minimales perpendiculairement.",
+      "Pour une charge inclinée d'un angle α sur le fil, la formule de Hankinson (1921) donne {{f_{c,α} = C_{c,α} · f_{c,∥}}} avec {{C_{c,α} = f_{c,⊥} / (f_{c,∥} sin^2α + f_{c,⊥} cos^2α)}}, et de même en traction ({{C_{t,α}}} avec {{f_{t,⊥}}} et {{f_{t,∥}}}). À {{α = 0}}, on retrouve {{f_∥}} ; à {{α = 90°}}, {{f_⊥}}.",
+      "En cisaillement, on distingue le cisaillement longitudinal, le transversal et le cisaillement roulant (peu fréquent, sauf dans les panneaux comme le CLT) ; on retient la résistance dans le sens longitudinal, plus faible que la transversale. Le bois est faible en traction transversale et en cisaillement : {{f_{t,⊥} ≪ f_v ≪ f_∥}}. Son comportement élastique suit la loi de Hooke généralisée avec une matrice de souplesse orthotrope (3 modules {{E_L}}, {{E_R}}, {{E_T}}, 3 modules de cisaillement {{G_{RT}}}, {{G_{LT}}}, {{G_{LR}}} et des coefficients de Poisson {{ν}})."
     ],
-    cle: { label: "Hankinson", html: "<span class=\"formula\">f_α = f∥ · f⊥ / (f∥ sin²α + f⊥ cos²α)</span><br>E_L ≫ E_R > E_T · résistance max <strong>parallèle</strong> aux fibres · bois <strong>faible en traction transversale et en cisaillement</strong>" },
+    cle: { label: "Hankinson", html: "{{f_α = f_∥ · f_⊥ / (f_∥ sin^2α + f_⊥ cos^2α)}}<br>{{E_L ≫ E_R > E_T}} · résistance max <strong>parallèle</strong> aux fibres · bois <strong>faible en traction transversale et en cisaillement</strong>" },
+    formules: [
+      { nom: "Formule de Hankinson (1921)", f: "f_α = {f_∥ · f_⊥}/{f_∥ · sin^2α + f_⊥ · cos^2α}", lire: "f alpha égale f parallèle fois f perpendiculaire, sur f parallèle sinus carré alpha plus f perpendiculaire cosinus carré alpha",
+        mots: "donne la résistance quand la charge fait un angle α avec le fil. À {{α = 0°}} ({{sin = 0}}, {{cos = 1}}), il reste {{f_∥}} ; à {{α = 90°}}, il reste {{f_⊥}}. Entre les deux, la résistance chute vite. Même formule en compression ({{f_c}}) et en traction ({{f_t}}) : on change seulement l'indice.",
+        symboles: [["f_α", "résistance quand la charge fait l'angle α avec le fil", "MPa"], ["f_∥", "résistance parallèle au fil (la plus grande)", "MPa"], ["f_⊥", "résistance perpendiculaire au fil (la plus petite)", "MPa"], ["α", "angle entre la charge et le fil", "°"]],
+        exemple: { donnees: "{{f_∥ = 30}} MPa, {{f_⊥ = 6}} MPa (valeurs choisies pour l'exemple), charge à {{α = 30°}}.", etapes: ["{{sin^2 30° = 0,25}} et {{cos^2 30° = 0,75}}", "haut : {{30 × 6 = 180}}", "bas : {{30 × 0,25 + 6 × 0,75 = 7,5 + 4,5 = 12}}", "{{f_α = 180 / 12}}"], resultat: "{{f_{30°} = 15}} MPa : à 30° seulement, on a déjà perdu la moitié de la résistance." } }
+    ],
     graphique: {
       titre: "Résistance selon l'angle charge-fil (Hankinson)", source: "calcul",
       x: { label: "Angle α entre la charge et le fil (°)", min: 0, max: 90 }, y: { label: "f_α / f∥", min: 0, max: 1.05 },
@@ -6098,11 +6591,23 @@ MODULES.push({
       D.text(ctx, "4 méthodes : visuel · mécanique · radioactif · ultrasons", w / 2, h - 10, { align: "center", size: 11 });
     }},
     texte: [
-      "Effet de l'humidité (Guitard, 1987), pour w entre 6 et 20 % : E_L = E_L,12 % [1 − 0,015 (w − 12)] ; E_R, E_T et les modules de cisaillement G : même forme avec 0,030. Plus le bois est humide, moins il est rigide, et l'effet est deux fois plus fort en travers du fil. Effet de la température : il existe, mais la chaleur fait sécher le bois, ce qui compense une bonne partie (voire la totalité) de la baisse.",
+      "Effet de l'humidité (Guitard, 1987), pour {{w}} entre 6 et 20 % : {{E_L = E_{L,12 %} [1 − 0,015 (w − 12)]}} ; {{E_R}}, {{E_T}} et les modules de cisaillement {{G}} : même forme avec 0,030. Plus le bois est humide, moins il est rigide, et l'effet est deux fois plus fort en travers du fil. Effet de la température : il existe, mais la chaleur fait sécher le bois, ce qui compense une bonne partie (voire la totalité) de la baisse.",
       "Le bois pousse : sa variabilité a trois origines. Biologiques : conditions de croissance (emplacement forestier, traitement sylvicole). Physiques : densité, singularités (nœuds…), température, hygroscopie. Technologiques : produits d'ingénierie, collage, procédés de fabrication. Pour attribuer des classes de résistance, on classe (trie) le bois.",
-      "Quatre méthodes de classement : 1) visuel (jusqu'aux années 90) : nombre et taille des nœuds, inclinaison des fibres, bois de réaction, épaisseur des cernes, déformations ; 2) mécanique (stress grading), né au Canada et dans les pays nordiques : essais non destructifs dans le domaine élastique sur de petites sections normalisées ; 3) par ondes radioactives : précis, mais trop coûteux, resté au laboratoire ; 4) par ultrasons (ondes basse fréquence), efficace : v_L² = C_L / ρ = E_L / (1,35 ρ). Normes de classes : CSA O86-14 (Canada) et EN 338 (Europe)."
+      "Quatre méthodes de classement : 1) visuel (jusqu'aux années 90) : nombre et taille des nœuds, inclinaison des fibres, bois de réaction, épaisseur des cernes, déformations ; 2) mécanique (stress grading), né au Canada et dans les pays nordiques : essais non destructifs dans le domaine élastique sur de petites sections normalisées ; 3) par ondes radioactives : précis, mais trop coûteux, resté au laboratoire ; 4) par ultrasons (ondes basse fréquence), efficace : {{v_L^2 = C_L / ρ = E_L / (1,35 ρ)}}. Normes de classes : CSA O86-14 (Canada) et EN 338 (Europe).",
+      "<strong>Bois classé visuellement ou mécaniquement : quelle différence ?</strong> Les deux ont la même teneur en humidité et les mêmes dimensions. Le classement visuel <em>estime</em> la résistance d'après les défauts qu'on voit ; le classement mécanique (bois MSR, <em>machine stress rated</em>) <strong>mesure</strong> la rigidité en flexion de chaque pièce, ce qui garantit sa <strong>résistance en flexion</strong> (classes plus fiables, donc plus élevées pour une même essence)."
     ],
-    cle: { label: "À retenir", html: "Guitard : <span class=\"formula\">E_L = E_L,12 [1 − 0,015 (w − 12)]</span> (0,030 pour E_R, E_T, G), 6 à 20 % · variabilité : biologique, physique, technologique · <strong>4 classements</strong> : visuel, mécanique, radioactif, ultrasons (<span class=\"formula\">v_L² = E_L / 1,35 ρ</span>)" },
+    tableau: {"titre": "Les 4 méthodes de classement", "entetes": ["Méthode", "Principe", "Ce qu'il faut retenir"], "lignes": [["<strong>Visuel</strong>", "on regarde les défauts : nœuds, pente du fil, bois de réaction, cernes, déformations", "méthode d'origine (jusqu'aux années 90) ; la résistance est <em>estimée</em>"], ["<strong>Mécanique</strong> (<em>stress grading</em>, bois MSR)", "essai non destructif en flexion, dans le domaine élastique, pièce par pièce", "né au Canada et dans les pays nordiques ; garantit la <strong>résistance en flexion</strong> : c'est la différence avec le visuel (même humidité, mêmes dimensions)"], ["<strong>Ondes radioactives</strong>", "absorption d'un rayonnement", "précis, mais trop coûteux : resté au laboratoire"], ["<strong>Ultrasons</strong>", "vitesse d'une onde dans le fil", "efficace : {{v_L^2 = E_L / (1,35 ρ)}}"]], "note": "Le lien « mécanique = résistance en flexion garantie » est une précision ajoutée (le bois MSR est classé d'après sa rigidité en flexion mesurée), pour le genre de question du quiz du prof."},
+    cle: { label: "À retenir", html: "Guitard : {{E_L = E_{L,12} [1 − 0,015 (w − 12)]}} (0,030 pour {{E_R}}, {{E_T}}, {{G}}), 6 à 20 % · variabilité : biologique, physique, technologique · <strong>4 classements</strong> : visuel, mécanique (garantit la <strong>résistance en flexion</strong>), radioactif, ultrasons ({{v_L^2 = E_L / 1,35 ρ}})" },
+    formules: [
+      { nom: "Effet de l'humidité sur la rigidité (Guitard, 1987)", f: "E_L = E_{L,12} · [[1 − 0,015 · ((w − 12))]]", lire: "E L égale E L à 12 pour cent, fois 1 moins 0,015 fois w moins 12",
+        mots: "on part de la rigidité mesurée à 12 % d'humidité, puis on enlève <strong>1,5 % de rigidité par point d'humidité</strong> au-dessus de 12 % (on en ajoute en dessous). En travers du fil ({{E_R}}, {{E_T}}, {{G}}), même formule avec <strong>0,030</strong> : l'effet est deux fois plus fort.",
+        symboles: [["E_L", "module d'élasticité longitudinal (dans le fil) à la teneur en eau w", "MPa"], ["E_{L,12}", "le même module mesuré à w = 12 % (dépend de l'essence)", "MPa"], ["w", "teneur en eau, <strong>entre 6 et 20 %</strong> seulement", "%"], ["0,015", "perte par point d'humidité dans le fil (0,030 pour {{E_R}}, {{E_T}}, {{G}})", "1/%"]],
+        exemple: { donnees: "{{E_{L,12} = 11 000}} MPa, bois à {{w = 18 %}}.", etapes: ["écart : {{w − 12 = 6}}", "crochet : {{1 − 0,015 × 6 = 0,91}}", "{{E_L = 11 000 × 0,91}}"], resultat: "{{E_L ≈ 10 000}} MPa (−9 %). En travers : {{1 − 0,030 × 6 = 0,82}}, soit −18 %." } },
+      { nom: "Classement par ultrasons", f: "v_L^2 = {C_L}/{ρ} = {E_L}/{1,35 · ρ}", lire: "v L au carré égale C L sur rho, égale E L sur 1,35 fois rho",
+        mots: "on mesure la <strong>vitesse</strong> de l'onde dans le fil et la masse volumique ; on en tire la rigidité, donc la classe. Plus le bois est rigide, plus l'onde va vite. Retournée : {{E_L = 1,35 · ρ · v_L^2}}.",
+        symboles: [["v_L", "vitesse de l'onde ultrasonore dans le sens du fil", "m/s"], ["C_L", "terme de rigidité de la matrice dans la direction L", "Pa"], ["E_L", "module d'élasticité longitudinal", "Pa"], ["ρ", "masse volumique du bois", "kg/m³"], ["1,35", "facteur de passage donné dans les diapos", "—"]],
+        exemple: { donnees: "{{ρ = 450}} kg/m³ et {{v_L = 4500}} m/s (valeurs choisies pour l'exemple).", etapes: ["{{v_L^2 = 4500^2 = 20 250 000}} m²/s²", "{{E_L = 1,35 × 450 × 20 250 000}}"], resultat: "{{E_L ≈ 1,23 × 10^{10}}} Pa, soit environ <strong>12 300 MPa</strong>." } }
+    ],
     graphique: {
       titre: "Rigidité selon la teneur en eau (Guitard)", source: "calcul",
       x: { label: "Teneur en eau w (%)", min: 6, max: 20 }, y: { label: "E(w) / E(12 %)", min: 0.7, max: 1.2 },
@@ -6115,6 +6620,44 @@ MODULES.push({
       },
       note: "Formules de Guitard (1987) des diapos, valables entre 6 et 20 % d'humidité. La valeur de E_L à 12 % dépend de l'essence (curseur libre)."
     }
+  },
+  {
+    titre: "Courbes contrainte-déformation et ordres de grandeur",
+    ajout: true,
+    anim: { ratio: 0.62, alt: "Les quatre courbes contrainte-déformation du bois sans défauts : traction et compression, dans le fil (L) et en travers (R, T)", draw(ctx, t, w, h) {
+      const ox = w * 0.56, oy = h * 0.48, sx = w * 0.4, sy = h * 0.4;
+      const P = (x, y) => [ox + x * sx, oy - y * sy];
+      D.arrow(ctx, w * 0.1, oy, w * 0.98, oy, C.muted, 1.2, 6); D.arrow(ctx, ox, h * 0.97, ox, h * 0.03, C.muted, 1.2, 6);
+      D.text(ctx, "déformation ε", w * 0.97, oy + 16, { align: "right", size: 10, color: C.muted });
+      D.text(ctx, "σ", ox + 8, h * 0.07, { size: 13, color: C.muted, weight: 600 });
+      D.text(ctx, "traction", ox + 8, h * 0.13, { size: 10, color: C.muted }); D.text(ctx, "compression", ox + 8, h * 0.95, { size: 10, color: C.muted });
+      const K = [
+        { pts: [[0, 0], [0.42, 0.88]], c: C.steel, nom: "L, traction", lab: [0.42, 0.88], txt: "élastique linéaire → rupture fragile", casse: true },
+        { pts: [[0, 0], [0.5, 0.11]], c: C.sage, nom: "R, T, traction", lab: [0.5, 0.11], txt: "élastique, faible → rupture fragile", casse: true },
+        { pts: [[0, 0], [-0.22, -0.5], [-0.32, -0.6], [-0.5, -0.64], [-0.7, -0.62], [-0.9, -0.58]], c: C.rebar, nom: "L, compression", lab: [-0.9, -0.58], txt: "palier : ductile (plissement des fibres)" },
+        { pts: [[0, 0], [-0.07, -0.12], [-0.15, -0.15], [-0.55, -0.16], [-0.75, -0.2], [-0.92, -0.34]], c: C.grain, nom: "R, T, compression", lab: [-0.92, -0.34], txt: "écrasement ductile, puis densification" }
+      ];
+      const u = cyc(t, 12), k = Math.min(3, Math.floor(u * 4)), f = clamp(u * 4 - k, 0, 1);
+      K.forEach((c, i) => {
+        if (i > k) { D.line(ctx, c.pts.map(q => P(...q)), C.line, 1.2, [4, 4]); return; }
+        const n = c.pts.length - 1, upto = i < k ? n : f * n, pts = [P(...c.pts[0])];
+        for (let j = 1; j <= Math.ceil(upto); j++) { const a = c.pts[j - 1], b = c.pts[j], g = Math.min(1, upto - (j - 1)); pts.push(P(a[0] + (b[0] - a[0]) * g, a[1] + (b[1] - a[1]) * g)); }
+        D.line(ctx, pts, c.c, i === k ? 3 : 2);
+        if (i < k || f > 0.98) {
+          const [lx, ly] = P(...c.lab);
+          if (c.casse) D.text(ctx, "✕", lx, ly + 4, { align: "center", size: 13, color: C.alert, weight: 700 });
+          D.text(ctx, c.nom, lx + (c.lab[0] > 0 ? 8 : 0), ly + (c.lab[0] > 0 ? 4 : 16), { align: c.lab[0] > 0 ? "left" : "left", size: 10.5, color: c.c, weight: 600 });
+        }
+      });
+      const c = K[k]; D.text(ctx, c.nom + " : " + c.txt, w / 2, h - 4, { align: "center", size: 11, color: C.ink });
+    }},
+    texte: [
+      "Des essais de traction et de compression sur du bois <strong>sans défauts</strong>, dans le fil (L) et en travers (R, T), donnent quatre courbes très différentes (animation et tableau). En <strong>traction</strong>, le bois reste élastique et linéaire jusqu'à une rupture <strong>fragile</strong>, très haute dans le fil, très basse en travers. En <strong>compression</strong>, il est <strong>ductile</strong> : dans le fil, les fibres plissent et la courbe fait un palier ; en travers, les cellules s'écrasent sur une grande déformation, puis le bois se densifie.",
+      "<strong>Élément cintré</strong> (poutre courbe en BLC) : quand la flexion tend à ouvrir ou à refermer la courbure, elle crée des contraintes <strong>radiales</strong>, perpendiculaires aux fibres. En traction perpendiculaire, le bois est à la fois très faible et fragile : c'est cette contrainte qui peut faire rompre brutalement une pièce cintrée (fissure le long des lamelles).",
+      "En flexion, le côté comprimé plastifie d'abord (ductile), puis la fibre tendue casse : la résistance en flexion se situe entre la compression et la traction dans le fil, de l'ordre de 70 MPa pour un bois sans défauts. Le bois de charpente réel, avec ses nœuds et sa pente de fil, a des résistances de calcul bien plus basses : d'où le classement."
+    ],
+    tableau: {"titre": "Bois sans défauts : comportement et ordres de grandeur", "entetes": ["Sollicitation", "Comportement", "Ordre de grandeur de la résistance"], "lignes": [["Traction <strong>parallèle</strong> au fil (L)", "élastique linéaire, rupture <strong>fragile</strong>", "<strong>≈ 80 à 100 MPa</strong> (la plus forte)"], ["Flexion", "côté comprimé ductile, puis rupture de la fibre tendue", "<strong>≈ 60 à 90 MPa</strong> (≈ 70)"], ["Compression <strong>parallèle</strong> au fil (L)", "<strong>ductile</strong> : palier (plissement des fibres)", "≈ 40 à 50 MPa"], ["Cisaillement", "fragile", "≈ 6 à 10 MPa"], ["Compression <strong>perpendiculaire</strong> (R, T)", "<strong>ductile</strong> : écrasement des cellules, puis densification", "≈ 4 à 8 MPa"], ["Traction <strong>perpendiculaire</strong> (R, T)", "élastique, rupture <strong>fragile</strong>", "<strong>≈ 2 à 4 MPa</strong> (la plus faible) : danger pour les pièces cintrées et les entailles"], ["Module {{E_L}}", "—", "≈ 10 000 à 14 000 MPa"]], "note": "Ordres de grandeur pour des résineux de structure sans défauts (ex. épicéa, d'après Natterer et al. et les tables usuelles), ajoutés pour répondre au genre de question du quiz du prof ; les diapos du cours n'en donnent pas de tableau. Retiens surtout l'ordre : traction L > flexion > compression L ≫ cisaillement > compression ⊥ > traction ⊥."},
+    cle: { label: "À retenir", html: "Traction : <strong>élastique et fragile</strong> (L forte, R-T très faible) · compression : <strong>ductile</strong> (L : palier ; R-T : écrasement puis densification) · flexion ≈ <strong>70 MPa</strong> (bois sans défauts) · pièce <strong>cintrée</strong> : rupture fragile par <strong>traction perpendiculaire</strong> aux fibres" }
   }
   ]
 });
@@ -7253,6 +7796,25 @@ function renderHome() {
   scrollTo(0, 0);
 }
 
+/* ---------- bloc « formules » d'une notion (v23) ---------- */
+function blocFormules(liste) {
+  const w = el("div", { class: "chart formules" });
+  w.append(el("div", { class: "chart-top" }, `<h3>${liste.length > 1 ? "Les formules, une à la fois" : "La formule, pas à pas"}</h3>`));
+  liste.forEach(F => {
+    const it = el("div", { class: "fx-item" });
+    if (F.nom) it.append(el("h4", {}, maths(F.nom)));
+    it.append(el("div", { class: "fx-bloc", role: "math", "aria-label": F.lire || F.f.replace(/[{}]/g, "") }, `<span class="fx">${formule(F.f)}</span>`));
+    if (F.mots) it.append(el("p", { class: "fx-mots" }, `<b>En mots</b> ${maths(F.mots)}`));
+    if (F.symboles) it.append(el("div", { class: "tbl-wrap" }, `<table class="res synth fx-sym"><thead><tr><th>Symbole</th><th>Ce que c'est</th><th>Unité</th></tr></thead><tbody>${F.symboles.map(([a, b, c]) => `<tr><td data-l="Symbole"><span class="fx">${formule(a)}</span></td><td data-l="Ce que c'est">${maths(b)}</td><td data-l="Unité">${maths(c || "—")}</td></tr>`).join("")}</tbody></table>`));
+    if (F.exemple) { const E = F.exemple, ex = el("div", { class: "fx-ex" });
+      ex.innerHTML = `<b>Exemple chiffré</b>${E.donnees ? `<p>${maths(E.donnees)}</p>` : ""}${E.etapes ? `<ol>${E.etapes.map(t => `<li>${maths(t)}</li>`).join("")}</ol>` : ""}${E.resultat ? `<p class="fx-res">${maths(E.resultat)}</p>` : ""}`;
+      it.append(ex); }
+    if (F.note) it.append(el("p", { class: "note" }, maths(F.note)));
+    w.append(it);
+  });
+  return w;
+}
+
 /* ---------- page d'un sujet ---------- */
 function renderModule(mod, cible) {
   stages.length = 0;
@@ -7298,17 +7860,20 @@ function renderModule(mod, cible) {
       sec.append(r); }
     const duo = el("div", { class: "duo" });
     const text = el("div", { class: "text" });
-    s.texte.slice(0, 2).forEach(t => text.append(el("p", {}, t)));
+    s.texte.slice(0, 2).forEach(t => text.append(el("p", {}, maths(t))));
     const plus = (s.texte.slice(2)).concat(s.plus || []);
-    if (s.cle) text.append(el("div", { class: "key" }, `<b>${s.cle.label}</b>${s.cle.html}`));
-    if (plus.length) { const d = el("details", { class: "plus" }); d.append(el("summary", {}, "Pour aller plus loin")); plus.forEach(t => d.append(el("p", {}, t))); text.append(d); }
+    if (s.cle) text.append(el("div", { class: "key" }, `<b>${s.cle.label}</b>${maths(s.cle.html)}`));
+    if (plus.length) { const d = el("details", { class: "plus" }); d.append(el("summary", {}, "Pour aller plus loin")); plus.forEach(t => d.append(el("p", {}, maths(t)))); text.append(d); }
     if (s.anim) duo.append(buildStage(s.anim)); else duo.style.gridTemplateColumns = "1fr";
     duo.append(text);
     sec.append(duo);
     /* { tableau: { titre, entetes: [...], lignes: [[...]], note } } : tableau de synthèse pleine largeur sous le texte (HTML permis dans les cellules) */
     if (s.tableau) { const tb = s.tableau, w = el("div", { class: "chart tableau" });
-      w.innerHTML = `${tb.titre ? `<div class="chart-top"><h3>${tb.titre}</h3></div>` : ""}<div class="tbl-wrap"><table class="res synth"><thead><tr>${tb.entetes.map(x => `<th>${x}</th>`).join("")}</tr></thead><tbody>${tb.lignes.map(l => `<tr>${l.map((x, j) => `<td data-l="${tb.entetes[j]}">${x}</td>`).join("")}</tr>`).join("")}</tbody></table></div>${tb.note ? `<p class="note">${tb.note}</p>` : ""}`;
+      w.innerHTML = `${tb.titre ? `<div class="chart-top"><h3>${tb.titre}</h3></div>` : ""}<div class="tbl-wrap"><table class="res synth"><thead><tr>${tb.entetes.map(x => `<th>${x}</th>`).join("")}</tr></thead><tbody>${tb.lignes.map(l => `<tr>${l.map((x, j) => `<td data-l="${tb.entetes[j]}">${maths(x)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>${tb.note ? `<p class="note">${maths(tb.note)}</p>` : ""}`;
       sec.append(w); }
+    /* { formules: [{ nom, f, mots, symboles: [[symbole, signification, unité]], exemple: { donnees, etapes: [...], resultat }, note }] } (v23) :
+       formule en grand et centrée (police mathématique, vraies fractions : syntaxe de formule), tableau des symboles, exemple chiffré pas à pas */
+    if (s.formules) sec.append(blocFormules(s.formules));
     if (s.graphique) sec.append(buildChart(s.graphique));
     if (s.widget) { const w = el("div", { class: "chart" }); s.widget(w); sec.append(w); }
     const tb = testBlock(mod, i); if (tb) sec.append(tb);
@@ -7344,7 +7909,7 @@ function renderFiche() {
     const bloc = el("div", { class: "fiche-bloc" });
     bloc.append(el("h3", {}, b.titre));
     const dl = el("dl");
-    b.items.forEach(([k, v, n]) => { dl.append(el("dt", { class: n ? "f-" + n : "" }, k + (n ? " " + NIVEAUX[n].ic : "")), el("dd", { class: n ? "f-" + n : "" }, v)); });
+    b.items.forEach(([k, v, n]) => { dl.append(el("dt", { class: n ? "f-" + n : "" }, k + (n ? " " + NIVEAUX[n].ic : "")), el("dd", { class: n ? "f-" + n : "" }, maths(v))); });
     bloc.append(dl); grid.append(bloc);
   });
   ton(null); decor("page", head, "fiche");
