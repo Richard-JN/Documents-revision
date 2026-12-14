@@ -109,6 +109,26 @@ button,input,select{font:inherit}
 .fx-ex ol{margin:6px 0;padding-left:22px;display:grid;gap:6px}
 .fx-ex li .fx .fr{font-size:.95em}
 .fx-res{font-weight:600}
+/* v25 : exemple chiffré repliable (bloc exemples d'une notion, exemple d'une formule) */
+details.ex-calc{border:1px solid var(--line);border-left:4px solid var(--sage);border-radius:4px;background:var(--bg);margin:10px 0;min-width:0}
+details.ex-calc>summary{cursor:pointer;list-style:none;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;padding:10px 12px;min-height:44px;font-weight:600}
+details.ex-calc>summary::-webkit-details-marker{display:none}
+details.ex-calc>summary::before{content:"▸";color:var(--sage);transition:transform .15s}
+details.ex-calc[open]>summary::before{transform:rotate(90deg)}
+@media (prefers-reduced-motion:reduce){details.ex-calc>summary::before{transition:none}}
+.ex-tag{font:500 .7rem var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--steel)}
+.ex-voir{margin-left:auto;font:400 .78rem var(--mono);color:var(--sage)}
+details.ex-calc[open] .ex-voir{visibility:hidden}
+.ex-corps{display:grid;gap:10px;padding:0 14px 14px;min-width:0}
+.ex-corps b{display:block;font:500 .7rem var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--steel);margin-bottom:4px}
+.ex-corps p{margin:0}
+.ex-don ul{margin:0;padding-left:20px;display:grid;gap:2px}
+.ex-dem ol{margin:0;padding-left:24px;display:grid;gap:8px}
+.ex-dem li{min-width:0}
+.ex-quoi{display:block;color:var(--muted);font-size:.9rem}
+.ex-calc-l{display:block;overflow-x:auto}
+.ex-res{border-top:1px dashed var(--line);padding-top:8px;font-weight:600}
+.ex-res b{display:inline;margin-right:6px}
 
 /* Graphique */
 .chart{background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:18px;display:grid;gap:14px;min-width:0}
@@ -8976,13 +8996,25 @@ function blocFormules(liste) {
     it.append(el("div", { class: "fx-bloc", role: "math", "aria-label": F.lire || F.f.replace(/[{}]/g, "") }, `<span class="fx">${formule(F.f)}</span>`));
     if (F.mots) it.append(el("p", { class: "fx-mots" }, `<b>En mots</b> ${maths(F.mots)}`));
     if (F.symboles) it.append(el("div", { class: "tbl-wrap" }, `<table class="res synth fx-sym"><thead><tr><th>Symbole</th><th>Ce que c'est</th><th>Unité</th></tr></thead><tbody>${F.symboles.map(([a, b, c]) => `<tr><td data-l="Symbole"><span class="fx">${formule(a)}</span></td><td data-l="Ce que c'est">${maths(b)}</td><td data-l="Unité">${maths(c || "—")}</td></tr>`).join("")}</tbody></table>`));
-    if (F.exemple) { const E = F.exemple, ex = el("div", { class: "fx-ex" });
-      ex.innerHTML = `<b>Exemple chiffré</b>${E.donnees ? `<p>${maths(E.donnees)}</p>` : ""}${E.etapes ? `<ol>${E.etapes.map(t => `<li>${maths(t)}</li>`).join("")}</ol>` : ""}${E.resultat ? `<p class="fx-res">${maths(E.resultat)}</p>` : ""}`;
-      it.append(ex); }
+    if (F.exemple) it.append(blocExemple(Object.assign({ titre: F.nom || "" }, F.exemple)));   // v25 : repliable, démarche pas à pas
     if (F.note) it.append(el("p", { class: "note" }, maths(F.note)));
     w.append(it);
   });
   return w;
+}
+
+/* v25 : exemple chiffré repliable, ouvert depuis le paragraphe : { titre, donnees, etapes: ["…" | ["ce qu'on fait", "calcul"]], resultat, note, apres }
+   donnees : texte ou liste ; etapes : la démarche, une étape par ligne ; resultat : la réponse encadrée. */
+function blocExemple(E) {
+  const d = el("details", { class: "ex-calc" });
+  d.append(el("summary", {}, `<span class="ex-tag">Exemple chiffré</span> ${maths(E.titre || "")}<span class="ex-voir">voir la démarche</span>`));
+  const b = el("div", { class: "ex-corps" });
+  if (E.donnees) b.append(el("div", { class: "ex-don" }, `<b>Données</b>${Array.isArray(E.donnees) ? `<ul>${E.donnees.map(x => `<li>${maths(x)}</li>`).join("")}</ul>` : `<p>${maths(E.donnees)}</p>`}`));
+  if (E.etapes) b.append(el("div", { class: "ex-dem" }, `<b>Démarche</b><ol>${E.etapes.map(t => Array.isArray(t) ? `<li><span class="ex-quoi">${maths(t[0])}</span><span class="ex-calc-l">${maths(t[1])}</span></li>` : `<li>${maths(t)}</li>`).join("")}</ol>`));
+  if (E.resultat) b.append(el("p", { class: "ex-res" }, `<b>Réponse</b> ${maths(E.resultat)}`));
+  if (E.note) b.append(el("p", { class: "note" }, maths(E.note)));
+  d.append(b);
+  return d;
 }
 
 /* ---------- page d'un sujet ---------- */
@@ -9030,17 +9062,20 @@ function renderModule(mod, cible) {
       sec.append(r); }
     const duo = el("div", { class: "duo" });
     const text = el("div", { class: "text" });
-    s.texte.slice(0, 2).forEach(t => text.append(el("p", {}, maths(t))));
+    /* v25 : exemples chiffrés (s.exemples) placés juste après leur paragraphe (apres = index dans texte ; par défaut, après le 2e) */
+    const EXS = s.exemples || [], nAff = Math.min(2, s.texte.length), place = k => EXS.filter(E => Math.min(E.apres == null ? nAff - 1 : E.apres, s.texte.length - 1) === k).map(blocExemple);
+    s.texte.slice(0, 2).forEach((t, k) => { text.append(el("p", {}, maths(t))); place(k).forEach(x => text.append(x)); });
     const plus = (s.texte.slice(2)).concat(s.plus || []);
     if (s.cle) text.append(el("div", { class: "key" }, `<b>${s.cle.label}</b>${maths(s.cle.html)}`));
-    if (plus.length) { const d = el("details", { class: "plus" }); d.append(el("summary", {}, "Pour aller plus loin")); plus.forEach(t => d.append(el("p", {}, maths(t)))); text.append(d); }
+    if (plus.length) { const d = el("details", { class: "plus" }); d.append(el("summary", {}, "Pour aller plus loin")); plus.forEach((t, j) => { d.append(el("p", {}, maths(t))); if (j + 2 < s.texte.length) place(j + 2).forEach(x => d.append(x)); }); text.append(d); }
     if (s.anim) duo.append(buildStage(s.anim)); else duo.style.gridTemplateColumns = "1fr";
     duo.append(text);
     sec.append(duo);
     /* { tableau: { titre, entetes: [...], lignes: [[...]], note } } : tableau de synthèse pleine largeur sous le texte (HTML permis dans les cellules) */
-    if (s.tableau) { const tb = s.tableau, w = el("div", { class: "chart tableau" });
+    /* v25 : tableau peut aussi être une liste de tableaux [{…}, {…}] (ex. un 2e tableau ajouté pour couvrir une question) */
+    if (s.tableau) [].concat(s.tableau).forEach(tb => { const w = el("div", { class: "chart tableau" });
       w.innerHTML = `${tb.titre ? `<div class="chart-top"><h3>${tb.titre}</h3></div>` : ""}<div class="tbl-wrap"><table class="res synth"><thead><tr>${tb.entetes.map(x => `<th>${x}</th>`).join("")}</tr></thead><tbody>${tb.lignes.map(l => `<tr>${l.map((x, j) => `<td data-l="${tb.entetes[j]}">${maths(x)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>${tb.note ? `<p class="note">${maths(tb.note)}</p>` : ""}`;
-      sec.append(w); }
+      sec.append(w); });
     /* { formules: [{ nom, f, mots, symboles: [[symbole, signification, unité]], exemple: { donnees, etapes: [...], resultat }, note }] } (v23) :
        formule en grand et centrée (police mathématique, vraies fractions : syntaxe de formule), tableau des symboles, exemple chiffré pas à pas */
     if (s.formules) sec.append(blocFormules(s.formules));
