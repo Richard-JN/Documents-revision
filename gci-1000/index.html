@@ -7885,7 +7885,7 @@ function renderModule(mod, cible) {
   if (MODULES[idx + 1]) {
     const nx = el("div", { class: "next" });
     const b = el("button", { type: "button" }, `Sujet ${idx + 2} : ${MODULES[idx + 1].titre} →`);
-    b.addEventListener("click", () => go(MODULES[idx + 1].id));
+    b.addEventListener("click", () => go(MODULES[idx + 1].id, { remplacer: true }));
     nx.append(b); app.append(nx); contenu.push(nx);
   }
   if (cible != null && secs[cible]) { requestAnimationFrame(() => secs[cible].scrollIntoView()); return; }   // arrivée depuis la liste du prof : contenu visible
@@ -7999,16 +7999,52 @@ function renderQuiz() {
   scrollTo(0, 0);
 }
 
-function go(id) { try { history.replaceState(null, "", id ? "#" + id : location.pathname + location.search); } catch (e) {} route(id); }
-function route(id) {
-  if (id === "fiche" && COURSE.fiche) return renderFiche();
-  if (id === "quiz") return renderQuiz();
-  if (id === "examen" && COURSE.examen) return renderExamen();
-  const [mid, si] = id.split("/");
-  const mod = MODULES.find(m => m.id === mid); mod ? renderModule(mod, si != null && si !== "" ? +si : null) : renderHome();
+/* ---------- navigation (v24) : chaque vue = une page de l'historique ----------
+   go(id) ajoute une entrée (#sujet, #sujet/notion, #fiche, #examen, #quiz) : le bouton « retour » du navigateur
+   ou du téléphone ramène à la vue d'avant, à l'endroit où on était (position de défilement gardée dans l'historique).
+   « Sujet suivant » remplace l'entrée (retour = liste des sujets, pas le sujet d'avant).
+   Lien direct vers un sujet : une entrée « liste des sujets » est glissée dessous, donc retour = liste du cours. */
+const NAV = "kitnav";
+let vueCourante = null, dernierId = null;
+function etatNav(extra) { return Object.assign({}, history.state || {}, { [NAV]: 1 }, extra || {}); }
+function memoPosition() { try { history.replaceState(etatNav({ y: scrollY }), ""); } catch (e) {} }
+function hashDe(id) { return id ? "#" + id : location.pathname + location.search; }
+function go(id, opts) {
+  opts = opts || {};
+  if (id === "" && vueCourante !== "" && history.state && history.state[NAV] && history.state.depuisAccueil) { history.back(); return; }   // « Tous les sujets » = retour
+  memoPosition();
+  const depuisAccueil = vueCourante === "" ? 1 : 0;
+  try {
+    if (opts.remplacer) history.replaceState({ [NAV]: 1, depuisAccueil: history.state && history.state.depuisAccueil }, "", hashDe(id));
+    else history.pushState({ [NAV]: 1, depuisAccueil }, "", hashDe(id));
+  } catch (e) {}
+  route(id);
 }
-window.addEventListener("hashchange", () => route(location.hash.slice(1)));
-route(location.hash.slice(1));
+function route(id, y) {
+  dernierId = id;
+  vueCourante = (id || "").split("/")[0] && (MODULES.some(m => m.id === id.split("/")[0]) || ["fiche", "quiz", "examen"].includes(id)) ? id : "";
+  if (id === "fiche" && COURSE.fiche) renderFiche();
+  else if (id === "quiz") renderQuiz();
+  else if (id === "examen" && COURSE.examen) renderExamen();
+  else { const [mid, si] = id.split("/");
+    const mod = MODULES.find(m => m.id === mid); mod ? renderModule(mod, si != null && si !== "" && y == null ? +si : null) : renderHome(); }
+  if (y != null) { scrollTo(0, y); requestAnimationFrame(() => scrollTo(0, y)); }
+}
+try { if ("scrollRestoration" in history) history.scrollRestoration = "manual"; } catch (e) {}
+let minuteurY; addEventListener("scroll", () => { clearTimeout(minuteurY); minuteurY = setTimeout(memoPosition, 400); }, { passive: true });   // position gardée aussi au rechargement
+window.addEventListener("popstate", e => { const st = e.state; route(location.hash.slice(1), st && st.y != null ? st.y : 0); });
+window.addEventListener("hashchange", () => { if (location.hash.slice(1) !== dernierId) route(location.hash.slice(1)); });   // lien #… tapé à la main
+(function depart() {
+  const id = location.hash.slice(1);
+  try {
+    if (id && !(history.state && history.state[NAV])) {          // arrivée par un lien direct : la liste des sujets passe dessous
+      history.replaceState({ [NAV]: 1 }, "", location.pathname + location.search);
+      history.pushState({ [NAV]: 1, depuisAccueil: 1 }, "", "#" + id);
+    } else if (!id) history.replaceState(etatNav(), "");
+  } catch (e) {}
+  const st = history.state;
+  route(id, st && st.y != null ? st.y : null);
+})();
 
 </script>
 </body>
