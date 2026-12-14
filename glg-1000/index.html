@@ -6,7 +6,7 @@
 <title>Révision GLG-1000</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&family=STIX+Two+Text:ital,wght@0,400;0,500;1,400&display=swap">
 <style>
 /* Mise en page : carnet d'étude — bande d'en-tête, notions empilées (animation | texte), outil interactif pleine largeur, puis « Teste-toi » */
 :root{
@@ -14,6 +14,7 @@
   --display:"Barlow Condensed","Arial Narrow",sans-serif;
   --body:"IBM Plex Sans",system-ui,sans-serif;
   --mono:"IBM Plex Mono",ui-monospace,monospace;
+  --math:"STIX Two Text","Cambria Math",Cambria,Georgia,"Times New Roman",serif;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
   --bg:#1e1913;--surface:#29221a;--ink:#ede2c8;--muted:#b9a888;--line:#4a3e2f;--steel:#77bdb4;--rebar:#e38c5e;--sage:#a0c178;--alert:#ec8274;--water:#2e5560;--hydrate:#918a7c;--grain:#dbcfb5;--sand:#b8955a;--stone:#8f826d;--magma:#f07a4e;--ice:#3b5450;--sea:#72a5c4;--veg:#92b866;--clay:#ae8f69;color-scheme:dark}}
@@ -79,6 +80,35 @@ button,input,select{font:inherit}
 .formula{font-family:var(--mono);font-size:.86rem}
 .next{margin-top:28px;display:flex;justify-content:flex-end}
 .next button{background:var(--ink);color:var(--bg);border:0;border-radius:3px;padding:10px 16px;font:500 .9rem var(--body);cursor:pointer}
+
+/* Formules lisibles (v23) : {{ … }} dans un texte, bloc « formules » d'une notion */
+.fx{font-family:var(--math);font-size:1.12em;letter-spacing:.01em;color:var(--ink);overflow-wrap:normal}
+.fx-bloc .fx,.fx-sym td:first-child .fx{white-space:nowrap}
+.fx i{font-style:italic;padding-right:.04em}
+.fx sub,.fx sup{font-size:.68em;line-height:0;font-style:normal}
+.fx sub i,.fx sup i{font-style:italic}
+.fx .op{padding:0 .18em}
+.fx .fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 .1em;line-height:1.25}
+.fx .fr>span{padding:.05em .25em}
+.fx .fr>span+span{border-top:1.2px solid currentColor}
+.fx .bp{font-size:1.75em;line-height:1;vertical-align:-.16em;font-weight:400;padding:0 .04em}
+.text .fx .fr,.key .fx .fr,td .fx .fr,dd .fx .fr{font-size:.92em}
+.formules{gap:22px}
+.fx-item{display:grid;gap:12px;min-width:0;padding-top:16px;border-top:1px dashed var(--line)}
+.fx-item:first-of-type{border-top:0;padding-top:0}
+.fx-item h4{margin:0;font:600 1.05rem/1.2 var(--display);letter-spacing:.02em;color:var(--steel)}
+.fx-bloc{background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:18px 14px;text-align:center;font-size:1.5rem;overflow-x:auto}
+@media (max-width:560px){.fx-bloc{font-size:1.18rem;padding:14px 8px}}
+.fx-mots{margin:0;max-width:70ch}
+.formules>*,.fx-ex,.fx-ex li{min-width:0}
+.fx-mots b,.fx-ex>b{display:block;font:500 .7rem var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--steel);margin-bottom:2px}
+.fx-sym td:first-child{white-space:nowrap;text-align:center;width:6.5em}
+.fx-sym td:first-child .fx{font-size:1.25em}
+.fx-ex{border-left:3px solid var(--sage);background:var(--bg);padding:10px 14px;border-radius:0 4px 4px 0}
+.fx-ex p{margin:4px 0}
+.fx-ex ol{margin:6px 0;padding-left:22px;display:grid;gap:6px}
+.fx-ex li .fx .fr{font-size:.95em}
+.fx-res{font-weight:600}
 
 /* Graphique */
 .chart{background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:18px;display:grid;gap:14px;min-width:0}
@@ -153,6 +183,15 @@ table.res th:first-child,table.res td:first-child{text-align:left}
 table.res th{font-weight:500;color:var(--muted)}
 table.res td.bad{color:var(--alert)}
 table.res td.ok{color:var(--sage)}
+table.synth{font:.86rem/1.45 var(--body)}
+table.synth th,table.synth td{text-align:left;white-space:normal;vertical-align:top;padding:8px 10px}
+table.synth td:first-child{font:600 .95rem var(--mono);color:var(--steel);white-space:nowrap}
+table.synth td:last-child{font-family:var(--mono);font-size:.8rem}
+table.synth tbody tr:nth-child(odd){background:color-mix(in srgb,var(--bg) 55%,transparent)}
+table.synth .ico-profil{display:inline-block;vertical-align:middle;margin-right:8px;color:var(--steel)}
+@media (max-width:600px){table.synth thead{display:none}table.synth,table.synth tbody,table.synth tr,table.synth td{display:block}
+  table.synth tr{padding:8px 4px;border-bottom:1px solid var(--line)}table.synth td{border:0;padding:3px 6px}table.synth td:first-child{white-space:normal}
+  table.synth td:not(:first-child)::before{content:attr(data-l) " : ";color:var(--muted);font:500 .72rem var(--mono)}}
 .btn{background:var(--bg);border:1px solid var(--line);border-radius:3px;padding:5px 12px;font-size:.82rem;color:var(--ink);cursor:pointer}
 .btn:hover{border-color:var(--steel)}
 .btn:disabled{opacity:.5;cursor:default}
@@ -310,6 +349,9 @@ details.plus p{margin-top:8px;font-size:.92rem;color:var(--ink);max-width:62ch}
 .exam th,.exam td{border-bottom:1px solid var(--line);padding:4px 6px;text-align:left;vertical-align:top}
 .exam th{font:500 .72rem var(--mono);color:var(--muted)}
 .note.ajout{color:var(--steel)}
+.renvoi{border-left:3px solid var(--steel);padding:6px 12px;background:var(--surface);font-size:.88rem;max-width:78ch;display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline}
+.renvoi .lab{flex-basis:100%;font:500 .7rem var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--steel)}
+.renvoi .link{text-align:left}
 .fiche-bloc dt.f-survol,.fiche-bloc dd.f-survol{opacity:.6}
 .fiche-bloc dt.f-examen{color:var(--rebar)}
 .exam-list li{align-items:flex-start}
@@ -2749,6 +2791,59 @@ function el(tag, attrs = {}, html) {
   for (const k in attrs) e.setAttribute(k, attrs[k]);
   if (html != null) e.innerHTML = html;
   return e;
+}
+/* ---------- formules lisibles (v23) ----------
+   formule("C = ((1 − {ρ_0}/{ρ_c})) × 100 %") → HTML : vraies fractions, indices, exposants, police mathématique.
+   Syntaxe : {haut}/{bas} fraction · x_c ou x_{c,∥} indice · x^2 ou x^{…} exposant · (( … )) et [[ … ]] grandes parenthèses / crochets
+   Une lettre seule (latine ou grecque) est en italique (variable) ; les mots (sin, cos) et les indices restent droits.
+   maths(html) : remplace chaque {{ … }} d'un texte par la formule mise en forme (texte, encadrés, tableaux, fiche). */
+function formule(src, droit) {
+  let i = 0;
+  const esc = c => c === "<" ? "&lt;" : c === ">" ? "&gt;" : c === "&" ? "&amp;" : c;
+  const lettre = c => /[A-Za-zÀ-ÖØ-öø-ÿΑ-Ωα-ωϕϑ]/.test(c), grec = c => /[Α-Ωα-ωϕϑ]/.test(c);
+  function groupe(fin) {                       // lit jusqu'à fin (ou la fin de la chaîne)
+    let out = "";
+    while (i < src.length) {
+      if (fin && src.startsWith(fin, i)) { i += fin.length; return out; }
+      out += atome();
+    }
+    if (fin) throw new Error("formule : « " + fin + " » manquant dans " + src);
+    return out;
+  }
+  function bloc() {                            // {…}, ou un seul caractère / une lettre
+    if (src[i] === "{") { i++; return groupe("}"); }
+    const c = src[i++]; return c === undefined ? "" : (lettre(c) && grec(c) ? "<i>" + c + "</i>" : esc(c));
+  }
+  function atome() {
+    const c = src[i];
+    if (c === "{") {                           // {a}/{b} ou simple groupe
+      i++; const a = groupe("}");
+      if (src[i] === "/" && src[i + 1] === "{") { i += 2; const b = groupe("}"); return `<span class="fr"><span>${a}</span><span>${b}</span></span>`; }
+      return a;
+    }
+    if (c === "_" || c === "^") { i++; const sauve = droit; droit = true; const b = bloc(); droit = sauve; return c === "_" ? `<sub>${b}</sub>` : `<sup>${b}</sup>`; }
+    if (src.startsWith("((", i)) { i += 2; return `<span class="bp">(</span>${groupe("))")}<span class="bp">)</span>`; }
+    if (src.startsWith("[[", i)) { i += 2; return `<span class="bp">[</span>${groupe("]]")}<span class="bp">]</span>`; }
+    if (lettre(c)) {
+      let m = ""; while (i < src.length && lettre(src[i])) m += src[i++];
+      if (m.length === 1 && (!droit || grec(m))) return `<i>${m}</i>`;
+      return m;
+    }
+    if ("=+−×·≈≤≥<>".includes(c) && !droit) { i++; return `<span class="op">${esc(c)}</span>`; }
+    i++; return esc(c);
+  }
+  return groupe(null);
+}
+function maths(html) {
+  if (html == null) return html; html = String(html);
+  let out = "", i = 0, a;
+  while ((a = html.indexOf("{{", i)) >= 0) {
+    let j = a + 2, d = 0;
+    for (; j < html.length; j++) { if (html[j] === "{") d++; else if (html[j] === "}") { if (d === 0 && html[j + 1] === "}") break; d--; } }
+    if (j >= html.length) break;
+    out += html.slice(i, a) + `<span class="fx">${formule(html.slice(a + 2, j).trim())}</span>`; i = j + 2;
+  }
+  return out + html.slice(i);
 }
 function seeded(seed) { return () => (seed = (seed * 16807) % 2147483647) / 2147483647; }
 function niceTicks(min, max, n = 5) {
@@ -8408,6 +8503,7 @@ const TXT = Object.assign({
   prof: "Le prof a précisé",
   examen: "🎯 Pour l'examen",
   survol: "Hors de la liste du prof : lis-la une fois pour le contexte, sans y mettre d'énergie.",
+  renvoi: "Déjà vu en détail",
   ajout: "➕ Notion ajoutée pour couvrir la liste du prof, à partir de sources générales : valide-la avec tes notes de cours.",
   ficheLegende: "🎯 = demandé explicitement par le prof · 💤 = hors de sa liste, à survoler.",
   badges: " Badges des graphiques : « Données du cours » à connaître · « Calcul exact » fiable · « Modèle illustratif » pour la tendance seulement.",
@@ -8870,6 +8966,25 @@ function renderHome() {
   scrollTo(0, 0);
 }
 
+/* ---------- bloc « formules » d'une notion (v23) ---------- */
+function blocFormules(liste) {
+  const w = el("div", { class: "chart formules" });
+  w.append(el("div", { class: "chart-top" }, `<h3>${liste.length > 1 ? "Les formules, une à la fois" : "La formule, pas à pas"}</h3>`));
+  liste.forEach(F => {
+    const it = el("div", { class: "fx-item" });
+    if (F.nom) it.append(el("h4", {}, maths(F.nom)));
+    it.append(el("div", { class: "fx-bloc", role: "math", "aria-label": F.lire || F.f.replace(/[{}]/g, "") }, `<span class="fx">${formule(F.f)}</span>`));
+    if (F.mots) it.append(el("p", { class: "fx-mots" }, `<b>En mots</b> ${maths(F.mots)}`));
+    if (F.symboles) it.append(el("div", { class: "tbl-wrap" }, `<table class="res synth fx-sym"><thead><tr><th>Symbole</th><th>Ce que c'est</th><th>Unité</th></tr></thead><tbody>${F.symboles.map(([a, b, c]) => `<tr><td data-l="Symbole"><span class="fx">${formule(a)}</span></td><td data-l="Ce que c'est">${maths(b)}</td><td data-l="Unité">${maths(c || "—")}</td></tr>`).join("")}</tbody></table>`));
+    if (F.exemple) { const E = F.exemple, ex = el("div", { class: "fx-ex" });
+      ex.innerHTML = `<b>Exemple chiffré</b>${E.donnees ? `<p>${maths(E.donnees)}</p>` : ""}${E.etapes ? `<ol>${E.etapes.map(t => `<li>${maths(t)}</li>`).join("")}</ol>` : ""}${E.resultat ? `<p class="fx-res">${maths(E.resultat)}</p>` : ""}`;
+      it.append(ex); }
+    if (F.note) it.append(el("p", { class: "note" }, maths(F.note)));
+    w.append(it);
+  });
+  return w;
+}
+
 /* ---------- page d'un sujet ---------- */
 function renderModule(mod, cible) {
   stages.length = 0;
@@ -8907,15 +9022,28 @@ function renderModule(mod, cible) {
     if (s.prof) sec.append(el("div", { class: "prof" }, `<span class="lab">${TXT.prof}</span>${s.prof}`));
     if (s.examen) sec.append(el("div", { class: "exam" }, `<span class="lab">${TXT.examen}</span>${s.examen}`));
     if (s.ajout) sec.append(el("p", { class: "note ajout" }, TXT.ajout));
+    /* { renvoi: [["sujet", notion], …], renvoiTexte } (v20) : « Déjà vu » = boutons vers la notion où la matière est expliquée en entier ; on écrit ici seulement ce que ce cours ajoute */
+    if (s.renvoi) { const r = el("div", { class: "renvoi" }); r.append(el("span", { class: "lab" }, s.renvoiTexte || TXT.renvoi));
+      s.renvoi.forEach(([id, n]) => { const m = MODULES.find(x => x.id === id); if (!m || !m.sections[n]) return;
+        const b = el("button", { type: "button", class: "link" }, `Sujet ${MODULES.indexOf(m) + 1} · ${m.sections[n].titre} →`);
+        b.addEventListener("click", () => go(id + "/" + n)); r.append(b); });
+      sec.append(r); }
     const duo = el("div", { class: "duo" });
     const text = el("div", { class: "text" });
-    s.texte.slice(0, 2).forEach(t => text.append(el("p", {}, t)));
+    s.texte.slice(0, 2).forEach(t => text.append(el("p", {}, maths(t))));
     const plus = (s.texte.slice(2)).concat(s.plus || []);
-    if (s.cle) text.append(el("div", { class: "key" }, `<b>${s.cle.label}</b>${s.cle.html}`));
-    if (plus.length) { const d = el("details", { class: "plus" }); d.append(el("summary", {}, "Pour aller plus loin")); plus.forEach(t => d.append(el("p", {}, t))); text.append(d); }
+    if (s.cle) text.append(el("div", { class: "key" }, `<b>${s.cle.label}</b>${maths(s.cle.html)}`));
+    if (plus.length) { const d = el("details", { class: "plus" }); d.append(el("summary", {}, "Pour aller plus loin")); plus.forEach(t => d.append(el("p", {}, maths(t)))); text.append(d); }
     if (s.anim) duo.append(buildStage(s.anim)); else duo.style.gridTemplateColumns = "1fr";
     duo.append(text);
     sec.append(duo);
+    /* { tableau: { titre, entetes: [...], lignes: [[...]], note } } : tableau de synthèse pleine largeur sous le texte (HTML permis dans les cellules) */
+    if (s.tableau) { const tb = s.tableau, w = el("div", { class: "chart tableau" });
+      w.innerHTML = `${tb.titre ? `<div class="chart-top"><h3>${tb.titre}</h3></div>` : ""}<div class="tbl-wrap"><table class="res synth"><thead><tr>${tb.entetes.map(x => `<th>${x}</th>`).join("")}</tr></thead><tbody>${tb.lignes.map(l => `<tr>${l.map((x, j) => `<td data-l="${tb.entetes[j]}">${maths(x)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>${tb.note ? `<p class="note">${maths(tb.note)}</p>` : ""}`;
+      sec.append(w); }
+    /* { formules: [{ nom, f, mots, symboles: [[symbole, signification, unité]], exemple: { donnees, etapes: [...], resultat }, note }] } (v23) :
+       formule en grand et centrée (police mathématique, vraies fractions : syntaxe de formule), tableau des symboles, exemple chiffré pas à pas */
+    if (s.formules) sec.append(blocFormules(s.formules));
     if (s.graphique) sec.append(buildChart(s.graphique));
     if (s.widget) { const w = el("div", { class: "chart" }); s.widget(w); sec.append(w); }
     const tb = testBlock(mod, i); if (tb) sec.append(tb);
@@ -8927,7 +9055,7 @@ function renderModule(mod, cible) {
   if (MODULES[idx + 1]) {
     const nx = el("div", { class: "next" });
     const b = el("button", { type: "button" }, `Sujet ${idx + 2} : ${MODULES[idx + 1].titre} →`);
-    b.addEventListener("click", () => go(MODULES[idx + 1].id));
+    b.addEventListener("click", () => go(MODULES[idx + 1].id, { remplacer: true }));
     nx.append(b); app.append(nx); contenu.push(nx);
   }
   if (cible != null && secs[cible]) { requestAnimationFrame(() => secs[cible].scrollIntoView()); return; }   // arrivée depuis la liste du prof : contenu visible
@@ -8951,7 +9079,7 @@ function renderFiche() {
     const bloc = el("div", { class: "fiche-bloc" });
     bloc.append(el("h3", {}, b.titre));
     const dl = el("dl");
-    b.items.forEach(([k, v, n]) => { dl.append(el("dt", { class: n ? "f-" + n : "" }, k + (n ? " " + NIVEAUX[n].ic : "")), el("dd", { class: n ? "f-" + n : "" }, v)); });
+    b.items.forEach(([k, v, n]) => { dl.append(el("dt", { class: n ? "f-" + n : "" }, k + (n ? " " + NIVEAUX[n].ic : "")), el("dd", { class: n ? "f-" + n : "" }, maths(v))); });
     bloc.append(dl); grid.append(bloc);
   });
   ton(null); decor("page", head, "fiche");
@@ -9041,16 +9169,52 @@ function renderQuiz() {
   scrollTo(0, 0);
 }
 
-function go(id) { try { history.replaceState(null, "", id ? "#" + id : location.pathname + location.search); } catch (e) {} route(id); }
-function route(id) {
-  if (id === "fiche" && COURSE.fiche) return renderFiche();
-  if (id === "quiz") return renderQuiz();
-  if (id === "examen" && COURSE.examen) return renderExamen();
-  const [mid, si] = id.split("/");
-  const mod = MODULES.find(m => m.id === mid); mod ? renderModule(mod, si != null && si !== "" ? +si : null) : renderHome();
+/* ---------- navigation (v24) : chaque vue = une page de l'historique ----------
+   go(id) ajoute une entrée (#sujet, #sujet/notion, #fiche, #examen, #quiz) : le bouton « retour » du navigateur
+   ou du téléphone ramène à la vue d'avant, à l'endroit où on était (position de défilement gardée dans l'historique).
+   « Sujet suivant » remplace l'entrée (retour = liste des sujets, pas le sujet d'avant).
+   Lien direct vers un sujet : une entrée « liste des sujets » est glissée dessous, donc retour = liste du cours. */
+const NAV = "kitnav";
+let vueCourante = null, dernierId = null;
+function etatNav(extra) { return Object.assign({}, history.state || {}, { [NAV]: 1 }, extra || {}); }
+function memoPosition() { try { history.replaceState(etatNav({ y: scrollY }), ""); } catch (e) {} }
+function hashDe(id) { return id ? "#" + id : location.pathname + location.search; }
+function go(id, opts) {
+  opts = opts || {};
+  if (id === "" && vueCourante !== "" && history.state && history.state[NAV] && history.state.depuisAccueil) { history.back(); return; }   // « Tous les sujets » = retour
+  memoPosition();
+  const depuisAccueil = vueCourante === "" ? 1 : 0;
+  try {
+    if (opts.remplacer) history.replaceState({ [NAV]: 1, depuisAccueil: history.state && history.state.depuisAccueil }, "", hashDe(id));
+    else history.pushState({ [NAV]: 1, depuisAccueil }, "", hashDe(id));
+  } catch (e) {}
+  route(id);
 }
-window.addEventListener("hashchange", () => route(location.hash.slice(1)));
-route(location.hash.slice(1));
+function route(id, y) {
+  dernierId = id;
+  vueCourante = (id || "").split("/")[0] && (MODULES.some(m => m.id === id.split("/")[0]) || ["fiche", "quiz", "examen"].includes(id)) ? id : "";
+  if (id === "fiche" && COURSE.fiche) renderFiche();
+  else if (id === "quiz") renderQuiz();
+  else if (id === "examen" && COURSE.examen) renderExamen();
+  else { const [mid, si] = id.split("/");
+    const mod = MODULES.find(m => m.id === mid); mod ? renderModule(mod, si != null && si !== "" && y == null ? +si : null) : renderHome(); }
+  if (y != null) { scrollTo(0, y); requestAnimationFrame(() => scrollTo(0, y)); }
+}
+try { if ("scrollRestoration" in history) history.scrollRestoration = "manual"; } catch (e) {}
+let minuteurY; addEventListener("scroll", () => { clearTimeout(minuteurY); minuteurY = setTimeout(memoPosition, 400); }, { passive: true });   // position gardée aussi au rechargement
+window.addEventListener("popstate", e => { const st = e.state; route(location.hash.slice(1), st && st.y != null ? st.y : 0); });
+window.addEventListener("hashchange", () => { if (location.hash.slice(1) !== dernierId) route(location.hash.slice(1)); });   // lien #… tapé à la main
+(function depart() {
+  const id = location.hash.slice(1);
+  try {
+    if (id && !(history.state && history.state[NAV])) {          // arrivée par un lien direct : la liste des sujets passe dessous
+      history.replaceState({ [NAV]: 1 }, "", location.pathname + location.search);
+      history.pushState({ [NAV]: 1, depuisAccueil: 1 }, "", "#" + id);
+    } else if (!id) history.replaceState(etatNav(), "");
+  } catch (e) {}
+  const st = history.state;
+  route(id, st && st.y != null ? st.y : null);
+})();
 
 </script>
 </body>
