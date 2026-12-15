@@ -298,6 +298,13 @@ details.plus p{margin-top:8px;font-size:.92rem;color:var(--ink);max-width:62ch}
 .q-ecrit{width:100%;max-width:460px;box-sizing:border-box;font:inherit;font-size:.9rem;padding:7px 10px;border:1px solid var(--line);border-radius:4px;background:var(--bg);color:var(--ink);resize:vertical}
 .q-ecrit[readonly]{border-style:dashed;color:var(--muted)}
 .q-insiste{margin:0;font-size:.84rem;color:var(--alert)}
+.q-num{padding:10px 12px;border:1px dashed var(--sage);border-radius:4px}
+.q-num-l{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.q-num-in{max-width:180px;font-family:var(--mono)}
+.q-num-u{font-family:var(--mono);color:var(--muted)}
+.q-num .q-fb .ex-dem{margin-top:8px}
+.q-num .q-fb .ex-dem b{display:block;font:500 .7rem var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--steel);margin-bottom:4px}
+.q-num-e{margin:8px 0 0}
 .q-fb .q-corrige{display:block;font:500 .72rem var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
 .q-assoc{display:grid;gap:6px;max-width:620px}
 .q-paire{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:4px 10px;align-items:center;padding:6px 8px;border:1px solid var(--line);border-radius:4px;background:var(--bg);font-size:.88rem}
@@ -490,6 +497,7 @@ footer{border-top:2px solid var(--line);padding-top:12px}
 :root[data-partie="aluminium"]{--steel:#56697c;--rebar:#2f7a80}@media (prefers-color-scheme:dark){:root[data-partie="aluminium"]:not([data-theme="light"]){--steel:#b5c6d6;--rebar:#6cc4c8}}:root[data-partie="aluminium"][data-theme="dark"]{--steel:#b5c6d6;--rebar:#6cc4c8}
 :root[data-partie="bois"]{--steel:#7a4a1e;--rebar:#4f7d4a}@media (prefers-color-scheme:dark){:root[data-partie="bois"]:not([data-theme="light"]){--steel:#e0a96a;--rebar:#9ccf8e}}:root[data-partie="bois"][data-theme="dark"]{--steel:#e0a96a;--rebar:#9ccf8e}
 :root[data-partie="durable"]{--steel:#3f6b3a;--rebar:#2f7a80}@media (prefers-color-scheme:dark){:root[data-partie="durable"]:not([data-theme="light"]){--steel:#9fd08f;--rebar:#6cc4c8}}:root[data-partie="durable"][data-theme="dark"]{--steel:#9fd08f;--rebar:#6cc4c8}
+:root[data-partie="calculs"]{--steel:#2c5a85;--rebar:#b4532a}@media (prefers-color-scheme:dark){:root[data-partie="calculs"]:not([data-theme="light"]){--steel:#8fbbe0;--rebar:#e8925f}}:root[data-partie="calculs"][data-theme="dark"]{--steel:#8fbbe0;--rebar:#e8925f}
 </style>
 </head>
 <body>
@@ -499,7 +507,7 @@ const COURSE = {
   code: "GCI-1000",
   nom: "Matériaux de construction",
   storageKey: "gci1000",
-  footer: "Contenu tiré des diapos GCI-1000 (M. Jolin, J.-P. Bilodeau, M. Oudjene), des notes de cours « Acier de construction » V1.1 (A. Picard, M. Jolin) et du manuel Dosage et contrôle des mélanges de béton (DCMB). Développement durable : 3 vidéos d'Alexandre (Sustainability Illustrated en français) sur les 3 piliers, les ODD et l'économie circulaire.",
+  footer: "Contenu tiré des diapos GCI-1000 (M. Jolin, J.-P. Bilodeau, M. Oudjene), des notes de cours « Acier de construction » V1.1 (A. Picard, M. Jolin) et du manuel Dosage et contrôle des mélanges de béton (DCMB). Développement durable : 3 vidéos d'Alexandre (Sustainability Illustrated en français) sur les 3 piliers, les ODD et l'économie circulaire. Sujets « Calculs » : exercices et solutionnaires du prof (Exercices – Béton 1 à 6, Exercices : Acier #1) refaits pas à pas, et exercices maison avec d'autres valeurs.",
   confiance: "diagnostic",
   parties: [
     { id: "base", titre: "Notions de base" },
@@ -510,7 +518,8 @@ const COURSE = {
     { id: "acier", titre: "L'acier de construction" },
     { id: "aluminium", titre: "L'aluminium" },
     { id: "bois", titre: "Le bois" },
-    { id: "durable", titre: "Le développement durable" }
+    { id: "durable", titre: "Le développement durable" },
+    { id: "calculs", titre: "Les calculs, sujet par sujet" }
   ],
   fiche: [
     { titre: "Notions de base", items: [
@@ -2525,6 +2534,36 @@ function diagrammeWidget(box, cfg) {
   bR.addEventListener("click", () => { pose = {}; sel = null; verif = false; solution = null; melange(); rendre(); });
   rendre();
 }
+
+/* GCI-1000 : outils des sujets « Calculs » (v26)
+   CALC.anim(alt, lignes)   : animation « bande de calcul » : les lignes apparaissent une à une (données → formule → résultat) ;
+                              lignes = [["Données", "F = 60 kN · d = 20 mm"], …], la dernière est encadrée comme résultat.
+   CALC.methode(lignes, note): tableau « La méthode, étape par étape » : [[étape, ce qu'on fait, piège à éviter], …]
+   CALC.n(v, d)             : nombre à la québécoise (virgule décimale, espace des milliers), d décimales.
+   Les exercices sont calculés en JavaScript dans chaque module : la démarche affichée et la réponse viennent du même calcul. */
+const CALC = {
+  n: (v, d = 1) => fr(v, d),
+  anim(alt, lignes) {
+    return { ratio: 0.62, alt, draw(ctx, t, w, h) {
+      const n = lignes.length, pas = 1.3, T = n * pas + 3.2, u = t % T, x0 = w * 0.05, bw = w * 0.9, y0 = 10, rh = (h - 20) / n;
+      D.rect(ctx, x0, y0 - 4, bw, h - 12, C.surface, C.line, 1);
+      for (let gx = x0 + 12; gx < x0 + bw; gx += 12) D.line(ctx, [[gx, y0 - 4], [gx, h - 16]], C.line + "55", 0.5);
+      lignes.forEach(([lab, val], i) => {
+        const a = clamp((u - i * pas) / 0.5, 0, 1); if (a <= 0) return;
+        const y = y0 + i * rh, fin = i === n - 1;
+        D.alpha(ctx, a, () => {
+          if (fin) D.rect(ctx, x0 + 6, y + 2, bw - 12, rh - 6, C.sage + "22", C.sage, 2);
+          D.text(ctx, (fin ? "▶ " : (i + 1) + ". ") + lab, x0 + 14, y + rh * 0.38, { size: 10, color: fin ? C.sage : C.muted, weight: fin ? 600 : 400 });
+          D.text(ctx, val, x0 + 14, y + rh * 0.78, { size: Math.min(14, Math.max(10, w / 30)), color: C.ink, weight: fin ? 700 : 500 });
+        });
+      });
+    }};
+  },
+  methode(lignes, note) {
+    return { titre: "La méthode, étape par étape", entetes: ["Étape", "Ce qu'on fait", "Piège à éviter"],
+      lignes: lignes.map((l, i) => [`<strong>${i + 1}.</strong> ${l[0]}`, l[1], l[2] || "—"]), note };
+  }
+};
 
 /* ===================== Module 1 — Notions de base ===================== */
 MODULES.push({
@@ -7079,6 +7118,1073 @@ MODULES.push({
   ]
 });
 
+/* ===================== Module 24 — Calculs : contraintes, déformations, dilatation, flexion (v26) ===================== */
+MODULES.push((() => {
+  const n = CALC.n, PI = Math.PI;
+  /* exercices du prof (Exercices : Acier #1) : démarches refaites pas à pas */
+  const A25 = PI * 25 ** 2 / 4, Py = 350 * A25 / 1000, ey = 350 / 200000;
+  const tS = 250000 / (200 * 90), Amin = 250000 * 10000 / (200000 * 9), tD = Amin / 90;
+  const dl6a = 60000 * 400 / (400 * 200000), dl6b = 60000 * 100 / (200 * 200000);
+  /* exercices maison */
+  const a1 = PI * 20 ** 2 / 4, s1 = 50000 / a1, e1 = s1 / 200000, d1 = e1 * 4000;
+  const t2s = 180000 / (150 * 60), t2d = 180000 * 3000 / (200000 * 3) / 60;
+  const d3 = 40000 * 1500 / (400 * 200000) + 40000 * 500 / (250 * 200000);
+  const a4 = PI * 16 ** 2 / 4, p4 = 300 * a4 / 1000;
+  const nu1 = 396 / 1200, G1 = 70 / (2 * (1 + 0.33)), dd = 0.3 * 150 / 200000 * 20 * 1000;
+  const dlA = 24e-6 * 12000 * 35, sB = 200000 * 11.7e-6 * 30, dlP = 11.7e-6 * 60000 * 65;
+  return {
+  id: "calc-mecanique",
+  partie: "calculs",
+  titre: "Calculs : contraintes, déformations, dilatation et flexion",
+  resume: "Les calculs de base de tout le cours, avec la méthode, les pièges d'unités, les exercices du prof refaits pas à pas et des exercices pour t'entraîner.",
+  sources: "diapos « Notions de base » et « Acier » (GCI-1000) ; Exercices : Acier #1 et son solutionnaire ; notes « Acier de construction » (propriétés physiques)",
+  sections: [
+  {
+    titre: "Contrainte, déformation et allongement",
+    anim: CALC.anim("Bande de calcul : aire, contrainte, déformation puis allongement d'une barre tendue", [["Données", "F = 125 kN · d = 25 mm · L = 10 m"], ["Aire (diamètre !)", "A = π·25²/4 = 490,9 mm²"], ["Contrainte", "σ = 125 000 / 490,9 = 254,6 MPa"], ["Déformation", "ε = 254,6 / 200 000 = 1,27 × 10⁻³"], ["Allongement", "ΔL = ε·L = 12,7 mm"]]),
+    renvoi: [["notions-base", 0], ["acier-proprietes", 1]], renvoiTexte: "La théorie",
+    texte: [
+      "C'est le calcul de base du cours : une force sur une aire donne une contrainte {{σ = F / A}} ; la loi de Hooke donne la déformation {{ε = σ / E}} ; la longueur donne l'allongement {{ΔL = ε · L = F L / (A E)}}. Tant que {{σ < F_y}}, tout est élastique ; à {{σ = F_y}}, la barre plastifie.",
+      "Trois réflexes évitent presque toutes les erreurs : tout mettre en <strong>N et en mm</strong> (1 MPa = 1 N/mm², E = 200 000 MPa), prendre le <strong>diamètre</strong> dans {{A = π d^2 / 4}}, et faire <strong>un tronçon à la fois</strong> quand la section change ({{ΔL = Σ F L_i / (A_i E)}}). Quand un problème donne deux exigences (contrainte et allongement), on calcule les deux et on garde la plus sévère."
+    ],
+    tableau: CALC.methode([
+      ["Convertir", "F en N (1 kN = 1000 N), longueurs en mm, E en MPa (200 GPa = 200 000 MPa)", "garder des kN avec des mm² : résultat 1000 fois trop petit"],
+      ["Aire", "rond plein : {{A = π d^2 / 4}} ; plat : {{A = b × t}} ; section trouée : on enlève le trou", "mettre le rayon à la place du diamètre, ou oublier le /4"],
+      ["Contrainte", "{{σ = F / A}} (MPa)", "comparer à {{F_u}} au lieu de {{F_y}} pour la plastification"],
+      ["Déformation", "{{ε = σ / E}} (sans unité ; × 10⁶ pour des µε)", "E en GPa dans la formule : ε 1000 fois trop grande"],
+      ["Allongement", "{{ΔL = ε L}} ; plusieurs tronçons : on additionne les ΔL", "prendre une seule aire pour toute la barre"],
+      ["Dimensionner", "isoler A (ou t) dans chaque critère, puis garder la <strong>plus grande</strong> aire", "garder le plus petit des deux résultats"]
+    ]),
+    formules: [
+      { nom: "Allongement d'une barre en traction", f: "ΔL = {F · L}/{A · E}", lire: "delta L égale F fois L sur A fois E",
+        mots: "c'est {{σ = F/A}}, {{ε = σ/E}} et {{ΔL = ε L}} réunies en une seule ligne. Plus la barre est longue ou chargée, plus elle s'allonge ; plus elle est grosse ou rigide, moins elle s'allonge.",
+        symboles: [["ΔL", "allongement", "mm"], ["F", "force de traction", "N"], ["L", "longueur du tronçon", "mm"], ["A", "aire de la section", "mm²"], ["E", "module d'élasticité (acier : 200 000)", "MPa"]] }
+    ],
+    exemples: [
+      { titre: "Exercice du prof (Acier #1, no 1) : tige de 350W", apres: 0, donnees: ["tige ronde φ = 25 mm, L = 10 m, acier 350W : {{F_y = 350}} MPa, E = 200 000 MPa", "on demande : charge de plastification, déformation, charge de rupture et allongement"],
+        etapes: [["Aire de la tige", `{{A = π × 25^2 / 4}} = ${n(A25, 1)} mm²`], ["a) Plastification : σ atteint {{F_y}}", `{{P_y = F_y · A}} = 350 × ${n(A25, 1)} = ${n(Py * 1000, 0)} N = ${n(Py, 1)} kN`], ["b) Déformation à cet instant", `{{ε_y = F_y / E}} = 350 / 200 000 = ${n(ey, 5)}`], ["c) Rupture, comportement idéalisé (élastique parfaitement plastique : pas d'écrouissage)", `la contrainte ne dépasse jamais {{F_y}} : charge de rupture = ${n(Py, 1)} kN`], ["d) Allongement au début de la plastification", `{{ΔL = ε_y · L}} = ${n(ey, 5)} × 10 000 = ${n(ey * 10000, 1)} mm`]],
+        resultat: `${n(Py, 1)} kN · ${n(ey, 5)} · ${n(Py, 1)} kN · ${n(ey * 10000, 1)} mm (réponses du solutionnaire).`,
+        note: `Le solutionnaire suppose un acier idéalisé. Avec la vraie courbe, l'écrouissage ferait monter la charge jusqu'à {{F_u · A}} = 450 × ${n(A25, 1)} ≈ ${n(450 * A25 / 1000, 0)} kN, avec un allongement bien plus grand (εr ≥ 15 %) : si l'énoncé ne précise pas, demande quelle hypothèse le prof veut.` },
+      { titre: "Exercice du prof (Acier #1, no 2) : épaisseur d'un plat", apres: 1, donnees: ["plat de 90 mm de largeur, épaisseur t inconnue, L = 10 m, F = 250 kN, E = 200 000 MPa", "exigences : σ ≤ 200 MPa et ΔL ≤ 9 mm"],
+        etapes: [["Critère de contrainte : {{A ≥ F / σ_{adm}}}", `{{A ≥ 250 000 / 200}} = 1250 mm² → {{t ≥ 1250 / 90}} = ${n(tS, 2)} mm`], ["Critère d'allongement : {{A ≥ F L / (E · ΔL_{max})}}", `{{A ≥ 250 000 × 10 000 / (200 000 × 9)}} = ${n(Amin, 1)} mm² → {{t ≥ ${n(Amin, 1)} / 90}} = ${n(tD, 2)} mm`], ["Garder le plus sévère (la plus grande épaisseur)", `max(${n(tS, 2)} ; ${n(tD, 2)}) = ${n(tD, 2)} mm`]],
+        resultat: `t = ${n(tD, 2)} mm : c'est l'allongement qui gouverne (réponse du solutionnaire).` },
+      { titre: "Exercice du prof (Acier #1, no 6) : éprouvette trouée", apres: 1, donnees: ["section 0,2 × 0,2 dm = 20 × 20 mm = 400 mm² sur 2 + 2 dm = 400 mm de longueur", "au centre, 1 dm = 100 mm avec une ouverture de 0,1 dm : il reste 10 × 20 = 200 mm²", "F = 60 kN, E = 200 000 MPa"],
+        etapes: [["Convertir les décimètres (1 dm = 100 mm)", "pleine section : 20 × 20 = 400 mm² ; section trouée : (20 − 10) × 20 = 200 mm²"], ["Tronçons pleins (2 × 200 mm)", `{{ΔL_1 = 60 000 × 400 / (400 × 200 000)}} = ${n(dl6a, 2)} mm`], ["Tronçon troué (100 mm)", `{{ΔL_2 = 60 000 × 100 / (200 × 200 000)}} = ${n(dl6b, 2)} mm`], ["Additionner", `${n(dl6a, 2)} + ${n(dl6b, 2)} = ${n(dl6a + dl6b, 2)} mm`]],
+        resultat: `ΔL = ${n(dl6a + dl6b, 2)} mm (réponse du solutionnaire).` }
+    ],
+    cle: { label: "À retenir", html: "{{σ = F/A}} · {{ε = σ/E}} · {{ΔL = F L/(A E)}} · <strong>N, mm, MPa</strong> · section variable : un ΔL par tronçon · deux exigences : on garde la plus grande aire" },
+    quiz: [
+      { q: "Une tige d'acier de {{φ = 20}} mm et de 4 m de longueur porte une traction de 50 kN ({{E = 200}} GPa). Quel est son allongement ?", num: d1, unite: "mm", dec: 2,
+        etapes: [["Aire", `{{A = π × 20^2 / 4}} = ${n(a1, 1)} mm²`], ["Contrainte", `{{σ = 50 000 / ${n(a1, 1)}}} = ${n(s1, 1)} MPa`], ["Déformation", `{{ε = ${n(s1, 1)} / 200 000}} = ${n(e1 * 1e6, 0)} × 10⁻⁶`], ["Allongement", `{{ΔL = ε × 4000}} = ${n(d1, 2)} mm`]],
+        pieges: [[50000 * 4000 / (PI * 400 * 200000), "aire sans le /4 ({{π d^2}}) : section 4 fois trop grande."], [50000 * 4000 / (PI * 100 / 4 * 200000), "le rayon (10 mm) mis à la place du diamètre dans {{π d^2/4}}."], [d1 / 1000, "longueur gardée en mètres : le résultat est en m, pas en mm."]],
+        e: `σ = ${n(s1, 0)} MPa < 300 ou 350 MPa : la tige reste élastique, la loi de Hooke s'applique.` },
+      { q: "Un plat d'acier de 60 mm de largeur et de 3 m de longueur porte 180 kN. La contrainte ne doit pas dépasser 150 MPa et l'allongement 3 mm ({{E = 200 000}} MPa). Quelle épaisseur minimale faut-il ?", num: Math.max(t2s, t2d), unite: "mm", dec: 1,
+        etapes: [["Critère de contrainte", `{{A ≥ 180 000 / 150}} = 1200 mm² → {{t ≥ 1200 / 60}} = ${n(t2s, 1)} mm`], ["Critère d'allongement", `{{A ≥ 180 000 × 3000 / (200 000 × 3)}} = 900 mm² → {{t ≥ 900 / 60}} = ${n(t2d, 1)} mm`], ["Le plus sévère", `max(${n(t2s, 1)} ; ${n(t2d, 1)}) = ${n(Math.max(t2s, t2d), 1)} mm`]],
+        pieges: [[t2d, "c'est le critère d'allongement seul : il faut satisfaire les deux, donc garder la plus grande épaisseur."]],
+        e: "Ici, c'est la contrainte qui gouverne (dans l'exercice du prof, c'était l'allongement) : on ne peut pas le deviner d'avance, on calcule les deux." },
+      { q: "Une barre d'acier de 2 m a 1,5 m de section 400 mm² et 0,5 m de section 250 mm². Quel est son allongement sous 40 kN ({{E = 200 000}} MPa) ?", num: d3, unite: "mm", dec: 2,
+        etapes: [["Tronçon 1", `{{ΔL_1 = 40 000 × 1500 / (400 × 200 000)}} = ${n(40000 * 1500 / (400 * 200000), 2)} mm`], ["Tronçon 2", `{{ΔL_2 = 40 000 × 500 / (250 × 200 000)}} = ${n(40000 * 500 / (250 * 200000), 2)} mm`], ["Somme", `${n(d3, 2)} mm`]],
+        pieges: [[40000 * 2000 / (400 * 200000), "toute la barre calculée avec 400 mm² : le tronçon mince s'allonge plus."], [40000 * 2000 / (250 * 200000), "toute la barre calculée avec 250 mm²."]],
+        e: "La même force traverse les deux tronçons ; chacun s'allonge selon sa propre aire." },
+      { q: "Une barre ronde de 16 mm de diamètre est en acier 300W (Fy = 300 MPa, Fu = 450 MPa). Quelle traction la fait plastifier ?", o: [`${n(p4, 1)} kN`, `${n(300 * PI * 256 / 1000, 1)} kN`, `${n(300 * PI * 64 / 4 / 1000, 1)} kN`, `${n(450 * a4 / 1000, 1)} kN`], r: 0,
+        oe: [`Exact : A = π × 16²/4 = ${n(a4, 1)} mm², P = 300 × ${n(a4, 1)} N.`, "Piège : aire π d² sans le /4.", "Piège : rayon (8 mm) mis à la place du diamètre.", "Piège : Fu donne la rupture (avec écrouissage), pas la plastification."],
+        e: "Plastification = σ atteint Fy ; on se sert de Fu pour la rupture." }
+    ],
+    diag: { q: "Un acier (E = 200 GPa) est sollicité à 200 MPa. Quelle est sa déformation ?", o: ["1,0 × 10⁻³", "1,0 × 10⁻²", "1,0", "1,0 × 10⁻⁶"], r: 0,
+      p: ["", "erreur d'une puissance de 10 en convertissant les GPa.", "E laissé en GPa (200 / 200) : il faut 200 000 MPa.", "conversion faite deux fois (MPa vers Pa en haut seulement)."], e: "ε = σ/E = 200 / 200 000 = 0,001 = 1000 µε." }
+  },
+  {
+    titre: "Coefficient de Poisson et module de cisaillement",
+    anim: CALC.anim("Bande de calcul : coefficient de Poisson puis module de cisaillement", [["Jauges", "εx = 1200 µε · εy = −396 µε"], ["Poisson", "ν = −εy / εx = 396 / 1200"], ["Résultat 1", "ν = 0,33 (aluminium)"], ["Cisaillement", "G = E / [2 (1 + ν)] = 70 / 2,66"], ["Résultat", "G ≈ 26 GPa"]]),
+    renvoi: [["notions-base", 1]], renvoiTexte: "La théorie et l'exemple 2 des diapos",
+    texte: [
+      "Le coefficient de Poisson compare la contraction latérale à l'allongement : {{ν = −ε_y / ε_x}}. Le signe moins rend ν positif, puisque {{ε_y}} est négative en traction. Pour un matériau isotrope, il relie E au module de cisaillement : {{G = E / [2 (1 + ν)]}}.",
+      "Repères pour vérifier un résultat : ν va de 0 à 0,5 (métaux ≈ 0,3, béton 0,10 à 0,20) ; acier : E = 200 GPa, G = 77 GPa ; aluminium : 70 et 26 GPa. Un ν négatif ou supérieur à 0,5 signale une erreur de signe ou une division à l'envers."
+    ],
+    tableau: CALC.methode([
+      ["Lire les jauges", "{{ε_x}} dans le sens de la charge (positive en traction), {{ε_y}} en travers (négative)", "les µε : 965 µε = 965 × 10⁻⁶"],
+      ["Poisson", "{{ν = −ε_y / ε_x}}", "diviser à l'envers ({{ε_x / ε_y}}) : on obtient plus de 1"],
+      ["Module E (si σ connue)", "{{E = σ / ε_x}} : la déformation <strong>axiale</strong>", "utiliser {{ε_y}}"],
+      ["Cisaillement", "{{G = E / [2 (1 + ν)]}} ; inversement {{ν = E / (2G) − 1}}", "oublier le 2 ou le (1 + ν)"],
+      ["Changement de diamètre", "{{ε_y = −ν ε_x}}, puis {{Δd = ε_y × d}}", "oublier ν : on obtiendrait l'allongement relatif, pas la contraction"]
+    ]),
+    exemples: [
+      { titre: "Contraction du diamètre d'une barre tendue", apres: 1, donnees: ["barre d'acier φ = 20 mm, σ = 150 MPa, E = 200 000 MPa, ν = 0,3"],
+        etapes: [["Déformation axiale", "{{ε_x = 150 / 200 000}} = 7,5 × 10⁻⁴"], ["Déformation latérale", "{{ε_y = −0,3 × 7,5 × 10^{−4}}} = −2,25 × 10⁻⁴"], ["Variation du diamètre", `{{Δd = −2,25 × 10^{−4} × 20}} = −${n(dd / 1000, 4)} mm`]],
+        resultat: `Le diamètre diminue de ${n(dd, 1)} µm : c'est minuscule, d'où l'usage de jauges électriques.` }
+    ],
+    cle: { label: "À retenir", html: "{{ν = −ε_y/ε_x}} (0 à 0,5) · {{E = σ/ε_x}} · {{G = E/[2(1 + ν)]}} · acier 200 / 77 GPa · aluminium 70 / 26 GPa" },
+    quiz: [
+      { q: "Sur une éprouvette d'aluminium tendue, les jauges lisent {{ε_x = 1200}} µε et {{ε_y = −396}} µε. Quel est le coefficient de Poisson ?", num: nu1, dec: 2,
+        etapes: [["Formule", "{{ν = −ε_y / ε_x}}"], ["Calcul", `{{ν = 396 / 1200}} = ${n(nu1, 2)}`]],
+        pieges: [[-nu1, "le signe : ν est positif, c'est le moins de la formule qui annule le signe de {{ε_y}}."], [1200 / 396, "division à l'envers : ν ne peut pas dépasser 0,5."]],
+        e: "0,33 : valeur typique de l'aluminium (CSA S157)." },
+      { q: "Un aluminium a {{E = 70}} GPa et {{ν = 0,33}}. Quel est son module de cisaillement G ?", num: G1, unite: "GPa", dec: 1,
+        etapes: [["Formule", "{{G = E / [2 (1 + ν)]}}"], ["Dénominateur", "{{2 × 1,33 = 2,66}}"], ["Calcul", `{{G = 70 / 2,66}} = ${n(G1, 1)} GPa`]],
+        pieges: [[70 / 1.33, "le 2 oublié au dénominateur."], [35, "le (1 + ν) oublié : 70 / 2."]],
+        e: "≈ 26 GPa, environ le tiers de celui de l'acier (77 GPa), comme E." },
+      { q: "De combien de micromètres le diamètre d'une barre d'acier de 20 mm diminue-t-il sous 150 MPa ({{E = 200}} GPa, {{ν = 0,3}}) ?", num: dd, unite: "µm", dec: 1,
+        etapes: [["{{ε_x}}", "150 / 200 000 = 7,5 × 10⁻⁴"], ["{{ε_y = −ν ε_x}}", "−2,25 × 10⁻⁴"], ["{{Δd = ε_y · d}}", `2,25 × 10⁻⁴ × 20 mm = ${n(dd / 1000, 4)} mm = ${n(dd, 1)} µm`]],
+        pieges: [[15, "ν oublié : 7,5 × 10⁻⁴ × 20 mm = 15 µm, c'est l'allongement relatif appliqué au diamètre."]],
+        e: "La contraction latérale vaut ν fois la déformation axiale." },
+      { q: "Un acier a E = 200 GPa et G = 77 GPa. Quel coefficient de Poisson en déduis-tu ?", o: [n(200 / 154 - 1, 2), n(200 / 154, 2), n(77 / 200, 2), n(154 / 200, 2)], r: 0,
+        oe: ["Exact : ν = E/(2G) − 1 = 1,30 − 1.", "Piège : le « − 1 » oublié (ν > 0,5 est impossible).", "Piège : G/E n'a pas de sens ici.", "Piège : 2G/E, la formule à l'envers."],
+        e: "On isole ν dans G = E/[2(1 + ν)] : 1 + ν = E/(2G)." }
+    ],
+    diag: { q: "Jauges : εx = 500 µε (axiale) et εy = −150 µε. Coefficient de Poisson ?", o: ["0,30", "−0,30", "3,33", "0,15"], r: 0,
+      p: ["", "le signe moins de la formule oublié.", "division à l'envers (εx/εy).", "on a divisé par 1000 au lieu de faire le rapport."], e: "ν = 150/500 = 0,30." }
+  },
+  {
+    titre: "Dilatation thermique, libre ou empêchée",
+    anim: CALC.anim("Bande de calcul : allongement thermique libre puis contrainte si la barre est bloquée", [["Données", "acier · L = 15 m · ΔT = 25 °C"], ["Libre", "ΔL = α·L·ΔT = 11,7×10⁻⁶ × 15 000 × 25"], ["Résultat 1", "ΔL = 4,4 mm"], ["Bloquée (ΔT = 40 °C)", "σ = E·α·ΔT = 200 000 × 11,7×10⁻⁶ × 40"], ["Résultat", "σ ≈ 94 MPa"]]),
+    renvoi: [["acier-proprietes", 0], ["aluminium-alliages", 3]], renvoiTexte: "La théorie et l'exemple des notes",
+    texte: [
+      "Libre de bouger, une pièce s'allonge de {{ΔL = α · L · ΔT}}. Si on l'en empêche (appuis bloqués), la déformation empêchée devient une contrainte : {{σ = E · α · ΔT}}, qui ne dépend <strong>pas</strong> de la longueur.",
+      "Valeurs : acier {{α = 11,7 × 10^{−6}}} /°C, {{E = 200 000}} MPa ; aluminium {{α ≈ 24 × 10^{−6}}} /°C, {{E = 70 000}} MPa. L'aluminium se dilate deux fois plus, mais il est trois fois moins rigide : bloqué, il développe <strong>moins</strong> de contrainte que l'acier."
+    ],
+    tableau: CALC.methode([
+      ["Écart de température", "{{ΔT = T_{max} − T_{min}}} (de −30 °C à +35 °C : 65 °C)", "soustraire les valeurs absolues (35 − 30 = 5)"],
+      ["Allongement libre", "{{ΔL = α L ΔT}}, L en mm → ΔL en mm", "L laissée en m : ΔL en m"],
+      ["Contrainte si bloquée", "{{σ = E α ΔT}} (MPa), indépendante de L", "multiplier aussi par L"],
+      ["Choisir α et E", "même matériau pour les deux", "α de l'aluminium avec E de l'acier"]
+    ]),
+    cle: { label: "À retenir", html: "{{ΔL = α L ΔT}} · bloquée : {{σ = E α ΔT}} · acier 2,34 MPa/°C · aluminium 1,68 MPa/°C · joints d'expansion" },
+    quiz: [
+      { q: "Une main courante en aluminium de 12 m subit une hausse de 35 °C ({{α = 24 × 10^{−6}}} /°C). De combien s'allonge-t-elle si elle est libre ?", num: dlA, unite: "mm", dec: 1,
+        etapes: [["Formule", "{{ΔL = α L ΔT}}"], ["Calcul (L en mm)", `24 × 10⁻⁶ × 12 000 × 35 = ${n(dlA, 1)} mm`]],
+        pieges: [[11.7e-6 * 12000 * 35, "α de l'acier : l'aluminium se dilate deux fois plus."], [dlA / 1000, "L gardée en mètres : 0,010 m = 10 mm."]],
+        e: "≈ 1 cm sur 12 m : il faut prévoir du jeu aux fixations." },
+      { q: "Une barre d'acier est bloquée entre deux appuis rigides puis chauffée de 30 °C. Quelle contrainte de compression se développe ?", num: sB, unite: "MPa", dec: 1,
+        etapes: [["Formule", "{{σ = E α ΔT}}"], ["Calcul", `200 000 × 11,7 × 10⁻⁶ × 30 = ${n(sB, 1)} MPa`]],
+        pieges: [[70000 * 24e-6 * 30, "E et α de l'aluminium."], [200 * 11.7e-6 * 30, "E laissé en GPa : le résultat sort en GPa, pas en MPa."]],
+        e: "≈ 70 MPa sans aucune charge : c'est pourquoi on laisse les ponts se dilater." },
+      { q: "Un pont d'acier de 60 m doit fonctionner de −30 °C à +35 °C. Quel mouvement total le joint d'expansion doit-il permettre ?", num: dlP, unite: "mm", dec: 0, tol: 0.03,
+        etapes: [["Écart de température", "{{ΔT = 35 − (−30)}} = 65 °C"], ["Mouvement", `11,7 × 10⁻⁶ × 60 000 × 65 = ${n(dlP, 1)} mm`]],
+        pieges: [[11.7e-6 * 60000 * 5, "ΔT = 35 − 30 = 5 °C : le signe de −30 °C oublié."], [11.7e-6 * 60000 * 35, "ΔT = 35 °C, comme si on partait de 0 °C."]],
+        e: "≈ 46 mm : le joint doit absorber près de 5 cm." },
+      { q: "Deux barres identiques, une en acier, une en aluminium, sont bloquées puis chauffées du même ΔT. Laquelle développe la plus grande contrainte ?", o: ["l'acier, ≈ 2,3 MPa par °C contre ≈ 1,7", "l'aluminium, ≈ 3,4 MPa par °C contre ≈ 2,3", "aucune, les deux ≈ 2,3 MPa par °C", "l'aluminium, ≈ 1,7 MPa par °C contre ≈ 1,2"], r: 0,
+        oe: ["Exact : E α vaut 200 000 × 11,7 × 10⁻⁶ = 2,34 pour l'acier et 70 000 × 24 × 10⁻⁶ = 1,68 pour l'aluminium.", "Piège : α doublé, mais E gardé à 70 000 × 48 × 10⁻⁶ : faux.", "Piège : la contrainte dépend de E et de α, qui diffèrent.", "Piège : l'aluminium ne développe pas la plus grande contrainte."],
+        e: "L'aluminium se dilate deux fois plus, mais il est trois fois plus souple : la contrainte bloquée est plus faible." }
+    ],
+    diag: { q: "Une poutre d'acier libre de 10 m se réchauffe de 20 °C (α = 11,7 × 10⁻⁶ /°C). Allongement ?", o: ["2,3 mm", "23,4 mm", "0,23 mm", "4,8 mm"], r: 0,
+      p: ["", "erreur d'une puissance de 10.", "L prise en dm ou erreur de puissance.", "α de l'aluminium."], e: "ΔL = 11,7 × 10⁻⁶ × 10 000 × 20 = 2,34 mm." }
+  },
+  {
+    titre: "Moment de flexion des essais 3 et 4 points",
+    anim: CALC.anim("Bande de calcul : moment maximal en flexion 3 points et 4 points", [["Données", "P = 30 kN · L = 450 mm"], ["3 points", "M = P·L / 4 = 3375 kN·mm"], ["4 points (tiers)", "M = P·L / 6 = 2250 kN·mm"], ["Rapport", "M₃ / M₄ = 6 / 4 = 1,5"], ["Résultat", "4 points : M = 2,25 kN·m"]]),
+    renvoi: [["notions-base", 3]], renvoiTexte: "Les essais",
+    texte: [
+      "Pour une poutre simplement appuyée de portée L : en <strong>3 points</strong> (charge P au centre), le moment maximal est {{M = P L / 4}}, au centre seulement ; en <strong>4 points</strong> (P répartie en deux charges P/2 aux tiers), {{M = P L / 6}}, constant sur tout le tiers central.",
+      "Unités : P en kN et L en m donnent des kN·m ; P en kN et L en mm donnent des kN·mm (÷ 1000 pour des kN·m). En 4 points, chaque appui reprend P/2 et chaque charge vaut P/2 : {{M = (P/2)(L/3) = P L/6}}."
+    ],
+    tableau: CALC.methode([
+      ["Identifier l'essai", "3 points : une charge au centre ; 4 points : deux charges aux tiers", "confondre les deux formules"],
+      ["Moment", "3 points : {{P L / 4}} ; 4 points : {{P L / 6}}", "{{P L}} ou {{P L / 8}} (charge répartie)"],
+      ["Unités", "kN × m = kN·m ; kN × mm = kN·mm = 0,001 kN·m", "laisser des kN·mm en disant kN·m"]
+    ]),
+    cle: { label: "À retenir", html: "3 points : {{M = P L/4}} au centre · 4 points : {{M = P L/6}}, constant au tiers central · à charge égale, le 3 points donne 1,5 fois plus de moment" },
+    quiz: [
+      { q: "Une poutre de 3 m de portée est chargée au centre par 24 kN (flexion 3 points). Quel est le moment maximal ?", num: 18, unite: "kN·m", dec: 1,
+        etapes: [["Formule 3 points", "{{M = P L / 4}}"], ["Calcul", "24 × 3 / 4 = 18 kN·m"]],
+        pieges: [[12, "formule du 4 points (P L / 6)."], [72, "P × L sans le /4."]], e: "Le moment est maximal sous la charge, au centre." },
+      { q: "Un prisme de béton de 450 mm de portée casse à 30 kN en flexion 4 points (charges aux tiers). Quel moment maximal en kN·m ?", num: 2.25, unite: "kN·m", dec: 2,
+        etapes: [["Formule 4 points", "{{M = P L / 6}}"], ["Calcul", "30 × 450 / 6 = 2250 kN·mm"], ["Conversion", "2250 kN·mm = 2,25 kN·m"]],
+        pieges: [[3.375, "formule du 3 points (P L / 4)."], [2250, "kN·mm non convertis."]], e: "En 4 points, ce moment règne sur tout le tiers central." }
+    ],
+    diag: { q: "Flexion 3 points : P = 10 kN au centre d'une portée de 600 mm. Moment maximal ?", o: ["1,5 kN·m", "1,0 kN·m", "6,0 kN·m", "0,75 kN·m"], r: 0,
+      p: ["", "formule du 4 points (PL/6).", "P × L sans diviser.", "PL/8 : c'est pour une charge répartie."], e: "M = 10 × 0,6 / 4 = 1,5 kN·m." }
+  }
+  ]};
+})());
+
+/* ===================== Module 25 — Calculs : granulats (v26) ===================== */
+MODULES.push((() => {
+  const n = CALC.n;
+  const TAMIS = ["10 mm", "5 mm", "2,5 mm", "1,25 mm", "630 µm", "315 µm", "160 µm"];
+  const cum = ms => { let c = 0; const tot = ms.reduce((a, b) => a + b, 0); return ms.map(m => (c += m, 100 * c / tot)); };
+  /* exemple : 500 g (dernier = fond) */
+  const mEx = [0, 15, 60, 90, 110, 120, 75, 30], cEx = cum(mEx).slice(0, 7), mfEx = cEx.reduce((a, b) => a + b, 0) / 100;
+  const cQ1 = [0, 2, 10, 28, 52, 74, 93], mfQ1 = cQ1.reduce((a, b) => a + b, 0) / 100;
+  const mQ2 = [0, 40, 150, 180, 210, 220, 140, 60], cQ2 = cum(mQ2).slice(0, 7), mfQ2 = cQ2.reduce((a, b) => a + b, 0) / 100;
+  const pQ2 = cQ2.reduce((a, c) => a + (100 - c), 0) / 100;
+  /* densités : exercices du prof 1 et 2 */
+  const B1 = 2680 * 1.005, C1 = B1 - 1000;
+  const A2 = 5.000, B2 = 5 + 0.02 * 1.950, C2 = 5 - 1.950;
+  /* densités : exercices maison */
+  const A3 = 2000, B3 = 2016, C3 = 1262, dbs3 = A3 / (B3 - C3), dsss3 = B3 / (B3 - C3), dap3 = A3 / (A3 - C3);
+  const B4 = 2600 * 1.015, C4 = B4 - 1000, dap4 = 2600 / (2600 - C4);
+  /* humidité */
+  const mh = 700 * 1.04 / 1.01, el1 = 700 * (0.04 - 0.01) / 1.01, el2 = 1050 * (0.002 - 0.006) / 1.006, eauC = 180 - el1 - el2;
+  return {
+  id: "calc-granulats",
+  partie: "calculs",
+  titre: "Calculs : granulats (finesse, densités, humidité)",
+  resume: "Module de finesse, masses volumiques et densités (A, B, C), absorption, teneur en humidité et correction de l'eau de gâchage, avec les exercices du prof refaits pas à pas.",
+  sources: "diapos « Granulats » (GCI-1000) ; manuel DCMB ; Exercices – Béton (corrigé), exercices 1 à 3",
+  sections: [
+  {
+    titre: "Module de finesse d'un sable",
+    anim: CALC.anim("Bande de calcul : du tamisage au module de finesse", [["Tamisage (500 g)", "retenus : 0 · 15 · 60 · 90 · 110 · 120 · 75 g"], ["% retenus", "0 · 3 · 12 · 18 · 22 · 24 · 15 %"], ["% CUMULATIFS retenus", "0 · 3 · 15 · 33 · 55 · 79 · 94 %"], ["Somme / 100", "279 / 100"], ["Résultat", "MF = 2,79 (GF1 : 2,3 à 3,1)"]]),
+    renvoi: [["granulats", 0]], renvoiTexte: "La théorie",
+    texte: [
+      "Le module de finesse résume une granulométrie en un seul nombre : la somme des <strong>pourcentages cumulatifs retenus</strong> sur les tamis normalisés (10, 5, 2,5 et 1,25 mm, 630, 315 et 160 µm), divisée par 100. Plus il est grand, plus le sable est grossier.",
+      "Le fond (ce qui passe le 160 µm) ne compte pas, et on ne prend que les tamis de la série normalisée. Repères : sable GF1 entre 2,3 et 3,1 ; d'une livraison à l'autre, le MF ne doit pas varier de plus de ± 0,20."
+    ],
+    tableau: [CALC.methode([
+      ["% retenu sur chaque tamis", "masse retenue ÷ masse totale × 100", "diviser par la masse sans le fond"],
+      ["% cumulatif retenu", "additionner les % retenus depuis le plus gros tamis", "additionner les % retenus individuels (on trouve ≈ 1)"],
+      ["Somme", "additionner les 7 % cumulatifs (10 mm à 160 µm)", "ajouter le fond (100 %) : MF trop grand de 1"],
+      ["MF", "somme ÷ 100", "utiliser les % passants : c'est le complément"],
+      ["Juger", "GF1 : 2,3 à 3,1 ; variation ≤ ± 0,20", "—"]
+    ]), { titre: "L'exemple de la bande de calcul, en tableau", entetes: ["Tamis", "Retenu (g)", "% retenu", "% cumulatif retenu"],
+      lignes: TAMIS.map((t, i) => [t, String(mEx[i]), n(100 * mEx[i] / 500, 0), n(cEx[i], 0)]).concat([["fond", String(mEx[7]), n(100 * mEx[7] / 500, 0), "— (ne compte pas)"], ["<strong>Somme</strong>", "500", "100", `<strong>${n(mfEx * 100, 0)} → MF = ${n(mfEx, 2)}</strong>`]]) }],
+    cle: { label: "À retenir", html: "MF = Σ % <strong>cumulatifs</strong> retenus (10 mm à 160 µm) / 100 · le fond ne compte pas · GF1 : 2,3 à 3,1 · ± 0,20 au maximum" },
+    quiz: [
+      { q: "Les pourcentages cumulatifs retenus d'un sable sont : 10 mm 0 · 5 mm 2 · 2,5 mm 10 · 1,25 mm 28 · 630 µm 52 · 315 µm 74 · 160 µm 93. Quel est son module de finesse ?", num: mfQ1, dec: 2, tol: 0.005,
+        etapes: [["Somme des 7 % cumulatifs", "0 + 2 + 10 + 28 + 52 + 74 + 93 = 259"], ["÷ 100", `MF = ${n(mfQ1, 2)}`]],
+        pieges: [[mfQ1 + 1, "le fond (100 %) ajouté à la somme."]], e: "2,59 : dans la plage GF1 (2,3 à 3,1)." },
+      { q: "On tamise 1000 g de sable. Masses retenues : 10 mm 0 · 5 mm 40 · 2,5 mm 150 · 1,25 mm 180 · 630 µm 210 · 315 µm 220 · 160 µm 140 · fond 60 g. Quel est le module de finesse ?", num: mfQ2, dec: 2, tol: 0.005,
+        etapes: [["% retenus", "0 · 4 · 15 · 18 · 21 · 22 · 14 (fond 6)"], ["% cumulatifs retenus", cQ2.map(x => n(x, 0)).join(" · ")], ["Somme ÷ 100", `${n(mfQ2 * 100, 0)} / 100 = ${n(mfQ2, 2)}`]],
+        pieges: [[0.94, "somme des % retenus individuels : il faut les cumuler."], [pQ2, "somme des % passants au lieu des % retenus."], [mfQ2 + 1, "le fond ajouté à la somme."]],
+        e: "2,92 : sable plutôt grossier, encore dans la plage GF1." },
+      { q: "Un sable a MF = 2,65 à la première livraison et MF = 2,90 à la deuxième. Que conclus-tu ?", o: ["Écart de 0,25 : hors tolérance (± 0,20), on ajuste le mélange", "Écart de 0,25 : dans la tolérance (± 0,30), aucune action", "Les deux sont des GF1 : l'écart ne compte pas", "Écart de 0,25 : le sable est devenu plus fin, on ajoute de l'eau"], r: 0,
+        oe: ["Exact : la variation dépasse 0,20 ; il faut revoir le dosage (volume de gros granulat, eau).", "Piège : la tolérance est ± 0,20.", "Piège : rester dans la plage GF1 ne suffit pas, il faut aussi une variation ≤ 0,20.", "Piège : MF plus grand = sable plus GROSSIER."],
+        e: "Un MF qui bouge change la demande en eau et le volume de pierre du dosage." }
+    ],
+    diag: { q: "Pourcentages cumulatifs retenus (10 mm → 160 µm) : 0, 5, 20, 40, 60, 80, 95. Module de finesse ?", o: ["3,00", "4,00", "0,95", "2,00"], r: 0,
+      p: ["", "le fond (100 %) ajouté à la somme.", "on a pris le dernier % cumulatif seulement.", "on a oublié des tamis dans la somme."], e: "Somme = 300 → MF = 3,00." }
+  },
+  {
+    titre: "Masses volumiques, densités et absorption (A, B, C)",
+    anim: CALC.anim("Bande de calcul : trois pesées A, B, C donnent les trois densités et l'absorption", [["Pesées", "A sec 2000 g · B SSS 2016 g · C dans l'eau 1262 g"], ["Brute sèche", "A / (B − C) = 2000 / 754 = 2,653"], ["SSS", "B / (B − C) = 2016 / 754 = 2,674"], ["Apparente", "A / (A − C) = 2000 / 738 = 2,710"], ["Absorption", "(B − A) / A = 0,80 %"]]),
+    renvoi: [["granulats", 3]], renvoiTexte: "La théorie",
+    texte: [
+      "Trois pesées suffisent : <strong>A</strong> = masse sèche (étuve), <strong>B</strong> = masse SSS dans l'air, <strong>C</strong> = masse SSS dans l'eau. {{B − C}} est le volume du grain avec ses pores (en masse d'eau) ; {{A − C}}, le volume sans les pores accessibles. Les trois densités ne diffèrent que par ce qu'on met en haut et en bas.",
+      "La masse volumique (kg/m³) = densité × 1000. Pour un même granulat, toujours : <strong>apparente > SSS > brute sèche</strong>. Si on ne te donne pas les pesées (exercices du prof), fabrique-les pour 1 m³ ou pour l'échantillon : {{B = A (1 + abs)}}, {{C = B − (volume × 1000)}}."
+    ],
+    tableau: [CALC.methode([
+      ["Repérer A, B, C", "A sec · B SSS (air) · C SSS (eau)", "inverser B et C"],
+      ["Densité brute sèche", "{{A / (B − C)}}", "mettre (A − C) en bas"],
+      ["Densité SSS", "{{B / (B − C)}}", "—"],
+      ["Densité apparente", "{{A / (A − C)}}", "(B − C) en bas : on retombe sur la brute"],
+      ["Absorption", "{{abs = (B − A) / A}} × 100 %", "diviser par B"],
+      ["Sans pesées", "pour 1 m³ : {{A = ρ_{bs}}} ; {{B = A (1 + abs)}} ; {{C = B − 1000}} kg", "oublier que {{B − C}} = 1000 kg pour 1 m³"]
+    ])],
+    exemples: [
+      { titre: "Exercice du prof (Béton, ex. 1) : du ρ brute sèche aux autres densités", apres: 1, donnees: ["masse volumique brute à sec 2680 kg/m³, absorption 0,50 %", "on raisonne sur 1 m³ de grains (pores compris) : il déplace 1000 kg d'eau"],
+        etapes: [["A (sec)", "A = 2680,0 kg"], ["B (SSS)", `{{B = 2680 × 1,005}} = ${n(B1, 1)} kg`], ["C (dans l'eau) = B − 1000", `${n(C1, 1)} kg`], ["Densité brute sèche", "2680 / 1000 = 2,680"], ["Densité SSS", `{{${n(B1, 1)} / 1000}} = ${n(B1 / 1000, 3)} → ${n(B1, 0)} kg/m³`], ["Densité apparente", `{{2680 / (2680 − ${n(C1, 1)})}} = 2680 / ${n(2680 - C1, 1)} = ${n(2680 / (2680 - C1), 3)} → ${n(2680 / (2680 - C1) * 1000, 0)} kg/m³`]],
+        resultat: `2,680 · ${n(B1 / 1000, 3)} (${n(B1, 0)} kg/m³) · ${n(2680 / (2680 - C1), 3)} (${n(2680 / (2680 - C1) * 1000, 0)} kg/m³), comme le corrigé.` },
+      { titre: "Exercice du prof (Béton, ex. 2) : sable de 5,000 kg et 1,950 L, porosité 2 %", apres: 1, donnees: ["A = 5,000 kg ; volume des grains (pores compris) 1,950 L ; porosité 2,0 % du volume"],
+        etapes: [["B : on remplit les pores d'eau", `{{B = 5,000 + 0,02 × 1,950 × 1}} = ${n(B2, 3)} kg`], ["C : B moins la poussée de 1,950 L d'eau (le corrigé écrit 5,000 au lieu de B, mais trouve bien 3,089 = B − 1,950)", `{{C = ${n(B2, 3)} − 1,950}} = ${n(B2 - 1.95, 3)} kg`], ["Brute sèche", `5,000 / (${n(B2, 3)} − ${n(B2 - 1.95, 3)}) = ${n(A2 / 1.95, 3)}`], ["SSS", `${n(B2, 3)} / 1,950 = ${n(B2 / 1.95, 3)}`], ["Apparente", `5,000 / (5,000 − ${n(B2 - 1.95, 3)}) = ${n(A2 / (A2 - (B2 - 1.95)), 3)}`], ["Absorption", `(${n(B2, 3)} − 5,000) / 5,000 = ${n(100 * (B2 - 5) / 5, 2)} %`]],
+        resultat: `2,564 · 2,584 · 2,616 (× 1000 pour les kg/m³) et abs = 0,78 %, comme le corrigé.`, note: "Petite coquille du corrigé : « C = 5,000 kg − (volume × 1000) » devrait être « C = B − … » ; le nombre (3,089 kg) est bien celui de B − 1,950." }
+    ],
+    cle: { label: "À retenir", html: "brute sèche {{A/(B − C)}} · SSS {{B/(B − C)}} · apparente {{A/(A − C)}} · {{abs = (B − A)/A}} · apparente > SSS > brute sèche" },
+    quiz: [
+      { q: "Un gros granulat donne : A = 2000 g (sec), B = 2016 g (SSS dans l'air), C = 1262 g (SSS dans l'eau). Quelle est sa densité brute sèche ?", num: dbs3, dec: 3, tol: 0, abs: 0.003,
+        etapes: [["Formule", "{{d_{bs} = A / (B − C)}}"], ["Dénominateur", "2016 − 1262 = 754"], ["Calcul", `2000 / 754 = ${n(dbs3, 3)}`]],
+        pieges: [[dsss3, "c'est la densité SSS (B en haut)."], [dap3, "c'est la densité apparente (A − C en bas)."]], e: "C'est la densité qu'on utilise avec des masses sèches dans le dosage." },
+      { q: "Même granulat (A = 2000 g, B = 2016 g, C = 1262 g). Quelle est sa densité apparente ?", num: dap3, dec: 3, tol: 0, abs: 0.003,
+        etapes: [["Formule", "{{d_{app} = A / (A − C)}}"], ["Calcul", `2000 / (2000 − 1262) = 2000 / 738 = ${n(dap3, 3)}`]],
+        pieges: [[dbs3, "(B − C) en bas : c'est la brute sèche."], [dsss3, "c'est la densité SSS."]], e: "La plus grande des trois : on ne compte pas le volume des pores accessibles." },
+      { q: "Un granulat a une masse volumique brute sèche de 2600 kg/m³ et une absorption de 1,5 %. Quelle est sa masse volumique apparente ?", num: dap4 * 1000, unite: "kg/m³", dec: 0, tol: 0.003,
+        etapes: [["Pour 1 m³ : A", "A = 2600 kg"], ["B = A (1 + abs)", `2600 × 1,015 = ${n(B4, 0)} kg`], ["C = B − 1000", `${n(C4, 0)} kg`], ["Apparente", `{{2600 / (2600 − ${n(C4, 0)})}} = ${n(dap4, 3)} → ${n(dap4 * 1000, 0)} kg/m³`]],
+        pieges: [[B4, "c'est la masse volumique SSS."], [2600, "c'est la donnée (brute sèche)."]], e: "Même démarche que l'exercice 1 du prof, avec d'autres valeurs." },
+      { q: "Pour un même granulat poreux, dans quel ordre se classent ses densités ?", o: ["apparente > SSS > brute sèche", "brute sèche > SSS > apparente", "SSS > apparente > brute sèche", "apparente > brute sèche > SSS"], r: 0,
+        oe: ["Exact : l'apparente exclut les pores (petit volume), la SSS ajoute l'eau des pores à la masse.", "Piège : ordre inversé.", "Piège : la SSS ne dépasse pas l'apparente.", "Piège : la SSS dépasse toujours la brute sèche (même volume, masse plus grande)."],
+        e: "Sans porosité (abs = 0), les trois seraient égales." }
+    ],
+    diag: { q: "A = 500 g, B = 505 g, C = 315 g. Densité SSS ?", o: [n(505 / 190, 3), n(500 / 190, 3), n(500 / 185, 3), n(505 / 185, 3)], r: 0,
+      p: ["", "c'est la brute sèche (A en haut).", "c'est l'apparente.", "B sur (A − C) : formule mélangée."], e: "d SSS = B / (B − C) = 505 / 190." }
+  },
+  {
+    titre: "Teneur en humidité et correction de l'eau de gâchage",
+    anim: CALC.anim("Bande de calcul : masse humide à peser et eau libre à retirer", [["Données", "sable SSS 700 kg · abs 1,0 % · TH 4,0 %"], ["Masse humide à peser", "700 × 1,04 / 1,01 = 720,8 kg"], ["Eau libre du sable", "700 × (0,04 − 0,01) / 1,01 = 20,8 kg"], ["Eau de gâchage", "180 − 20,8 + (eau bue par la pierre)"], ["Résultat", "on retire l'eau libre, on ajoute l'eau bue"]]),
+    renvoi: [["granulats", 3], ["dosage", 3]], renvoiTexte: "La théorie et le calculateur",
+    texte: [
+      "Le dosage donne des masses <strong>SSS</strong>. Au chantier, les tas sont humides (TH > abs : ils <strong>apportent</strong> de l'eau libre) ou secs (TH < abs : ils vont <strong>boire</strong> de l'eau). Méthode du corrigé : {{M_{humide} = M_{SSS} × (1 + TH) / (1 + abs)}} et {{eau libre = M_{SSS} × (TH − abs) / (1 + abs)}}.",
+      "C'est la même chose que de passer par la masse sèche {{A = M_{SSS} / (1 + abs)}} : eau libre {{= A (TH − abs)}}. On <strong>retire</strong> l'eau libre de l'eau de gâchage (on ajoute si elle est négative). Le liant ne change pas ; la masse totale du m³ non plus. Teneur en humidité d'un échantillon : {{TH = (E − A) / A}}, rapportée à la masse <strong>sèche</strong>."
+    ],
+    tableau: [CALC.methode([
+      ["TH d'un échantillon", "{{TH = (E − A) / A}} : E humide, A sec", "diviser par la masse humide E"],
+      ["Masse à peser", "{{M_{SSS} × (1 + TH) / (1 + abs)}}", "{{M_{SSS} × (1 + TH)}} : oublie que la masse SSS contient déjà l'eau absorbée"],
+      ["Eau libre de chaque granulat", "{{M_{SSS} × (TH − abs) / (1 + abs)}} (négative si le granulat est sec)", "prendre TH seule au lieu de (TH − abs)"],
+      ["Eau à mettre", "eau du dosage − eau libre du sable − eau libre de la pierre", "changer le signe d'un terme négatif en route"],
+      ["Vérifier", "le E/C réel reste celui visé ; la masse totale du m³ ne change pas", "—"]
+    ])],
+    exemples: [
+      { titre: "Exercice du prof (Béton, ex. 3a) : quantités réelles", apres: 1, donnees: ["dosage SSS : eau 205 kg, sable 623,3 kg (abs 1,2 %, TH 3,5 %), pierre 1066,9 kg (abs 0,8 %, TH 1,4 %)"],
+        etapes: [["Sable à peser", `623,3 × 1,035 / 1,012 = ${n(623.3 * 1.035 / 1.012, 1)} kg`], ["Pierre à peser", `1066,9 × 1,014 / 1,008 = ${n(1066.9 * 1.014 / 1.008, 1)} kg`], ["Eau libre du sable", `623,3 × (0,035 − 0,012) / 1,012 = ${n(623.3 * 0.023 / 1.012, 1)} kg`], ["Eau libre de la pierre", `1066,9 × (0,014 − 0,008) / 1,008 = ${n(1066.9 * 0.006 / 1.008, 1)} kg`], ["Eau à mettre", `205 − ${n(623.3 * 0.023 / 1.012, 1)} − ${n(1066.9 * 0.006 / 1.008, 1)} = ${n(205 - 623.3 * 0.023 / 1.012 - 1066.9 * 0.006 / 1.008, 1)} kg`]],
+        resultat: "Ciment 471 · eau 184 · sable humide 638 · pierre humide 1073 kg : le total reste 2366 kg/m³." },
+      { titre: "Exercice du prof (Béton, ex. 3b) : nouvelles bennes, TH 0,95 % (sable) et 0,90 % (pierre)", apres: 1,
+        etapes: [["Sable : TH < abs, il va boire", `623,3 × 1,0095 / 1,012 = ${n(623.3 * 1.0095 / 1.012, 1)} kg ; eau libre = 623,3 × (0,0095 − 0,012) / 1,012 = ${n(623.3 * -0.0025 / 1.012, 2)} kg`], ["Pierre : TH > abs de peu", `1066,9 × 1,009 / 1,008 = ${n(1066.9 * 1.009 / 1.008, 1)} kg ; eau libre = ${n(1066.9 * 0.001 / 1.008, 2)} kg`], ["Eau à mettre", `205 + ${n(623.3 * 0.0025 / 1.012, 2)} − ${n(1066.9 * 0.001 / 1.008, 2)} = ${n(205 + 623.3 * 0.0025 / 1.012 - 1066.9 * 0.001 / 1.008, 1)} kg`]],
+        resultat: "Eau 205,5 · sable 621,8 · pierre 1068,0 kg, comme le corrigé." }
+    ],
+    cle: { label: "À retenir", html: "{{M_{h} = M_{SSS}(1 + TH)/(1 + abs)}} · eau libre {{= M_{SSS}(TH − abs)/(1 + abs)}} · humide → <strong>retirer</strong> · sec → <strong>ajouter</strong> · {{TH = (E − A)/A}}" },
+    quiz: [
+      { q: "Un échantillon de sable pèse 1052 g humide et 1000 g après séchage à l'étuve. Quelle est sa teneur en humidité ?", num: 5.2, unite: "%", dec: 1, tol: 0.01,
+        etapes: [["Formule", "{{TH = (E − A) / A}}"], ["Calcul", "(1052 − 1000) / 1000 = 0,052 = 5,2 %"]],
+        pieges: [[52 / 10.52, "divisé par la masse humide : on rapporte à la masse sèche."]], e: "Comme pour l'absorption, la référence est la masse sèche." },
+      { q: "Le dosage demande 700 kg de sable SSS (abs = 1,0 %). Le tas est à TH = 4,0 %. Quelle masse de sable humide faut-il peser ?", num: mh, unite: "kg", dec: 1, tol: 0.003,
+        etapes: [["Formule du corrigé", "{{M_h = M_{SSS} (1 + TH) / (1 + abs)}}"], ["Calcul", `700 × 1,04 / 1,01 = ${n(mh, 1)} kg`]],
+        pieges: [[728, "700 × 1,04 : la masse SSS contient déjà 1 % d'eau absorbée, il faut diviser par 1,01."], [700 * 1.01 / 1.04, "rapport à l'envers."]], e: "On pèse ≈ 21 kg de plus : c'est l'eau libre du tas." },
+      { q: "Dosage SSS : eau 180 kg ; sable 700 kg (abs 1,0 %, TH 4,0 %) ; pierre 1050 kg (abs 0,6 %, TH 0,2 %). Combien d'eau faut-il réellement mettre ?", num: eauC, unite: "kg", dec: 1, tol: 0.005,
+        etapes: [["Eau libre du sable", `700 × (0,040 − 0,010) / 1,010 = +${n(el1, 1)} kg (à retirer)`], ["Eau libre de la pierre", `1050 × (0,002 − 0,006) / 1,006 = ${n(el2, 1)} kg (elle va boire)`], ["Eau à mettre", `180 − ${n(el1, 1)} − (${n(el2, 1)}) = ${n(eauC, 1)} kg`]],
+        pieges: [[180 - el1 + el2, "le signe de la pierre : elle est sèche, elle boit de l'eau, il faut en ajouter."], [180 + el1 - el2, "signes inversés : un sable humide apporte de l'eau, on en retire."], [180 - 700 * 0.04 - 1050 * 0.002, "TH prise seule : seule l'eau au-delà de l'absorption est libre."]],
+        e: "Le sable humide gouverne : on retire ≈ 21 kg, puis on rend ≈ 4 kg à la pierre sèche." },
+      { q: "On remplace une pierre humide par une pierre séchée à l'étuve (abs = 0,8 %, 1000 kg SSS au dosage). Que fais-tu de l'eau de gâchage ?", o: [`ajouter ≈ ${n(1000 * 0.008 / 1.008, 1)} kg d'eau`, `retirer ≈ ${n(1000 * 0.008 / 1.008, 1)} kg d'eau`, "ne rien changer, la pierre est sèche", "ajouter ≈ 0,8 kg d'eau"], r: 0,
+        oe: ["Exact : TH = 0 < abs : la pierre va boire 1000 × 0,008 / 1,008 ≈ 7,9 kg.", "Piège : signe inversé ; une pierre sèche ne donne pas d'eau.", "Piège : justement, sèche veut dire qu'elle va absorber de l'eau du mélange.", "Piège : 0,8 % de 1000 kg, c'est ≈ 8 kg, pas 0,8 kg."],
+        e: "C'est la question 4b du corrigé : granulats séchés → on ajoute l'eau d'absorption." }
+    ],
+    diag: { q: "Sable : 500 kg secs, abs 1 %, TH 6 %. Que fais-tu de l'eau de gâchage ?", o: ["retirer 25 kg", "ajouter 25 kg", "retirer 30 kg", "retirer 5 kg"], r: 0,
+      p: ["", "signe inversé : le sable humide apporte de l'eau.", "TH seule (6 %) : l'absorption est déjà comptée dans l'état SSS.", "abs seule (1 %)."], e: "Eau libre = 500 × (0,06 − 0,01) = 25 kg à retirer." }
+  }
+  ]};
+})());
+
+/* ===================== Module 26 — Calculs : dosage d'un béton (volumes absolus) (v26) =====================
+   Tableaux : ceux du module 10 (CLASSES, EL_FC, EL_SANS, EL_AIR, DMAX, EAU, AIR_T, GG_MF, GG), diapos 5.2 · DCMB ch. 12 */
+MODULES.push((() => {
+  const n = CALC.n, r3 = v => Math.round(v * 1000) / 1000;
+  /* f′cr et E/L */
+  const q1fcr = Math.max(25 + 1.4 * 4, 25 + 2.4 * 4 - 3.5);
+  const q2el = interp(EL_FC, EL_AIR, 43.5), q2piege = interp(EL_FC, EL_AIR, 38.5);
+  const q3el = interp(EL_FC, EL_SANS, 32), q3piege = interp(EL_FC, EL_AIR, 32);
+  /* air, eau, liant, gros granulat */
+  const eauQ1 = 184 * 0.92, liQ2 = 160 / 0.38, vgg = interp(GG_MF, GG[20], 2.7), ggQ3 = vgg * 1650;
+  /* sable */
+  const VQ = { eau: 0.170, lia: 400 / 3150, air: 0.06, gg: 1050 / 2700 }, vSab = 1 - VQ.eau - VQ.lia - VQ.air - VQ.gg, sabQ = vSab * 2650;
+  /* dosage complet (cas maison) */
+  const K = {}; K.fcr = 25 + 8.5; K.el = interp(EL_FC, EL_AIR, K.fcr); K.eau = 184; K.lia = K.eau / K.el; K.vgg = interp(GG_MF, GG[20], 2.6); K.gg = K.vgg * 1620;
+  K.V = 0.184 + K.lia / 3150 + 0.06 + K.gg / 2700; K.sab = (1 - K.V) * 2620; K.libS = K.sab * (0.05 - 0.012); K.libG = K.gg * (0.015 - 0.006); K.eauC = K.eau - K.libS - K.libG;
+  /* modifier un dosage */
+  const vol0 = 350 / 3150 + 702 / 2650 + 1050 / 2700 + 0.147, f0 = 0.94 / vol0;
+  const sR = 750 * 1.01 / 1.04, gR = 1000 * 1.005 / 1.015, eauR = 170 + (750 - sR) + (1000 - gR), ecR = eauR / 360;
+  const tabEL = { titre: "Tableau du cours : E/L selon la résistance visée f′cr (interpoler entre deux lignes)", entetes: ["f′cr (MPa)", "E/L sans air entraîné", "E/L avec air entraîné"], lignes: EL_FC.map((f, i) => [String(f), n(EL_SANS[i], 2), n(EL_AIR[i], 2)]), note: "Diapos 5.2 / DCMB ch. 12. Exercice 3 du prof : sans air, 38,5 MPa → 0,435 ; exercice 4 : avec air, 38,5 MPa → 0,355." };
+  const tabCl = { titre: "Classes d'exposition (CSA A23.1) : ce que chacune impose", entetes: ["Classe", "E/L max", "f′c min (MPa)", "Catégorie d'air"], lignes: Object.entries(CLASSES).map(([k, c]) => [k, n(c.el, 2), String(c.fc), String(c.air)]).concat([["N", "—", "—", "pas d'air entraîné (air occlus ≈ 2 % à 20 mm)"]]) };
+  const tabEau = { titre: "Tableau du cours : eau de gâchage (kg/m³), béton AVEC air entraîné", entetes: ["Affaissement"].concat(DMAX.slice(0, 5).map(d => d + " mm")), lignes: Object.entries(EAU).map(([k, v]) => [k + " mm"].concat(v.slice(0, 5).map(String))), note: "Corrections : gravier arrondi −25 kg ; réducteur d'eau −5 à −10 %. Sans air entraîné, on lit l'autre tableau du DCMB (ex. 20 mm, 100 mm : 205 kg, exercice 3 du prof)." };
+  const tabAir = { titre: "Tableau du cours : air entraîné visé (%)", entetes: ["Catégorie"].concat([10, 14, 20, 28, 40].map(d => d + " mm")), lignes: [1, 2].map(c => ["catégorie " + c].concat([10, 14, 20, 28, 40].map(d => AIR_T[c][d].join(" à ")))) };
+  const tabGG = { titre: "Tableau du cours : volume de gros granulat pilonné à sec par m³ de béton", entetes: ["dmax"].concat(GG_MF.map(m => "MF " + n(m, 1))), lignes: Object.entries(GG).map(([d, v]) => [d + " mm"].concat(v.map(x => n(x, 2)))) };
+  return {
+  id: "calc-dosage",
+  partie: "calculs",
+  titre: "Calculs : dosage d'un béton (volumes absolus)",
+  resume: "La méthode des volumes absolus étape par étape : f′cr, E/L, air, eau, liant, gros granulat, sable, puis corrections d'humidité, modification d'un dosage et E/C réel. Les exercices 3 à 6 du prof refaits pas à pas.",
+  sources: "diapos 5.1 et 5.2 (dosage) ; DCMB ch. 12 ; Exercices – Béton (corrigé), exercices 3 à 6",
+  sections: [
+  {
+    titre: "Résistance visée f′cr et rapport E/L",
+    anim: CALC.anim("Bande de calcul : de f′c à f′cr, puis au E/L le plus restrictif", [["Données", "f′c = 30 MPa · classe F-1 · avec air"], ["f′c retenu", "max(30 ; f′c min F-1 = 30) = 30"], ["f′cr sans données", "30 + 8,5 = 38,5 MPa"], ["E/L résistance (tableau)", "≈ 0,355 · E/L max F-1 = 0,50"], ["Résultat", "E/L = min(0,355 ; 0,50) = 0,355"]]),
+    renvoi: [["dosage", 0], ["controle-qualite", 1]], renvoiTexte: "La théorie",
+    texte: [
+      "On dose pour une résistance moyenne <strong>f′cr</strong> plus haute que f′c. Sans données : +7,0 MPa (f′c < 21), +8,5 (21 à 35), +10,0 (> 35). Avec un écart type s : {{f′_{cr} = max(f′_c + 1,4 s ; f′_c + 2,4 s − 3,5)}}. Si la classe d'exposition impose un f′c minimal plus grand que celui spécifié, on part de ce minimum (exercice 4 du prof : 20 MPa demandé, F-1 exige 30).",
+      "Le E/L se lit dans le tableau selon f′cr, <strong>avec ou sans air</strong>, en interpolant. On le compare au E/L maximal de la classe et on garde le <strong>plus petit</strong>. Interpolation : {{E/L = E/L_1 + (f′_{cr} − f_1)/(f_2 − f_1) × (E/L_2 − E/L_1)}}."
+    ],
+    tableau: [CALC.methode([
+      ["Classe d'exposition", "la déduire du milieu (gel, chlorures, eau douce…) ; lire E/L max, f′c min et catégorie d'air", "oublier que la classe peut relever f′c"],
+      ["f′c de calcul", "le plus grand entre f′c spécifié et f′c min de la classe", "partir du f′c spécifié seulement"],
+      ["f′cr", "sans s : +7,0 / +8,5 / +10,0 ; avec s : la plus grande des deux formules", "prendre la plus petite des deux formules"],
+      ["E/L de résistance", "interpoler dans la bonne colonne (avec ou sans air)", "colonne sans air pour un béton avec air"],
+      ["E/L retenu", "min(E/L résistance ; E/L max de la classe)", "garder le plus grand"]
+    ]), tabEL, tabCl],
+    exemples: [
+      { titre: "Exercice du prof (Béton, ex. 3) : bâtiment, sans air", apres: 1, donnees: ["f′c = 30 MPa, pas de données statistiques, sans air entraîné, classe N"],
+        etapes: [["f′cr (21 à 35 MPa : + 8,5)", "30 + 8,5 = 38,5 MPa"], ["Interpoler (sans air) entre 35 → 0,47 et 40 → 0,42", "0,47 + (38,5 − 35)/(40 − 35) × (0,42 − 0,47) = 0,47 − 0,7 × 0,05 = 0,435"], ["Classe N : pas de E/L max", "E/L = 0,435"]], resultat: "E/C = 0,435, comme le corrigé." },
+      { titre: "Exercice du prof (Béton, ex. 4) : mur en eau douce, climat sévère", apres: 1, donnees: ["f′c spécifié 20 MPa ; gel-dégel sans chlorures → classe F-1 (E/L max 0,50, f′c min 30)", "air entraîné"],
+        etapes: [["f′c de calcul", "max(20 ; 30) = 30 MPa"], ["f′cr", "30 + 8,5 = 38,5 MPa"], ["Interpoler (avec air) entre 35 → 0,39 et 40 → 0,34", "0,39 − 0,7 × 0,05 = 0,355"], ["Comparer à la classe", "min(0,355 ; 0,50) = 0,355"]], resultat: "E/C = 0,355 : la résistance gouverne, comme dans le corrigé." }
+    ],
+    cle: { label: "À retenir", html: "f′c de calcul = max(spécifié ; min de la classe) · f′cr : +7,0 / +8,5 / +10,0, ou {{max(f′_c + 1,4 s ; f′_c + 2,4 s − 3,5)}} · E/L = min(tableau ; classe) · bonne colonne : avec ou sans air" },
+    quiz: [
+      { q: "f′c = 25 MPa et l'usine connaît son écart type : s = 4 MPa. Quelle résistance moyenne f′cr faut-il viser ?", num: q1fcr, unite: "MPa", dec: 1, tol: 0.005,
+        etapes: [["Formule 1", "25 + 1,4 × 4 = 30,6 MPa"], ["Formule 2", "25 + 2,4 × 4 − 3,5 = 31,1 MPa"], ["La plus grande", `f′cr = ${n(q1fcr, 1)} MPa`]],
+        pieges: [[30.6, "la plus petite des deux formules : on garde la plus grande."], [33.5, "la règle sans données (+ 8,5) alors qu'on connaît s."]], e: "Avec un bon historique (s faible), f′cr est plus bas que la règle sans données : on économise du liant." },
+      { q: "Béton armé de stationnement, classe C-1 (E/L max 0,40, f′c min 35 MPa, air entraîné). Le plan demande f′c = 30 MPa, sans données statistiques. Quel E/L retiens-tu (tableau du cours) ?", num: q2el, dec: 3, tol: 0, abs: 0.004,
+        etapes: [["f′c de calcul", "max(30 ; 35) = 35 MPa"], ["f′cr", "35 + 8,5 = 43,5 MPa"], ["Interpoler avec air : 40 → 0,34 ; 45 → 0,30", `0,34 − (3,5/5) × 0,04 = ${n(q2el, 3)}`], ["Comparer", `min(${n(q2el, 3)} ; 0,40) = ${n(q2el, 3)}`]],
+        pieges: [[0.40, "le E/L max de la classe : le tableau en exige un plus petit."], [q2piege, "parti de f′c = 30 : la classe C-1 impose au moins 35 MPa."]], e: "C'est le cas de l'exemple du cours (0,31) : la résistance gouverne." },
+      { q: "Béton intérieur sans air entraîné (classe N), f′cr = 32 MPa. Quel E/L donne le tableau ?", num: q3el, dec: 3, tol: 0, abs: 0.004,
+        etapes: [["Colonne sans air : 30 → 0,54 ; 35 → 0,47", "on est à 2/5 de l'intervalle"], ["Interpoler", `0,54 − 0,4 × 0,07 = ${n(q3el, 3)}`]],
+        pieges: [[q3piege, "colonne avec air : ce béton n'en a pas."], [0.54, "valeur de 30 MPa sans interpoler."]], e: "Sans air, la pâte est plus résistante : on peut mettre plus d'eau pour la même résistance." },
+      { q: "Dalle extérieure, classe F-2 (E/L max 0,55, f′c min 25 MPa). Le devis demande f′c = 20 MPa, sans données. Quel f′cr vises-tu ?", o: ["33,5 MPa", "27,0 MPa", "28,5 MPa", "35,0 MPa"], r: 0,
+        oe: ["Exact : f′c de calcul = 25 (minimum de F-2), donc 25 + 8,5.", "Piège : 20 + 7,0 ; la classe impose 25 MPa.", "Piège : 20 + 8,5 ; mauvais f′c de départ.", "Piège : 25 + 10,0 ; + 10 s'applique au-dessus de 35 MPa."],
+        e: "Comme l'exercice 4 du prof : la durabilité relève la résistance." }
+    ],
+    diag: { q: "f′c = 30 MPa, aucune donnée statistique. Quel f′cr ?", o: ["38,5 MPa", "37,0 MPa", "40,0 MPa", "34,2 MPa"], r: 0,
+      p: ["", "+ 7,0 : c'est pour f′c < 21 MPa.", "+ 10,0 : c'est pour f′c > 35 MPa.", "formule avec s, sans s connu."], e: "21 à 35 MPa → + 8,5." }
+  },
+  {
+    titre: "Air, eau, liant et gros granulat",
+    anim: CALC.anim("Bande de calcul : air, eau, liant puis gros granulat", [["Air (cat. 1, 28 mm)", "4 à 7 % → on vise le haut"], ["Eau (75 mm, 28 mm, air)", "175 kg − corrections"], ["Liant", "eau ÷ (E/L) ; ≥ 335 kg avec sels"], ["Gros granulat", "volume du tableau × pilonnée à sec"], ["Résultat", "il ne reste que le sable"]]),
+    renvoi: [["dosage", 1], ["dosage", 2]], renvoiTexte: "La théorie",
+    texte: [
+      "Quatre lectures et deux calculs : l'<strong>air</strong> (plage selon la catégorie et le dmax ; on vise le haut de la plage), l'<strong>eau</strong> (tableau selon l'affaissement et le dmax, puis corrections), le <strong>liant</strong> {{= eau / (E/L)}} (au moins 335 kg/m³ avec des sels), le <strong>gros granulat</strong> {{= V_{tableau} × ρ_{pilonnée}}}.",
+      "La masse de gros granulat obtenue est <strong>sèche</strong> (masse volumique pilonnée à sec) ; pour sa masse SSS, × (1 + abs). Un sable plus fin (MF plus bas) laisse plus de place à la pierre : le volume du tableau augmente quand le MF baisse."
+    ],
+    tableau: [CALC.methode([
+      ["Air", "plage du tableau (catégorie, dmax) ; sans air entraîné : air occlus (≈ 2 % à 20 mm)", "oublier l'air dans les volumes (étape suivante)"],
+      ["Eau", "tableau (affaissement, dmax, avec/sans air) ; gravier arrondi −25 kg ; réducteur −5 à −10 %", "appliquer −25 kg à une pierre concassée"],
+      ["Liant", "{{eau / (E/L)}} ; vérifier le minimum", "multiplier au lieu de diviser"],
+      ["Gros granulat", "volume du tableau (dmax, MF) × masse volumique pilonnée à sec", "multiplier par la densité au lieu de la masse pilonnée"],
+      ["État", "masse obtenue = sèche ; SSS = × (1 + abs)", "la traiter comme une masse SSS"]
+    ]), tabAir, tabEau, tabGG],
+    exemples: [
+      { titre: "Exercice du prof (Béton, ex. 4) : air, eau, ciment, pierre", apres: 1, donnees: ["F-1, dmax 28 mm, affaissement 75 mm, avec air ; E/C = 0,355", "MF du sable 2,80 ; pierre pilonnée à sec 1600 kg/m³"],
+        etapes: [["Air (catégorie 1, 28 mm : 4 à 7 %)", "le corrigé choisit 6 %"], ["Eau (75 mm, 28 mm, avec air)", "175 kg/m³"], ["Ciment", "175 / 0,355 = 493,0 kg/m³"], ["Pierre (28 mm, MF 2,80 : 0,67)", "1600 × 0,67 = 1072 kg secs (le corrigé écrit 0,67 mais calcule avec 0,68 : 1088 kg)"]],
+        resultat: "Air 6 %, eau 175 kg, ciment 493 kg, pierre ≈ 1072 kg (1088 kg dans le corrigé).", note: "⚠️ Dans le corrigé, le MF est écrit 2,70 à cette étape et le calcul utilise 0,68 ; l'énoncé donne MF = 2,80, qui donne 0,67 dans le tableau. Les étapes suivantes du corrigé partent de 1088 kg : à valider avec le prof." }
+    ],
+    cle: { label: "À retenir", html: "air : haut de la plage · eau : tableau − 25 kg (gravier) − 5 à 10 % (réducteur) · liant {{= eau/(E/L)}} ≥ 335 kg (sels) · pierre {{= V × ρ_{pilonnée}}} (sèche)" },
+    quiz: [
+      { q: "Béton avec air, dmax 20 mm, affaissement 75 à 100 mm, pierre concassée, réducteur d'eau de 8 %. Quelle masse d'eau par m³ ?", num: eauQ1, unite: "kg/m³", dec: 1, tol: 0.005,
+        etapes: [["Tableau (75–100 mm, 20 mm, avec air)", "184 kg"], ["Pierre concassée : pas de −25 kg", "184 kg"], ["Réducteur −8 %", `184 × 0,92 = ${n(eauQ1, 1)} kg`]],
+        pieges: [[184, "le réducteur d'eau oublié."], [(184 - 25) * 0.92, "−25 kg appliqué : c'est pour un gravier arrondi, pas une pierre concassée."]], e: "Le réducteur d'eau garde la maniabilité avec moins d'eau." },
+      { q: "Eau = 160 kg/m³ et E/L = 0,38. Quelle masse de liant ?", num: liQ2, unite: "kg/m³", dec: 0, tol: 0.003,
+        etapes: [["Formule", "liant = eau / (E/L)"], ["Calcul", `160 / 0,38 = ${n(liQ2, 1)} kg/m³ (> 335 ✓)`]], pieges: [[160 * 0.38, "multiplié au lieu de divisé."]], e: "Un E/L bas demande beaucoup de liant pour la même eau." },
+      { q: "dmax 20 mm, sable de MF 2,70, pierre pilonnée à sec à 1650 kg/m³. Quelle masse de pierre (sèche) par m³ ?", num: ggQ3, unite: "kg", dec: 0, tol: 0.004,
+        etapes: [["Tableau 20 mm : MF 2,6 → 0,64 ; 2,8 → 0,62", `MF 2,70 → ${n(vgg, 2)}`], ["Masse", `${n(vgg, 2)} × 1650 = ${n(ggQ3, 1)} kg`]],
+        pieges: [[0.64 * 1650, "valeur de MF 2,6 sans interpoler."], [0.62 * 1650, "valeur de MF 2,8 sans interpoler."], [vgg * 2700, "multiplié par une masse volumique des grains : il faut la masse pilonnée (vrac)."]], e: "C'est la masse du granulat sec ; × (1 + abs) pour l'état SSS." },
+      { q: "Béton de catégorie d'air 2, dmax 14 mm. Quelle plage d'air entraîné vises-tu ?", o: ["4 à 7 %", "5 à 8 %", "3 à 6 %", "6 à 9 %"], r: 0,
+        oe: ["Exact : catégorie 2, 14 mm.", "Piège : catégorie 1, 14 mm.", "Piège : catégorie 2, 28 ou 40 mm.", "Piège : catégorie 1, 10 mm."], e: "Plus le dmax est petit, plus il y a de pâte à protéger, donc plus d'air." }
+    ],
+    diag: { q: "Eau 150 kg/m³, E/L = 0,40. Masse de liant ?", o: ["375 kg/m³", "60 kg/m³", "335 kg/m³", "400 kg/m³"], r: 0,
+      p: ["", "150 × 0,40 : multiplié au lieu de divisé.", "le minimum avec sels, pas le calcul.", "valeur ronde sans calcul."], e: "150 / 0,40 = 375 kg/m³." }
+  },
+  {
+    titre: "Le sable : volumes absolus",
+    anim: CALC.anim("Bande de calcul : volumes absolus, puis le sable comble le mètre cube", [["Air", "6 % → 0,060 m³"], ["Eau et liant", "0,170 + 400/3150 = 0,297 m³"], ["Pierre sèche", "1050 / 2700 = 0,389 m³"], ["Reste pour le sable", "1 − 0,746 = 0,254 m³"], ["Résultat", "sable sec = 0,254 × 2650 ≈ 673 kg"]]),
+    renvoi: [["dosage", 3]], renvoiTexte: "La théorie et le calculateur",
+    texte: [
+      "Volume absolu = masse ÷ (densité × 1000). On additionne les volumes de l'eau (÷ 1000), du liant (÷ 3150), de l'air (% ÷ 100) et de la pierre ; le sable comble le reste du mètre cube : {{V_{sable} = 1 − ΣV}}, puis {{M_{sable} = V_{sable} × d × 1000}}.",
+      "Règle d'or : <strong>même état partout</strong>. Masse sèche avec densité brute sèche (exercice 4 du prof), ou masse SSS avec densité SSS (exercice 3). Le sable sort alors dans le même état : sec → × (1 + abs) pour le SSS."
+    ],
+    tableau: [CALC.methode([
+      ["Air", "{{V = air (%) / 100}}", "l'oublier : le sable déborde le m³"],
+      ["Eau", "{{V = M / 1000}}", "—"],
+      ["Liant", "{{V = M / 3150}} (densité 3,15)", "diviser par 1000"],
+      ["Pierre", "{{V = M / (d × 1000)}} avec la densité du même état que la masse", "diviser par la masse pilonnée (1600) : c'est un vrac avec ses vides"],
+      ["Sable", "{{V = 1 − ΣV}} ; {{M = V × d × 1000}}", "densité SSS avec des masses sèches"]
+    ])],
+    exemples: [
+      { titre: "Exercice du prof (Béton, ex. 3) : état SSS", apres: 1, donnees: ["air 2 %, eau 205 kg, ciment 471,3 kg, pierre sèche 1058,4 kg (abs 0,8 %, ρ SSS 2750), sable ρ SSS 2630"],
+        etapes: [["Air", "0,020 m³"], ["Eau", "205 / 1000 = 0,205 m³"], ["Ciment", "471,3 / 3150 = 0,150 m³"], ["Pierre : on passe en SSS pour la diviser par ρ SSS", "1058,4 × 1,008 / 2750 = 0,388 m³"], ["Sable", "1 − 0,763 = 0,237 m³ → 0,237 × 2630 = 623,3 kg SSS"]], resultat: "Sable SSS 623 kg ; pierre SSS 1067 kg ; total 2366 kg/m³, comme le corrigé." },
+      { titre: "Exercice du prof (Béton, ex. 4) : état sec", apres: 1, donnees: ["air 6 %, eau 175 kg, ciment 493,0 kg, pierre sèche 1088 kg (densité brute sèche 2,68), sable densité brute sèche 2,64, abs 0,7 %"],
+        etapes: [["Air + eau + ciment", "0,060 + 0,175 + 493,0/3150 = 0,060 + 0,175 + 0,157"], ["Pierre (sèche ÷ densité sèche)", "1088 / 2680 = 0,406 m³"], ["Sable", "1 − 0,798 = 0,202 m³ → 0,202 × 2640 = 533,3 kg secs"], ["Sable SSS", "533,3 × 1,007 = 537,0 kg"]], resultat: "Sable 533 kg sec (537 kg SSS), comme le corrigé." }
+    ],
+    cle: { label: "À retenir", html: "{{V = M/(d × 1000)}} · liant 3,15 · air en m³ · {{V_{sable} = 1 − ΣV}} · <strong>même état</strong> (sec ou SSS) pour la masse et la densité" },
+    quiz: [
+      { q: "Eau 170 kg, liant 400 kg, air 6 %, pierre sèche 1050 kg (densité brute sèche 2,70). Le sable a une densité brute sèche de 2,65. Quelle masse de sable sec par m³ ?", num: sabQ, unite: "kg", dec: 0, tol: 0.004,
+        etapes: [["Volumes", `eau 0,170 · liant 400/3150 = ${n(VQ.lia, 3)} · air 0,060 · pierre 1050/2700 = ${n(VQ.gg, 3)}`], ["Somme", `${n(1 - vSab, 3)} m³`], ["Sable", `1 − ${n(1 - vSab, 3)} = ${n(vSab, 3)} m³ × 2650 = ${n(sabQ, 1)} kg`]],
+        pieges: [[(vSab + 0.06) * 2650, "l'air oublié dans la somme des volumes."], [(1 - VQ.eau - 0.4 - VQ.air - VQ.gg) * 2650, "liant divisé par 1000 au lieu de 3150."]], e: "Le sable est ce qui reste : toute erreur en amont se retrouve sur lui." },
+      { q: "Même mélange : le sable a une absorption de 0,8 %. Quelle est sa masse SSS ?", num: sabQ * 1.008, unite: "kg", dec: 0, tol: 0.002,
+        etapes: [["Masse sèche (question précédente)", `${n(sabQ, 1)} kg`], ["SSS = sèche × (1 + abs)", `${n(sabQ, 1)} × 1,008 = ${n(sabQ * 1.008, 1)} kg`]], pieges: [[sabQ / 1.008, "divisé par (1 + abs) : la masse SSS est plus grande que la sèche."]], e: "Comme le corrigé de l'exercice 4 (533 → 537 kg)." },
+      { q: "La masse de pierre du dosage est sèche (1050 kg). Par quoi la divises-tu pour obtenir son volume absolu ?", o: ["2700 kg/m³, sa masse volumique brute sèche", "2716 kg/m³, sa masse volumique SSS", "2750 kg/m³, sa masse volumique apparente", "1650 kg/m³, sa masse volumique pilonnée"], r: 0,
+        oe: ["Exact : sèche avec sèche (ou SSS avec SSS en passant la masse en SSS).", "Piège : il faudrait alors une masse SSS.", "Piège : l'apparente exclut les pores, que la pierre occupe bel et bien.", "Piège : la masse pilonnée inclut les vides entre les grains (vrac) : elle sert à lire la masse de pierre, pas son volume absolu."],
+        e: "Le volume absolu est celui des grains, pores compris, sans les vides entre les grains." }
+    ],
+    diag: { q: "Volume absolu de 450 kg de ciment ?", o: ["0,143 m³", "0,450 m³", "0,168 m³", "1,43 m³"], r: 0,
+      p: ["", "divisé par 1000 comme de l'eau.", "divisé par 2680 (densité d'un granulat).", "erreur de puissance de 10."], e: "450 / 3150 = 0,143 m³." }
+  },
+  {
+    titre: "Le dosage complet, corrigé pour l'humidité",
+    anim: CALC.anim("Bande de calcul : un dosage complet, des exigences aux quantités à peser", [["1-2. f′cr et E/L", "33,5 MPa → E/L ≈ 0,408"], ["3-5. Air, eau, liant", "6 % · 184 kg · 451 kg"], ["6-7. Pierre et sable (secs)", "1037 kg · ≈ 600 kg"], ["8. Humidité", "on retire l'eau libre des granulats"], ["Résultat", "eau à mettre ≈ 152 kg"]]),
+    renvoi: [["dosage", 3]], renvoiTexte: "Le calculateur complet",
+    texte: [
+      "Un dosage complet enchaîne les étapes des trois notions précédentes, puis les corrections d'humidité de la notion des granulats. Écris chaque résultat avec son unité et son état (sec ou SSS) : c'est ce qui évite de se perdre.",
+      "À la fin, vérifie : la somme des volumes = 1 m³ ; la masse totale du m³ ne change pas avec les corrections ; le E/C réel (eau ajoutée + eau libre) égale bien le E/L visé."
+    ],
+    tableau: [{ titre: "Le cas à faire : données", entetes: ["Élément", "Donnée"], lignes: [["Exigences", "f′c = 25 MPa, aucune donnée ; dalle extérieure, classe F-2 (E/L max 0,55 ; f′c min 25 ; air catégorie 2)"], ["Béton frais", "affaissement 75 à 100 mm ; air visé 6 % ; pierre concassée ; pas d'adjuvant"], ["Pierre", "dmax 20 mm ; pilonnée à sec 1620 kg/m³ ; densité brute sèche 2,70 ; abs 0,6 % ; TH 1,5 %"], ["Sable", "MF 2,60 ; densité brute sèche 2,62 ; abs 1,2 % ; TH 5,0 %"], ["Liant", "densité 3,15"]] }],
+    exemples: [
+      { titre: "Le cas à faire, démarche complète (essaie d'abord avec les questions !)", apres: 1,
+        etapes: [["f′cr", "25 + 8,5 = 33,5 MPa"], ["E/L (avec air : 30 → 0,45 ; 35 → 0,39)", `0,45 − 0,7 × 0,06 = ${n(K.el, 3)} ; < 0,55 ✓`], ["Eau (75–100 mm, 20 mm, avec air)", "184 kg"], ["Liant", `184 / ${n(K.el, 3)} = ${n(K.lia, 1)} kg`], ["Pierre (20 mm, MF 2,60 : 0,64)", `0,64 × 1620 = ${n(K.gg, 1)} kg secs`], ["Volumes", `0,184 + ${n(K.lia / 3150, 3)} + 0,060 + ${n(K.gg / 2700, 3)} = ${n(K.V, 3)} m³`], ["Sable sec", `(1 − ${n(K.V, 3)}) × 2620 = ${n(K.sab, 1)} kg`], ["Eau libre", `sable ${n(K.sab, 1)} × (0,050 − 0,012) = ${n(K.libS, 1)} kg ; pierre ${n(K.gg, 1)} × (0,015 − 0,006) = ${n(K.libG, 1)} kg`], ["À peser", `sable ${n(K.sab * 1.05, 1)} kg · pierre ${n(K.gg * 1.015, 1)} kg · eau ${n(K.eauC, 1)} kg · liant ${n(K.lia, 1)} kg`]],
+        resultat: `Liant ${n(K.lia, 0)} kg · eau ${n(K.eauC, 0)} kg · sable humide ${n(K.sab * 1.05, 0)} kg · pierre humide ${n(K.gg * 1.015, 0)} kg (air 6 %).`, note: "Ici on part des masses sèches (méthode de l'exercice 4 du prof) : masse à peser = sèche × (1 + TH) et eau libre = sèche × (TH − abs)." }
+    ],
+    cle: { label: "À retenir", html: "f′cr → E/L → air → eau → liant → pierre → sable → humidité · un état (sec/SSS) par masse · le m³ pèse pareil avant et après correction" },
+    quiz: [
+      { q: "Cas à faire (tableau des données) : quel E/L retiens-tu ?", num: K.el, dec: 3, tol: 0, abs: 0.004,
+        etapes: [["f′cr", "25 + 8,5 = 33,5 MPa"], ["Interpoler avec air", `0,45 − (3,5/5) × 0,06 = ${n(K.el, 3)}`], ["Classe F-2", `min(${n(K.el, 3)} ; 0,55) = ${n(K.el, 3)}`]],
+        pieges: [[0.55, "le E/L max de la classe : la résistance exige moins."], [interp(EL_FC, EL_SANS, 33.5), "colonne sans air."]], e: "La résistance gouverne." },
+      { q: "Cas à faire : quelle masse de sable SEC par m³ ?", num: K.sab, unite: "kg", dec: 0, tol: 0.006,
+        etapes: [["Liant", `184 / ${n(K.el, 3)} = ${n(K.lia, 1)} kg → ${n(K.lia / 3150, 3)} m³`], ["Pierre", `0,64 × 1620 = ${n(K.gg, 1)} kg → ${n(K.gg / 2700, 3)} m³`], ["Somme avec eau 0,184 et air 0,060", `${n(K.V, 3)} m³`], ["Sable", `${n(1 - K.V, 3)} × 2620 = ${n(K.sab, 1)} kg`]],
+        pieges: [[(1 - K.V + 0.06) * 2620, "l'air oublié."], [(1 - (0.184 + K.lia / 3150 + 0.06 + K.gg / 1620)) * 2620, "pierre divisée par la masse pilonnée au lieu de la densité."]], e: "Vérifie toujours l'air et l'état des masses." },
+      { q: "Cas à faire : combien d'eau faut-il réellement verser, une fois l'humidité des granulats prise en compte ?", num: K.eauC, unite: "kg", dec: 0, tol: 0.01,
+        etapes: [["Eau libre du sable (sec × (TH − abs))", `${n(K.sab, 1)} × 0,038 = ${n(K.libS, 1)} kg`], ["Eau libre de la pierre", `${n(K.gg, 1)} × 0,009 = ${n(K.libG, 1)} kg`], ["Eau à verser", `184 − ${n(K.libS, 1)} − ${n(K.libG, 1)} = ${n(K.eauC, 1)} kg`]],
+        pieges: [[184, "aucune correction : le béton serait trop mouillé (E/C réel trop haut)."], [184 - K.sab * 0.05 - K.gg * 0.015, "TH seule au lieu de (TH − abs)."], [184 + K.libS + K.libG, "signe inversé : des granulats humides apportent de l'eau."]], e: "Plus de 30 kg d'eau viennent des granulats humides." },
+      { q: "Cas à faire : si on oubliait la correction (184 kg d'eau versés), quel serait le E/C réel ?", o: [n((184 + K.libS + K.libG) / K.lia, 2), n(K.el, 2), n((184 - K.libS - K.libG) / K.lia, 2), n(184 / 451 * 1.05, 2)], r: 0,
+        oe: [`Exact : (184 + ${n(K.libS + K.libG, 1)}) / ${n(K.lia, 0)}.`, "Piège : c'est le E/L visé, pas le réel.", "Piège : signe inversé.", "Piège : on ne multiplie pas le E/C par (1 + TH)."], e: "Le E/C réel monte : la résistance baisse (loi d'Abrams). C'est l'exercice 6 du prof." }
+    ],
+    diag: { q: "Dans la méthode des volumes absolus, quel ingrédient calcule-t-on en dernier ?", o: ["le sable", "le gros granulat", "le liant", "l'air"], r: 0,
+      p: ["", "il se lit dans le tableau avant le sable.", "il découle de l'eau et du E/L, bien avant.", "il se lit dans le tableau au début."], e: "Le sable comble ce qui manque pour faire 1 m³." }
+  },
+  {
+    titre: "Modifier un dosage et retrouver le E/C réel",
+    anim: CALC.anim("Bande de calcul : couper l'eau, puis remettre le mélange à l'échelle du mètre cube", [["Avant", "E/C 0,50 · ciment 381 · eau 191 kg"], ["Nouvelle eau", "0,40 × 381 = 152,4 kg"], ["Volume sans l'air", "906,9 L au lieu de 950 L"], ["Facteur", "950 / 906,9 = 1,048"], ["Résultat", "tout × 1,048 : ciment 399 kg"]]),
+    renvoi: [["proprietes-mecaniques", 0]], renvoiTexte: "Pourquoi le E/C gouverne la résistance",
+    texte: [
+      "<strong>Changer le E/C en gardant les proportions</strong> (no 5 des exercices du prof) : on coupe l'eau ({{eau = E/C × ciment}}), on calcule le volume des ingrédients, puis on multiplie <strong>tout</strong> par {{facteur = (1 − air) / volume obtenu}} pour retrouver 1 m³.",
+      "<strong>Retrouver le E/C réel</strong> (no 6 des exercices) : si on a pesé des granulats humides comme s'ils étaient SSS, leur eau libre s'ajoute : {{M_{SSS,réelle} = M_{pesée} × (1 + abs) / (1 + TH)}}, eau apportée {{= M_{pesée} − M_{SSS,réelle}}}, puis {{E/C_{réel} = (eau + eau apportée) / ciment}}."
+    ],
+    tableau: [CALC.methode([
+      ["Nouvelle eau", "{{E/C_{visé} × ciment}}", "garder l'eau et changer le ciment (ce n'est plus la même proportion ciment : granulats)"],
+      ["Volumes", "chaque masse ÷ sa masse volumique (ciment 3150, sable, pierre, eau 1000)", "oublier l'eau dans la somme"],
+      ["Facteur", "{{(1 − air) / ΣV}} : ex. 0,950 / 0,9069", "viser 1 m³ en oubliant les 5 % d'air"],
+      ["Mettre à l'échelle", "multiplier <strong>toutes</strong> les masses par le facteur", "ne corriger que le sable"],
+      ["E/C réel", "eau du dosage + eau libre réellement apportée, ÷ ciment", "prendre TH sans retirer l'absorption"]
+    ])],
+    exemples: [
+      { titre: "Exercice du prof (Béton, ex. 5) : passer de E/C 0,50 à 0,40", apres: 0, donnees: ["ciment 381 (3150) · sable SSS 1048 (2800) · pierre SSS 700 (2700) · eau 191 kg · air 5 %"],
+        etapes: [["Nouvelle eau", "0,40 × 381 = 152,4 kg"], ["Volumes", "ciment 120,95 L · sable 374,29 L · pierre 259,26 L · eau 152,40 L = 906,9 L"], ["Facteur pour 950 L (1 m³ − 5 % d'air)", "950 / 906,9 = 1,048"], ["Nouvelles masses", "ciment 399,1 · sable 1097,8 · pierre 733,3 · eau 159,6 kg"], ["Nouvelle masse volumique", `${n(399.1 + 1097.8 + 733.3 + 159.6, 1)} kg/m³`]],
+        resultat: `E/C = 159,6 / 399,1 = 0,40 ✓ ; masse volumique ≈ ${n(399.1 + 1097.8 + 733.3 + 159.6, 0)} kg/m³ (la question de l'énoncé ; le corrigé donne les masses, à toi d'en faire la somme).` },
+      { titre: "Exercice du prof (Béton, ex. 6) : le béton du Colisée", apres: 1, donnees: ["même dosage initial (eau 191, ciment 381) ; sable pesé 1048 kg à TH 2,1 % (abs 1 %) ; pierre pesée 700 kg à TH 3,2 % (abs 0,8 %)"],
+        etapes: [["Sable SSS réel", "1048 × 1,01 / 1,021 = 1036,71 kg → eau apportée 11,29 kg"], ["Pierre SSS réelle", "700 × 1,008 / 1,032 = 683,72 kg → eau apportée 16,28 kg"], ["Eau totale", "191 + 11,29 + 16,28 = 218,57 kg"], ["E/C réel", "218,57 / 381 = 0,57"]],
+        resultat: "E/C réel ≈ 0,57 au lieu de 0,50 : la résistance chute (loi d'Abrams).", note: "Le corrigé écrit « eau apportée par le sable » aussi pour la pierre : c'est une coquille." }
+    ],
+    cle: { label: "À retenir", html: "nouvelle eau {{= E/C × ciment}} · facteur {{= (1 − air)/ΣV}} sur <strong>toutes</strong> les masses · {{E/C_{réel} = (eau + eau libre)/ciment}} · granulats humides non corrigés → E/C ↑ → résistance ↓" },
+    quiz: [
+      { q: "Dosage à 1 m³ : ciment 350 kg (3150) · sable SSS 702 kg (2650) · pierre SSS 1050 kg (2700) · eau 175 kg · air 6 %. On veut E/C = 0,42 en gardant les proportions des solides. Quelle nouvelle masse de ciment ?", num: 350 * f0, unite: "kg", dec: 1, tol: 0.003,
+        etapes: [["Nouvelle eau", "0,42 × 350 = 147 kg"], ["Volumes", `${n(350 / 3150 * 1000, 1)} + ${n(702 / 2650 * 1000, 1)} + ${n(1050 / 2700 * 1000, 1)} + 147,0 = ${n(vol0 * 1000, 1)} L`], ["Facteur", `940 / ${n(vol0 * 1000, 1)} = ${n(f0, 4)}`], ["Ciment", `350 × ${n(f0, 4)} = ${n(350 * f0, 1)} kg`]],
+        pieges: [[350, "pas de mise à l'échelle : le mélange ne ferait plus 1 m³."], [350 / f0, "facteur inversé."], [350 * 1 / vol0, "visé 1000 L en oubliant les 6 % d'air."]], e: `Toutes les masses montent de ${n((f0 - 1) * 100, 1)} % pour combler l'eau retirée.` },
+      { q: "Dosage SSS : ciment 360 kg, eau 170 kg, sable 750 kg (abs 1,0 %), pierre 1000 kg (abs 0,5 %). On a pesé ces masses alors que le sable était à TH 4,0 % et la pierre à 1,5 %. Quel est le E/C réel ?", num: ecR, dec: 3, tol: 0, abs: 0.005,
+        etapes: [["Sable SSS réel", `750 × 1,01 / 1,04 = ${n(sR, 2)} kg → eau apportée ${n(750 - sR, 2)} kg`], ["Pierre SSS réelle", `1000 × 1,005 / 1,015 = ${n(gR, 2)} kg → eau apportée ${n(1000 - gR, 2)} kg`], ["Eau totale", `170 + ${n(750 - sR, 2)} + ${n(1000 - gR, 2)} = ${n(eauR, 2)} kg`], ["E/C réel", `${n(eauR, 2)} / 360 = ${n(ecR, 3)}`]],
+        pieges: [[170 / 360, "le E/C prévu : l'eau des granulats humides s'y ajoute."], [(170 + 750 * 0.04 + 1000 * 0.015) / 360, "TH sans retirer l'absorption."]], e: "Comme pour le Colisée : le E/C réel dépasse nettement le prévu." },
+      { q: "Pourquoi le béton de l'exercice 6 (E/C réel 0,57 au lieu de 0,50) est-il moins résistant ?", o: ["plus d'eau pour le même ciment : porosité capillaire plus grande", "plus de granulats humides : le squelette granulaire est plus faible", "moins de ciment par m³ : l'hydratation est incomplète", "plus d'air : chaque 1 % d'air coûte 5 % de résistance"], r: 0,
+        oe: ["Exact : le E/C gouverne la porosité de la pâte, donc la résistance (Abrams).", "Piège : les granulats ne sont pas affaiblis par l'eau.", "Piège : la masse de ciment n'a pas changé.", "Piège : l'air n'a pas changé ; c'est l'eau."], e: "Le E/C est le paramètre principal de la résistance." }
+    ],
+    diag: { q: "Un béton a 400 kg de ciment et E/C = 0,50. On veut E/C = 0,40 avec le même ciment : quelle eau, avant la remise à l'échelle ?", o: ["160 kg", "200 kg", "100 kg", "140 kg"], r: 0,
+      p: ["", "l'eau de départ.", "0,25 × 400.", "on a retiré 0,10 × 400 deux fois."], e: "0,40 × 400 = 160 kg, puis on remet le mélange à 1 m³." }
+  }
+  ]};
+})());
+
+/* ===================== Module 27 — Calculs : béton durci et contrôle (v26) ===================== */
+MODULES.push((() => {
+  const n = CALC.n;
+  const S = [31.5, 29.0, 33.2, 27.8, 26.0, 30.5], MM = [0, 1, 2, 3].map(i => (S[i] + S[i + 1] + S[i + 2]) / 3);
+  const m3 = (28.4 + 31.6 + 29.1) / 3, ec30 = 4500 * Math.sqrt(30), carb = 4 * (32 / 8) ** 2;
+  return {
+  id: "calc-durci",
+  partie: "calculs",
+  titre: "Calculs : béton durci et contrôle de qualité",
+  resume: "Accepter ou refuser des résultats d'essais (moyennes mobiles, seuil individuel, carottes), puis les ordres de grandeur chiffrés du béton durci : air et résistance, module élastique, fluage, carbonatation.",
+  sources: "diapos « Contrôle de qualité », « Propriétés mécaniques », « Changements de volume » et « Durabilité » (GCI-1000) ; CSA A23.1 et A23.2-14C",
+  sections: [
+  {
+    titre: "Accepter ou refuser une série d'essais",
+    anim: CALC.anim("Bande de calcul : moyennes mobiles de trois essais et seuil individuel", [["f′c = 30 MPa", "essais : 31,5 · 29,0 · 33,2 · 27,8 · 26,0 · 30,5"], ["Moyennes de 3", "31,2 · 30,0 · 29,0 ✗ · 28,1 ✗"], ["Seuil individuel", "f′c − 3,5 = 26,5 MPa"], ["Essai le plus bas", "26,0 < 26,5 ✗"], ["Résultat", "non conforme sur les deux critères"]]),
+    renvoi: [["controle-qualite", 2], ["controle-qualite", 0]], renvoiTexte: "La théorie",
+    texte: [
+      "Un <strong>essai</strong> = la moyenne de <strong>deux cylindres</strong> du même échantillon, au même âge. La résistance est acceptable si : 1) la moyenne de <strong>toute série de trois essais consécutifs</strong> ≥ f′c ; 2) <strong>aucun essai</strong> < f′c − 3,5 MPa. Les deux critères doivent être respectés.",
+      "Carottes (CSA A23.2-14C) : moyenne de trois carottes ≥ 0,85 f′c et aucune < 0,75 f′c (béton à haute résistance : 0,90 et 0,80). On compare des <strong>essais</strong>, jamais des cylindres isolés."
+    ],
+    tableau: CALC.methode([
+      ["Faire les essais", "moyenne des 2 cylindres de chaque échantillon", "juger chaque cylindre seul"],
+      ["Moyennes mobiles", "(1, 2, 3), puis (2, 3, 4), puis (3, 4, 5)… chacune ≥ f′c", "une seule moyenne de toute la série"],
+      ["Seuil individuel", "chaque essai ≥ f′c − 3,5 MPa", "f′c − 3,5 % ou 0,85 f′c (c'est pour les carottes)"],
+      ["Conclure", "conforme seulement si les deux critères passent", "accepter parce qu'un seul critère passe"],
+      ["Carottes", "moyenne ≥ 0,85 f′c et chacune ≥ 0,75 f′c", "utiliser f′c − 3,5"]
+    ]),
+    exemples: [
+      { titre: "Une série de six essais (f′c = 30 MPa)", apres: 0, donnees: ["essais (moyennes de 2 cylindres) : " + S.map(x => n(x, 1)).join(" · ") + " MPa"],
+        etapes: [["Moyennes mobiles", MM.map(x => n(x, 1)).join(" · ") + " MPa"], ["Critère 1", "les deux dernières moyennes sont sous 30 MPa ✗"], ["Critère 2 : f′c − 3,5 = 26,5 MPa", "l'essai de 26,0 MPa est trop bas ✗"]],
+        resultat: "Non conforme : on peut exiger des carottes, une cure prolongée, des essais non destructifs ou un changement de dosage." }
+    ],
+    cle: { label: "À retenir", html: "essai = moyenne de 2 cylindres · moyenne de 3 essais consécutifs ≥ f′c · aucun essai < f′c − 3,5 MPa · carottes : moyenne ≥ 0,85 f′c, aucune < 0,75 f′c" },
+    quiz: [
+      { q: "f′c = 30 MPa. Trois essais consécutifs donnent 28,4, 31,6 et 29,1 MPa. Quelle est leur moyenne ?", num: m3, unite: "MPa", dec: 1, tol: 0.003,
+        etapes: [["Somme", "28,4 + 31,6 + 29,1 = 89,1"], ["Moyenne", `89,1 / 3 = ${n(m3, 2)} MPa`], ["Critère 1", `${n(m3, 1)} < 30 ✗ (le critère 2 passe : tous ≥ 26,5)`]],
+        e: "Non conforme : un seul critère manqué suffit." },
+      { q: "f′c = 35 MPa. Sous quelle valeur un essai individuel est-il refusé ?", num: 31.5, unite: "MPa", dec: 1, tol: 0.001,
+        etapes: [["Seuil", "f′c − 3,5 = 35 − 3,5 = 31,5 MPa"]], pieges: [[35 * 0.85, "0,85 f′c : c'est le critère des carottes."], [35 * 0.965, "3,5 % au lieu de 3,5 MPa."]], e: "Le seuil est en MPa, pas en pourcentage." },
+      { q: "f′c = 30 MPa. Trois carottes donnent 27,1, 24,0 et 26,2 MPa. Le béton est-il jugé adéquat ?", o: ["oui : moyenne 25,8 ≥ 25,5 et aucune < 22,5", "non : moyenne 25,8 < 30 MPa", "non : la carotte de 24,0 < 26,5 MPa", "oui : moyenne 25,8 ≥ 22,5 et aucune < 21,0"], r: 0,
+        oe: ["Exact : 0,85 × 30 = 25,5 et 0,75 × 30 = 22,5.", "Piège : critère des cylindres, pas des carottes.", "Piège : f′c − 3,5 est le seuil des essais sur cylindres.", "Piège : seuils mal calculés (0,75 f′c en moyenne)."], e: "Les carottes ont leurs propres critères, plus indulgents." }
+    ],
+    diag: { q: "f′c = 25 MPa. Seuil sous lequel un essai individuel est refusé ?", o: ["21,5 MPa", "21,3 MPa", "24,1 MPa", "18,8 MPa"], r: 0,
+      p: ["", "0,85 f′c (carottes).", "25 − 3,5 % (pourcentage au lieu de MPa).", "0,75 f′c (carottes)."], e: "25 − 3,5 = 21,5 MPa." }
+  },
+  {
+    titre: "Ordres de grandeur chiffrés : air, module, fluage, carbonatation",
+    anim: CALC.anim("Bande de calcul : quatre règles chiffrées du béton durci", [["Air", "+1 % d'air ≈ −5 % de fc"], ["Module", "Ec ≈ 4500 √f′c (MPa)"], ["Fluage", "50 à 100 µε par MPa"], ["Carbonatation", "x = K √t : 2 fois plus profond → 4 fois plus de temps"], ["Résultat", "des estimations rapides à l'examen"]]),
+    renvoi: [["adjuvants", 0], ["proprietes-mecaniques", 2], ["changements-volume", 1], ["durabilite", 0]], renvoiTexte: "La théorie",
+    texte: [
+      "Quatre règles du cours permettent des estimations rapides : chaque <strong>1 % d'air</strong> de plus coûte environ <strong>5 % de fc</strong> ; {{E_c ≈ 4500 √{f′_c}}} (MPa) ; le fluage vaut 50 à 100 µε par MPa (σ < 0,6 fc) et la flèche à 5 ans ≈ 3 × l'instantanée ; la carbonatation avance en {{x = K √t}}.",
+      "Le piège de la carbonatation : la profondeur suit la <strong>racine</strong> du temps. Pour aller deux fois plus loin, il faut quatre fois plus de temps : {{t_2 = t_1 × (x_2 / x_1)^2}}."
+    ],
+    tableau: CALC.methode([
+      ["Air et résistance", "{{f_c ≈ f_{c0} × (1 − 0,05 × Δair)}} (Δair en points de %)", "compter 5 MPa par 1 % au lieu de 5 %"],
+      ["Module", "{{E_c ≈ 4500 √{f′_c}}} avec f′c en MPa", "oublier la racine"],
+      ["Fluage", "{{ε_{fl} = C × σ}} (C = 50 à 100 µε/MPa) ; raccourcissement {{= ε_{fl} × L}}", "µε non convertis (× 10⁻⁶)"],
+      ["Carbonatation", "{{K = x_1 / √{t_1}}} puis {{t_2 = (x_2 / K)^2}}", "règle de trois linéaire"]
+    ]),
+    cle: { label: "À retenir", html: "+1 % d'air ≈ −5 % fc · {{E_c ≈ 4500 √{f′_c}}} · fluage 50 à 100 µε/MPa, flèche × 3 à 5 ans · {{x = K √t}} : × 2 en profondeur = × 4 en temps" },
+    quiz: [
+      { q: "Un béton conçu à 40 MPa avec 5 % d'air arrive au chantier avec 8 % d'air. Quelle résistance peut-on estimer ?", num: 34, unite: "MPa", dec: 0, tol: 0.015,
+        etapes: [["Air en trop", "8 − 5 = 3 points"], ["Perte", "3 × 5 % = 15 %"], ["Résistance", "40 × 0,85 = 34 MPa"]],
+        pieges: [[38, "un seul 5 % compté."], [25, "5 MPa par point d'air au lieu de 5 %."], [40 * 0.6, "les 8 % d'air au complet comptés comme perte."]], e: "D'où la vérification de l'air au chantier." },
+      { q: "Estime le module élastique d'un béton de f′c = 30 MPa (en GPa).", num: ec30 / 1000, unite: "GPa", dec: 1, tol: 0.01,
+        etapes: [["Formule", "{{E_c ≈ 4500 √{f′_c}}}"], ["Calcul", `4500 × √30 = 4500 × 5,477 = ${n(ec30, 0)} MPa ≈ ${n(ec30 / 1000, 1)} GPa`]],
+        pieges: [[135, "racine oubliée : 4500 × 30 = 135 000 MPa."]], e: "≈ 25 GPa : environ 8 fois moins que l'acier." },
+      { q: "Sur un mur de 4 ans, la carbonatation atteint 8 mm. Dans combien d'années (depuis la construction) atteindra-t-elle l'armature, sous 32 mm de recouvrement ?", num: carb, unite: "ans", dec: 0, tol: 0.01,
+        etapes: [["{{x = K √t}}", "{{K = 8 / √4 = 4}} mm/an^½"], ["{{t = (x / K)^2}}", "(32 / 4)² = 64 ans"]], pieges: [[16, "règle de trois linéaire (4 fois plus profond = 4 fois plus de temps)."], [60, "64 − 4 : on demande l'âge depuis la construction."]], e: "La racine du temps protège : quatre fois plus profond, seize fois plus de temps." },
+      { q: "Une colonne de 4 m est comprimée à 10 MPa ; on prend un fluage de 75 µε/MPa. De combien raccourcit-elle par fluage ?", num: 3, unite: "mm", dec: 1, tol: 0.01,
+        etapes: [["Déformation de fluage", "75 × 10 = 750 µε = 750 × 10⁻⁶"], ["Raccourcissement", "750 × 10⁻⁶ × 4000 mm = 3,0 mm"]], pieges: [[0.3, "erreur d'une puissance de 10."], [30, "µε lus comme 10⁻⁵."]], e: "Il s'ajoute au raccourcissement élastique instantané." }
+    ],
+    diag: { q: "Estime Ec pour f′c = 25 MPa.", o: ["22,5 GPa", "112,5 GPa", "4,5 GPa", "45 GPa"], r: 0,
+      p: ["", "racine oubliée.", "4500 lu en MPa sans √.", "√ appliquée deux fois mal."], e: "4500 × √25 = 4500 × 5 = 22 500 MPa." }
+  }
+  ]};
+})());
+
+/* ===================== Module 28 — Calculs : enrobés bitumineux (v26) ===================== */
+MODULES.push((() => {
+  const n = CALC.n, P = (d, D) => 100 * (d / D) ** 0.45;
+  const q1 = P(2.5, 20), d50 = 14 * 0.5 ** (1 / 0.45);
+  const Dmm = 2.480, Dmb = 2.356, Vbe = 11.5, Vi = 100 * (Dmm - Dmb) / Dmm, VAM = Vbe * (100 - Vi) / 100 + Vi, VCB = 100 * (VAM - Vi) / VAM;
+  return {
+  id: "calc-enrobes",
+  partie: "calculs",
+  titre: "Calculs : enrobés (puissance 0,45 et volumétrie)",
+  resume: "La droite de densité maximale en puissance 0,45, puis les vides interstitiels Vi, les vides entre les grains VAM et la part comblée par le bitume VCB.",
+  sources: "diapos « Enrobés bitumineux » (J.-P. Bilodeau, GCI-1000)",
+  sections: [
+  {
+    titre: "Droite de densité maximale (puissance 0,45)",
+    anim: CALC.anim("Bande de calcul : pourcentage passant sur la droite de densité maximale", [["Données", "EG-10 · Dmax = 14 mm · tamis 5 mm"], ["Rapport", "d / Dmax = 5 / 14 = 0,357"], ["Puissance 0,45", "0,357^0,45 = 0,629"], ["× 100", "%P = 62,9 %"], ["Résultat", "≈ 63 % passant au 5 mm"]]),
+    renvoi: [["enrobes", 3]], renvoiTexte: "La théorie",
+    texte: [
+      "La courbe de densité maximale est {{%P = 100 × (d / D_{max})^{0,45}}} : c'est une droite quand l'axe des x est gradué en {{d^{0,45}}}. Un mélange qui la suit de trop près a trop peu de vides pour loger le bitume.",
+      "À la calculatrice : divise d'abord, puis applique l'exposant (touche {{x^y}}), puis × 100. Inverse : le tamis où passe un %P donné est {{d = D_{max} × (%P / 100)^{1/0,45}}}."
+    ],
+    tableau: CALC.methode([
+      ["Rapport", "{{d / D_{max}}} (mêmes unités)", "mm et µm mélangés (80 µm = 0,08 mm)"],
+      ["Exposant", "{{(d/D_{max})^{0,45}}}", "multiplier par 0,45 au lieu d'élever à la puissance"],
+      ["Pourcentage", "× 100", "—"],
+      ["Inverse", "{{d = D_{max} (%P/100)^{1/0,45}}}", "utiliser 0,45 au lieu de 1/0,45 = 2,22"]
+    ]),
+    exemples: [
+      { titre: "Question des diapos : EG-10 (Dmax 14 mm) au tamis de 80 µm", apres: 1, etapes: [["Rapport", "0,08 / 14 = 0,005 71"], ["Puissance", "0,005 71^0,45 = 0,0978"], ["× 100", `%P = ${n(P(0.08, 14), 1)} %`]], resultat: "≈ 10 % passant au 80 µm." }
+    ],
+    cle: { label: "À retenir", html: "{{%P = 100 (d/D_{max})^{0,45}}} · droite sur un axe en {{d^{0,45}}} · trop près de la droite = pas assez de VAM" },
+    quiz: [
+      { q: "Dmax = 20 mm. Quel pourcentage passant au tamis de 2,5 mm sur la droite de densité maximale ?", num: q1, unite: "%", dec: 1, tol: 0.01,
+        etapes: [["Rapport", "2,5 / 20 = 0,125"], ["Puissance 0,45", `0,125^0,45 = ${n(q1 / 100, 3)}`], ["%P", `${n(q1, 1)} %`]],
+        pieges: [[12.5, "pas d'exposant : rapport linéaire."], [100 * 0.125 * 0.45, "multiplié par 0,45 au lieu d'élever à la puissance."]], e: "La courbe en puissance 0,45 passe beaucoup de fins." },
+      { q: "Dmax = 14 mm. À quel tamis la droite de densité maximale passe-t-elle 50 % ?", num: d50, unite: "mm", dec: 1, tol: 0.02,
+        etapes: [["Isoler d", "{{d = D_{max} (%P / 100)^{1/0,45}}}"], ["Exposant", `0,5^(1/0,45) = 0,5^2,22 = ${n(d50 / 14, 3)}`], ["d", `14 × ${n(d50 / 14, 3)} = ${n(d50, 2)} mm`]],
+        pieges: [[14 * 0.5 ** 0.45, "exposant 0,45 au lieu de 1/0,45."], [7, "la moitié de Dmax : la droite n'est pas linéaire en d."]], e: "≈ 3 mm : la moitié des grains (en masse) est sous 3 mm." },
+      { q: "Pourquoi trace-t-on la granulométrie des enrobés avec un axe des x en d^0,45 ?", o: ["la courbe de densité maximale y devient une droite", "les tamis s'y espacent régulièrement", "le bitume y suit une droite", "la courbe y devient une droite pour tout enrobé"], r: 0,
+        oe: ["Exact : on voit d'un coup d'œil l'écart à la densité maximale.", "Piège : c'est l'axe logarithmique qui espace les tamis.", "Piège : le bitume n'est pas sur ce graphique.", "Piège : seule la courbe de densité maximale est une droite."], e: "On s'en écarte volontairement pour garder du VAM." }
+    ],
+    diag: { q: "Dmax 14 mm, tamis 5 mm : %P sur la droite de densité maximale ?", o: ["63 %", "36 %", "16 %", "45 %"], r: 0,
+      p: ["", "rapport sans exposant.", "rapport × 0,45.", "l'exposant pris comme %."], e: "100 × (5/14)^0,45 ≈ 63 %." }
+  },
+  {
+    titre: "Volumétrie : Vi, VAM et VCB",
+    anim: CALC.anim("Bande de calcul : vides interstitiels, vides entre les grains et vides comblés", [["Données", "Dmm 2,480 · Dmb 2,356 · Vbe 11,5 %"], ["Vi", "100 (2,480 − 2,356) / 2,480 = 5,0 %"], ["VAM", "11,5 × 95,0 / 100 + 5,0 = 15,9 %"], ["VCB", "100 (15,9 − 5,0) / 15,9"], ["Résultat", "VCB ≈ 69 %"]]),
+    renvoi: [["enrobes", 5]], renvoiTexte: "La théorie et l'exemple des diapos",
+    texte: [
+      "Trois formules en chaîne : {{V_i = 100 (D_{mm} − D_{mb}) / D_{mm}}} (on divise par la densité <strong>maximale</strong>) ; {{VAM = V_{be} (100 − V_i)/100 + V_i}} ; {{VCB = 100 (VAM − V_i) / VAM}}. Chacune utilise le résultat de la précédente.",
+      "Vérifications : {{D_{mb} < D_{mm}}} toujours ; VAM > Vi ; VCB entre 0 et 100 %. Visée Marshall : Vi de 2 à 5 % (3,5) ; à la PCG : 4 à 7 % à Ndes."
+    ],
+    tableau: CALC.methode([
+      ["Vi", "{{100 (D_{mm} − D_{mb}) / D_{mm}}}", "diviser par {{D_{mb}}}"],
+      ["VAM", "{{V_{be} (100 − V_i)/100 + V_i}}", "{{V_{be} + V_i}} sans le facteur (100 − Vi)/100"],
+      ["VCB", "{{100 (VAM − V_i) / VAM}}", "{{100 V_i / VAM}} : c'est la part restée vide"],
+      ["Juger", "Vi visé 2 à 5 % (Marshall) ou 4 à 7 % à Ndes (PCG)", "—"]
+    ]),
+    cle: { label: "À retenir", html: "{{V_i = 100(D_{mm} − D_{mb})/D_{mm}}} · {{VAM = V_{be}(100 − V_i)/100 + V_i}} · {{VCB = 100(VAM − V_i)/VAM}}" },
+    quiz: [
+      { q: "Un enrobé compacté a {{D_{mb} = 2,356}} et sa densité maximale est {{D_{mm} = 2,480}}. Quel est son pourcentage de vides interstitiels Vi ?", num: Vi, unite: "%", dec: 1, tol: 0.01,
+        etapes: [["Formule", "{{V_i = 100 (D_{mm} − D_{mb}) / D_{mm}}}"], ["Calcul", `100 × 0,124 / 2,480 = ${n(Vi, 2)} %`]], pieges: [[100 * 0.124 / 2.356, "divisé par Dmb au lieu de Dmm."]], e: "5 % : dans la plage visée à la PCG." },
+      { q: "Même enrobé (Vi = 5,0 %), bitume effectif {{V_{be} = 11,5}} %. Quel est le VAM ?", num: VAM, unite: "%", dec: 1, tol: 0.008,
+        etapes: [["Formule", "{{VAM = V_{be} (100 − V_i)/100 + V_i}}"], ["Calcul", `11,5 × ${n(100 - Vi, 1)} / 100 + ${n(Vi, 1)} = ${n(VAM, 2)} %`]], pieges: [[Vbe + Vi, "facteur (100 − Vi)/100 oublié."]], e: "VAM = vides entre les grains, occupés par le bitume effectif et l'air." },
+      { q: "Même enrobé (Vi = 5,0 %, VAM = 15,9 %). Quel pourcentage du VAM le bitume comble-t-il (VCB) ?", num: VCB, unite: "%", dec: 0, tol: 0.01,
+        etapes: [["Formule", "{{VCB = 100 (VAM − V_i) / VAM}}"], ["Calcul", `100 × (${n(VAM, 2)} − ${n(Vi, 2)}) / ${n(VAM, 2)} = ${n(VCB, 1)} %`]], pieges: [[100 * Vi / VAM, "c'est la part du VAM restée vide."]], e: "≈ 69 %." },
+      { q: "À la presse giratoire, un ESG-10 donne Vi = 2,5 % à Ndes. Qu'en conclus-tu ?", o: ["hors de la plage 4 à 7 % : on revoit la formulation", "dans la plage 2 à 5 % : la formulation est conforme", "hors de la plage 4 à 7 % : on compacte davantage", "conforme : il reste au moins 2 % de vides"], r: 0,
+        oe: ["Exact : à Ndes, on vise 4 à 7 % de vides ; on ajuste le bitume ou la granulométrie.", "Piège : 2 à 5 % (3,5) est la visée de la méthode Marshall, pas de la PCG à Ndes.", "Piège : compacter plus réduirait encore les vides.", "Piège : « au moins 2 % » est l'exigence à 200 girations, pas à Ndes."], e: "PCG : ≥ 11 % à 10 girations, 4 à 7 % à Ndes, ≥ 2 % à 200 girations." }
+    ],
+    diag: { q: "Dmm = 2,500 et Dmb = 2,400. Vi ?", o: ["4,0 %", "4,2 %", "0,1 %", "96 %"], r: 0,
+      p: ["", "divisé par Dmb.", "différence sans ÷ ni × 100.", "Dmb/Dmm × 100 : c'est la compacité."], e: "100 × 0,1 / 2,5 = 4,0 %." }
+  }
+  ]};
+})());
+
+/* ===================== Module 29 — Calculs : acier (v26) ===================== */
+MODULES.push((() => {
+  const n = CALC.n, g = 9.81, rad = d => d * Math.PI / 180;
+  /* barres en parallèle (exercice 4 du prof, aire et longueur choisies) */
+  const A = 500, L = 2000, E = 200000, P1 = 5 * A * 230 / 1000, P2 = (2 * A * 230 + 3 * A * 300) / 1000, P3 = (2 * A * 230 + 2 * A * 300 + A * 380) / 1000;
+  const v = f => f * L / E;
+  /* câble (exercice 5 du prof) */
+  const Ac = Math.PI * 10 ** 2, Tc = 400 * Ac / 1000, w0 = 2 * Tc * Math.sin(rad(30)) / 3;
+  const A12 = Math.PI * 12 ** 2 / 4, T12 = 350 * A12 / 1000, w12 = 2 * T12 * Math.sin(rad(40)) / 4;
+  const T10 = 10 * 4 / (2 * Math.sin(rad(40))), s10 = T10 * 1000 / A12;
+  /* Charpy */
+  const Ea = 20 * g * (1.5 - 1.38), Eb = 20 * g * (1.5 - 1.30), Tt = -50 + 20 * (27 - Ea) / (Eb - Ea);
+  return {
+  id: "calc-acier",
+  partie: "calculs",
+  titre: "Calculs : acier (sections, barres, câble, Charpy, fatigue)",
+  resume: "Plastification d'une section (Cy, Mp), barres en parallèle et adaptation plastique, câble qui retient une poutre, énergie Charpy et température de transition, amplitude et rapport des contraintes en fatigue. Les exercices Acier #1 du prof refaits pas à pas.",
+  sources: "notes « Acier de construction » V1.1 (A. Picard, M. Jolin) ; diapos « Acier » (GCI-1000) ; Exercices : Acier #1 et solutionnaire",
+  sections: [
+  {
+    titre: "Résistances d'une section : εy, Cy, Mp, cisaillement, masse",
+    anim: CALC.anim("Bande de calcul : déformation élastique, charge d'écrasement et moment plastique", [["350W", "Fy = 350 MPa · Fu = 450 MPa"], ["Déformation élastique max", "εy = Fy / E = 0,001 75"], ["Écrasement", "Cy = A · Fy"], ["Moment plastique", "Mp = Zx · Fy"], ["Cisaillement", "≈ 0,58 Fy = 203 MPa"]]),
+    renvoi: [["acier-composition", 4], ["acier-proprietes", 1]], renvoiTexte: "La théorie et l'exemple 2.2",
+    texte: [
+      "Toute la section plastifie quand {{σ = F_y}} partout : charge d'écrasement {{C_y = A · F_y}}, moment plastique {{M_p = Z_x · F_y}} (Z = module plastique, en mm³). La déformation au début de la plastification vaut {{ε_y = F_y / E}} ; en cisaillement, la limite vaut ≈ {{0,58 F_y}} ({{F_y/√3}}).",
+      "Unités : mm² × MPa = N ; mm³ × MPa = N·mm (÷ 10⁶ pour des kN·m). Désignation W460×106 : <strong>106 kg/m</strong>, donc masse = 106 × longueur en m."
+    ],
+    tableau: CALC.methode([
+      ["Limite élastique", "{{ε_y = F_y / E}} (350W : 0,001 75)", "E en GPa"],
+      ["Écrasement", "{{C_y = A F_y}} ; N → kN : ÷ 1000", "prendre Fu"],
+      ["Moment plastique", "{{M_p = Z_x F_y}} ; N·mm → kN·m : ÷ 10⁶", "÷ 1000 seulement"],
+      ["Cisaillement", "{{≈ 0,58 F_y}} (rupture ≈ 0,58 Fu)", "Fy/3"],
+      ["Masse d'un profilé", "nombre × longueur (m) × kg/m de la désignation", "prendre le premier nombre (hauteur, 460 mm)"]
+    ]),
+    cle: { label: "À retenir", html: "{{ε_y = F_y/E}} · {{C_y = A F_y}} · {{M_p = Z_x F_y}} · cisaillement {{≈ 0,58 F_y}} · W460×106 = 106 kg/m" },
+    quiz: [
+      { q: "Quelle est la déformation au début de la plastification d'un acier de {{F_y = 400}} MPa ? (réponds en µε)", num: 2000, unite: "µε", dec: 0, tol: 0.01,
+        etapes: [["{{ε_y = F_y / E}}", "400 / 200 000 = 0,002"], ["En µε", "0,002 × 10⁶ = 2000 µε"]], pieges: [[2, "E pris en GPa (400 / 200)."], [0.002, "pas converti en µε."]], e: "0,2 % : toute la zone élastique tient dans 2 mm par mètre." },
+      { q: "Un poteau de 350W a une aire de 7590 mm². Quelle est sa charge d'écrasement {{C_y}} ?", num: 7590 * 350 / 1000, unite: "kN", dec: 0, tol: 0.005,
+        etapes: [["{{C_y = A F_y}}", "7590 × 350 = 2 656 500 N"], ["En kN", "2656,5 kN"]], pieges: [[7590 * 450 / 1000, "Fu au lieu de Fy."]], e: "Charge où toute la section plastifie (sans flambement)." },
+      { q: "Une poutre de 350W a un module plastique {{Z_x = 1060 × 10^3}} mm³. Quel est son moment plastique ?", num: 371, unite: "kN·m", dec: 0, tol: 0.005,
+        etapes: [["{{M_p = Z_x F_y}}", "1060 × 10³ × 350 = 371 × 10⁶ N·mm"], ["En kN·m (÷ 10⁶)", "371 kN·m"]], pieges: [[371000, "÷ 1000 seulement : on a des N·m, pas des kN·m."], [477, "Fu (450) au lieu de Fy."]], e: "1 kN·m = 10⁶ N·mm." },
+      { q: "Un chantier reçoit 8 poutres W460×106 de 9 m. Quelle masse totale d'acier ?", num: 8 * 9 * 106, unite: "kg", dec: 0, tol: 0.003,
+        etapes: [["Masse linéique", "106 kg/m (le 2ᵉ nombre)"], ["Total", "8 × 9 × 106 = 7632 kg"]], pieges: [[8 * 9 * 460, "460 est la hauteur nominale (mm), pas la masse."], [9 * 106, "une seule poutre."]], e: "≈ 7,6 t." },
+      { q: "Quelle limite de cisaillement prends-tu pour un acier 350W (Fu = 450 MPa) ?", o: ["≈ 203 MPa", "≈ 261 MPa", "≈ 350 MPa", "≈ 117 MPa"], r: 0,
+        oe: ["Exact : 0,58 × 350 = 203 MPa.", "Piège : 0,58 Fu, c'est la rupture en cisaillement.", "Piège : Fy est la limite en traction.", "Piège : Fy/3 au lieu de Fy/√3."], e: "Les notes inversent Fy et Fu dans cette phrase : retiens 0,58 Fy (limite) et 0,58 Fu (rupture)." }
+    ],
+    diag: { q: "Rapport Fy/Fu d'un 350W (Fu = 450 MPa) ?", o: ["0,78", "0,67", "1,29", "0,58"], r: 0,
+      p: ["", "c'est le 300W.", "Fu/Fy, à l'envers.", "le facteur de cisaillement."], e: "350/450 = 0,78." }
+  },
+  {
+    titre: "Barres en parallèle : plastification par étapes",
+    anim: CALC.anim("Bande de calcul : cinq barres de nuances différentes plastifient une à une", [["Données", "5 barres · A = 500 mm² · L = 2 m"], ["Élastique (toutes)", `P = 5·A·σ → ${n(P1, 0)} kN à 230 MPa`], ["Barres 1 plastifiées", `P = ${n(P2, 0)} kN à 300 MPa`], ["Barres 2 plastifiées", `P = ${n(P3, 0)} kN à 380 MPa`], ["Résultat", `palier à ${n(P3, 0)} kN, v = ${n(v(380), 1)} mm`]]),
+    renvoi: [["acier-proprietes", 2]], renvoiTexte: "La théorie et l'exemple 2.1",
+    texte: [
+      "Sous une poutre rigide, toutes les barres s'allongent du même {{v}} (compatibilité). Même longueur → même ε → même σ tant qu'elles sont élastiques. Quand la plus faible atteint son {{F_y}}, sa force reste {{A F_y}} ; les autres reprennent le surplus. La courbe P–v est faite de droites dont la pente baisse à chaque plastification.",
+      "Démarche : équilibre {{P = Σ F_i}} ; compatibilité {{v = ε L = σ L / E}} ; on calcule P et v à chaque « coude » (une nuance qui plastifie). Si les longueurs diffèrent (exemple 2.1), c'est la plus <strong>courte</strong> qui plastifie d'abord."
+    ],
+    tableau: [CALC.methode([
+      ["Compatibilité", "même v pour toutes : {{σ_i = E v / L_i}}", "supposer des forces égales"],
+      ["Ordre de plastification", "même L : plus petit Fy d'abord ; L différentes : plus grande ε d'abord (plus courte)", "commencer par la plus résistante"],
+      ["À chaque coude", "barres plastifiées : {{A F_y}} ; les autres : {{A σ}} avec la même σ", "remettre les plastifiées à σ"],
+      ["Déplacement", "{{v = σ L / E}} d'une barre encore élastique (ou juste plastifiée)", "v d'une barre déjà plastifiée (sa déformation n'est plus σ/E)"],
+      ["Charge ultime", "toutes à {{A F_y}}", "prendre la plus grande Fy pour toutes"]
+    ]), { titre: "Exercice 4 du prof, chiffré avec A = 500 mm² et L = 2 m (le corrigé ne donne que l'allure)", entetes: ["Coude", "État", "Charge P", "Déplacement v"],
+      lignes: [["1", "barres 1 (230 MPa) plastifient", `5 × 500 × 230 = ${n(P1, 0)} kN`, `230 × 2000 / 200 000 = ${n(v(230), 2)} mm`], ["2", "barres 2 (300 MPa) plastifient", `2 × 115 + 3 × 500 × 300 / 1000 = ${n(P2, 0)} kN`, `${n(v(300), 2)} mm`], ["3", "barre 3 (380 MPa) plastifie : ultime", `2 × 115 + 2 × 150 + 190 = ${n(P3, 0)} kN`, `${n(v(380), 2)} mm`], ["au-delà", "toutes plastifiées", "palier", "v croît sans hausse de charge"]],
+      note: `Pentes : ${n(P1 / v(230), 0)} kN/mm, puis ${n((P2 - P1) / (v(300) - v(230)), 0)} (3/5), puis ${n((P3 - P2) / (v(380) - v(300)), 0)} (1/5), puis 0. Les valeurs de A et L sont choisies pour l'exercice : avec d'autres, les charges changent, l'allure non.` }],
+    cle: { label: "À retenir", html: "même v · même L → même σ · la plus faible plastifie d'abord et reste à {{A F_y}} · pente P–v ∝ nombre de barres encore élastiques · ultime = {{Σ A_i F_{y,i}}}" },
+    quiz: [
+      { q: "Cinq barres de même longueur (2 m) et de même aire (500 mm²) sous une poutre rigide : deux à {{F_y = 230}}, deux à 300, une à 380 MPa. À quelle charge P la première barre plastifie-t-elle ?", num: P1, unite: "kN", dec: 0, tol: 0.005,
+        etapes: [["Toutes élastiques : même σ", "P = 5 × 500 × σ"], ["σ = 230 MPa", `5 × 500 × 230 = ${n(P1 * 1000, 0)} N = ${n(P1, 0)} kN`]], pieges: [[2 * A * 230 / 1000, "seulement les deux barres faibles comptées."], [5 * A * 300 / 1000, "Fy moyen ou celui des barres 2."]], e: "Avant le premier coude, les cinq barres travaillent ensemble." },
+      { q: "Même système. Quelle est la charge ultime ?", num: P3, unite: "kN", dec: 0, tol: 0.005,
+        etapes: [["Toutes plastifiées", "P = Σ A F_y"], ["Calcul", `500 × (2 × 230 + 2 × 300 + 380) = ${n(P3 * 1000, 0)} N = ${n(P3, 0)} kN`]], pieges: [[5 * A * 380 / 1000, "380 MPa pour toutes les barres."], [P1, "c'est la première plastification."]], e: "Grâce à la ductilité, la structure porte bien plus qu'à la première plastification." },
+      { q: "Même système. Quel déplacement v quand la charge ultime est atteinte ?", num: v(380), unite: "mm", dec: 2, tol: 0.01,
+        etapes: [["La dernière barre (380 MPa) vient de plastifier", "v = σ L / E"], ["Calcul", `380 × 2000 / 200 000 = ${n(v(380), 2)} mm`]], pieges: [[v(230), "déplacement du premier coude."]], e: "Au-delà, le palier : v augmente sans hausse de charge." },
+      { q: "Même système. Après la plastification des barres de 230 MPa, comment change la pente de la courbe P–v ?", o: ["elle passe aux 3/5 de la pente initiale", "elle passe aux 2/5 de la pente initiale", "elle reste la même jusqu'à 380 MPa", "elle devient nulle jusqu'à 380 MPa"], r: 0,
+        oe: ["Exact : 3 barres sur 5 sont encore élastiques.", "Piège : 2 barres sont plastifiées, mais ce sont les 3 autres qui donnent la rigidité.", "Piège : une barre plastifiée n'ajoute plus de rigidité.", "Piège : le palier n'arrive que quand toutes sont plastifiées."], e: "Comme l'exemple 2.1 : la pente baisse à chaque coude." }
+    ],
+    diag: { q: "Trois barres identiques (A = 1000 mm², Fy = 300 MPa, même L) sous une poutre rigide. Charge ultime ?", o: ["900 kN", "300 kN", "1350 kN", "600 kN"], r: 0,
+      p: ["", "une seule barre comptée.", "Fu (450 MPa) au lieu de Fy.", "deux barres comptées."], e: "3 × 1000 × 300 = 900 kN : identiques, elles plastifient en même temps." }
+  },
+  {
+    titre: "Câble qui retient une poutre (statique + acier)",
+    anim: CALC.anim("Bande de calcul : moment autour de la rotule, tension du câble, puis plastification", [["Données", "w₀ · L · θ · câble r = 10 mm, 400W"], ["Moment autour de la rotule", "T sin θ · L = w₀ L · L/2"], ["Tension", "T = w₀ L / (2 sin θ)"], ["Plastification", "T = Fy · A = 400 × 314,2 = 125,7 kN"], ["Résultat", "w₀ max = 2 T sin θ / L ≈ 41,9 kN/m"]]),
+    renvoi: [["acier-proprietes", 1]], renvoiTexte: "La courbe σ–ε",
+    texte: [
+      "Poutre rotulée à un bout, retenue à l'autre par un câble incliné de θ : la somme des moments autour de la rotule donne {{T sin θ · L = w_0 L · L/2}}, donc {{T = w_0 L / (2 sin θ)}}. Puis {{σ = T / A}} et {{ε = σ / E = w_0 L / (2 A E sin θ)}}.",
+      "La charge maximale avant la plastification du câble : {{T = F_y A}}, d'où {{w_{0,max} = 2 F_y A sin θ / L}}. Plus le câble est à plat (θ petit), plus sa tension est grande pour la même charge."
+    ],
+    tableau: CALC.methode([
+      ["Statique", "moments autour de la rotule : seule la composante {{T sin θ}} (perpendiculaire à la poutre) fait moment", "prendre T entier, ou {{cos θ}}"],
+      ["Résultante de la charge", "{{w_0 L}} au milieu (bras {{L/2}})", "bras L"],
+      ["Aire du câble", "{{π r^2}} si on donne le rayon ; {{π d^2/4}} si on donne le diamètre", "rayon dans {{π d^2/4}}"],
+      ["Plastification", "{{T_y = F_y A}}", "Fu"],
+      ["Unités", "N et mm : w en N/mm = kN/m", "—"]
+    ]),
+    exemples: [
+      { titre: "Exercice du prof (Acier #1, no 5) : poutre retenue par un câble", apres: 1, donnees: ["400W, L = 3000 mm, θ = 30°, câble de rayon 10 mm, E connu"],
+        etapes: [["a) Moments autour de la rotule", "{{T sin θ · L = w_0 L^2 / 2}} → {{T = w_0 L / (2 sin θ)}}"], ["a) Relation charge-déformation", "{{ε = T/(A E) = w_0 L / (2 A E sin θ)}}"], ["b) Aire", `{{A = π × 10^2}} = ${n(Ac, 1)} mm²`], ["b) Tension de plastification", `{{T_y = 400 × ${n(Ac, 1)}}} = ${n(Tc, 1)} kN`], ["b) Charge maximale", `{{w_0 = 2 × ${n(Tc * 1000, 0)} × 0,5 / 3000}} = ${n(w0, 1)} N/mm = ${n(w0, 1)} kN/m`]],
+        resultat: `w₀ max ≈ ${n(w0, 1)} kN/m d'après la statique ci-dessus.`, note: `⚠️ Le solutionnaire donne {{ε = w_0 L / (A E sin θ)}} (sans le 2) et 209 kN/m. Avec sa propre formule, on trouverait ${n(w0 / 2, 1)} kN/m, et non 209 : la réponse du solutionnaire semble avoir une erreur (facteur 10). À valider avec le prof avant l'examen.` }
+    ],
+    cle: { label: "À retenir", html: "{{T = w_0 L/(2 sin θ)}} · {{ε = w_0 L/(2 A E sin θ)}} · {{w_{0,max} = 2 F_y A sin θ / L}} · θ petit → T grande" },
+    quiz: [
+      { q: "Poutre de 4 m rotulée à un bout, retenue à l'autre par un câble de 350W de 12 mm de <strong>diamètre</strong>, incliné à 40°. Quelle charge répartie maximale avant que le câble plastifie ?", num: w12, unite: "kN/m", dec: 1, tol: 0.01,
+        etapes: [["Aire", `{{π × 12^2 / 4}} = ${n(A12, 1)} mm²`], ["{{T_y = F_y A}}", `350 × ${n(A12, 1)} = ${n(T12, 2)} kN`], ["{{w_0 = 2 T sin θ / L}}", `2 × ${n(T12 * 1000, 0)} × sin 40° / 4000 = ${n(w12, 2)} N/mm`]],
+        pieges: [[w12 / 2, "le 2 oublié (bras de la charge L/2)."], [w12 / Math.sin(rad(40)) * Math.cos(rad(40)), "cos θ au lieu de sin θ."], [w12 * 4, "le diamètre (12 mm) pris comme rayon."]], e: "1 N/mm = 1 kN/m." },
+      { q: "Même poutre et même câble, sous {{w_0 = 10}} kN/m. Quelle contrainte dans le câble ?", num: s10, unite: "MPa", dec: 0, tol: 0.01,
+        etapes: [["Tension", `{{T = 10 × 4 / (2 sin 40°)}} = ${n(T10, 2)} kN`], ["Contrainte", `${n(T10 * 1000, 0)} / ${n(A12, 1)} = ${n(s10, 0)} MPa`]], pieges: [[s10 * 2, "le 2 oublié."]], e: "Sous 350 MPa : le câble reste élastique." },
+      { q: "Si on attache le câble plus bas sur le mur (θ passe de 40° à 25°), sa tension sous la même charge…", o: [`augmente d'environ ${n((Math.sin(rad(40)) / Math.sin(rad(25)) - 1) * 100, 0)} %`, `diminue d'environ ${n((1 - Math.sin(rad(25)) / Math.sin(rad(40))) * 100, 0)} %`, "reste la même, la charge n'a pas changé", `augmente d'environ ${n((Math.cos(rad(25)) / Math.cos(rad(40)) - 1) * 100, 0)} %`], r: 0,
+        oe: ["Exact : T ∝ 1/sin θ ; sin 40°/sin 25° = 1,52.", "Piège : sens inversé.", "Piège : seule la composante verticale porte la charge.", "Piège : rapport des cosinus."], e: "Câble à plat = grande tension." }
+    ],
+    diag: { q: "Poutre de 6 m sous 10 kN/m, rotulée à un bout, retenue à l'autre par un câble vertical (θ = 90°). Tension ?", o: ["30 kN", "60 kN", "15 kN", "180 kN"], r: 0,
+      p: ["", "toute la charge, comme sans rotule.", "divisé par 4.", "moment w L²/2 pris comme force."], e: "T = w L / 2 = 30 kN." }
+  },
+  {
+    titre: "Charpy : énergie absorbée et température de transition",
+    anim: CALC.anim("Bande de calcul : énergie absorbée par l'éprouvette, puis interpolation", [["Pendule", "m = 20 kg · h₀ = 1,50 m"], ["À −50 °C (h = 1,38 m)", `E = m g (h₀ − h) = ${n(Ea, 1)} J`], ["À −30 °C (h = 1,30 m)", `E = ${n(Eb, 1)} J`], ["Critère 27 J", "interpoler entre −50 et −30 °C"], ["Résultat", `T transition ≈ ${n(Tt, 0)} °C`]]),
+    renvoi: [["acier-proprietes", 3]], renvoiTexte: "La théorie et l'exemple des diapos",
+    texte: [
+      "L'énergie absorbée est celle que le pendule a <strong>perdue</strong> : {{E = m g (h_0 − h)}}. Plus il remonte bas, plus l'acier a absorbé, donc plus il est résilient.",
+      "Température de transition : on interpole entre deux essais, de part et d'autre du critère (20, 27 ou 34 J selon la norme) : {{T = T_1 + (T_2 − T_1) × (E_{crit} − E_1) / (E_2 − E_1)}}, en partant de l'essai froid (T₁, E₁)."
+    ],
+    tableau: CALC.methode([
+      ["Énergie", "{{E = m g (h_0 − h)}} (J), g = 9,81", "{{m g h}} : énergie restante, pas absorbée"],
+      ["Repérer les essais", "un sous le critère (froid, fragile), un au-dessus", "deux essais du même côté"],
+      ["Interpoler", "{{T_1 + ΔT × (E_{crit} − E_1)/(E_2 − E_1)}}", "compter depuis la mauvaise borne"],
+      ["Conclure", "on n'utilise pas l'acier sous cette température (ponts : nuance T)", "—"]
+    ]),
+    cle: { label: "À retenir", html: "{{E = m g (h_0 − h)}} · interpolation depuis l'essai froid · critère 20, 27 ou 34 J" },
+    quiz: [
+      { q: "Pendule de 20 kg lâché de 1,50 m ; à −30 °C, il remonte à 1,30 m après avoir cassé l'éprouvette. Énergie absorbée ?", num: Eb, unite: "J", dec: 1, tol: 0.01,
+        etapes: [["{{E = m g (h_0 − h)}}", `20 × 9,81 × (1,50 − 1,30) = ${n(Eb, 1)} J`]], pieges: [[20 * g * 1.3, "m g h : c'est l'énergie restante."], [20 * g * 1.5, "énergie de départ."]], e: "C'est la perte d'énergie du pendule." },
+      { q: "Même pendule : à −50 °C, il remonte à 1,38 m ; à −30 °C, à 1,30 m. Avec un critère de 27 J, quelle est la température de transition ?", num: Tt, unite: "°C", dec: 1, tol: 0, abs: 0.6,
+        etapes: [["Énergies", `−50 °C : ${n(Ea, 1)} J (< 27, fragile) · −30 °C : ${n(Eb, 1)} J`], ["Fraction", `(27 − ${n(Ea, 1)}) / (${n(Eb, 1)} − ${n(Ea, 1)}) = ${n((27 - Ea) / (Eb - Ea), 3)}`], ["Température", `−50 + 20 × ${n((27 - Ea) / (Eb - Ea), 3)} = ${n(Tt, 1)} °C`]],
+        pieges: [[-30 - 20 * (27 - Ea) / (Eb - Ea), "fraction comptée depuis −30 °C : il faut partir de l'essai froid."], [-40, "milieu de l'intervalle, sans interpoler."]], e: "Sous ≈ −46 °C, cet acier est fragile selon le critère de 27 J." },
+      { q: "À −40 °C, le pendule remonte plus haut qu'à −20 °C. Que conclus-tu ?", o: ["l'acier absorbe moins d'énergie à −40 °C : il est plus fragile", "l'acier absorbe plus d'énergie à −40 °C : il est plus résilient", "l'acier absorbe moins d'énergie à −40 °C : il est plus ductile", "le pendule a perdu plus d'énergie à −40 °C : l'acier est plus tenace"], r: 0,
+        oe: ["Exact : remonter haut = peu d'énergie perdue = peu absorbée.", "Piège : on confond hauteur de remontée et énergie absorbée.", "Piège : moins d'énergie = moins ductile.", "Piège : le pendule a perdu MOINS d'énergie."], e: "Comme dans l'exemple des diapos (−40 °C : 20,1 J ; −20 °C : 31,9 J)." }
+    ],
+    diag: { q: "Pendule de 5 kg, h₀ = 1 m ; il remonte à 0,5 m. Énergie absorbée ?", o: ["24,5 J", "49,1 J", "2,5 J", "0,5 J"], r: 0,
+      p: ["", "m g h₀ : énergie de départ.", "g oublié.", "seulement la différence de hauteur."], e: "5 × 9,81 × 0,5 = 24,5 J." }
+  },
+  {
+    titre: "Fatigue : amplitude et rapport des contraintes",
+    anim: CALC.anim("Bande de calcul : amplitude et rapport des contraintes d'un cycle", [["Cycle", "σmax = 180 MPa · σmin = −60 MPa"], ["Amplitude (cours)", "σa = σmax − σmin"], ["Calcul", "180 − (−60) = 240 MPa"], ["Rapport", "R = σmin / σmax = −60 / 180"], ["Résultat", "σa = 240 MPa · R = −0,33"]]),
+    renvoi: [["acier-proprietes", 5]], renvoiTexte: "La théorie",
+    texte: [
+      "Dans le cours, l'amplitude des contraintes est l'étendue du cycle : {{S = σ_a = σ_{max} − σ_{min}}} (traction positive, compression négative). Le rapport des contraintes est {{R = σ_{min} / σ_{max}}}.",
+      "Repères : R = 0, de zéro à une traction ; R = −1, alternance symétrique ; R entre 0 et 1, traction qui varie sans s'annuler. La rupture survient bien sous Fy si l'amplitude dépasse la limite d'endurance du détail."
+    ],
+    tableau: CALC.methode([
+      ["Signes", "traction +, compression −", "mettre la compression positive"],
+      ["Amplitude", "{{σ_{max} − σ_{min}}}", "diviser par 2 (définition d'autres ouvrages, pas celle du cours)"],
+      ["Rapport", "{{σ_{min} / σ_{max}}}", "inverser le rapport"]
+    ]),
+    cle: { label: "À retenir", html: "{{σ_a = σ_{max} − σ_{min}}} · {{R = σ_{min}/σ_{max}}} · R = −1 : alternance symétrique · compression négative" },
+    quiz: [
+      { q: "Un détail soudé voit sa contrainte varier de 30 à 150 MPa (traction). Quelle est l'amplitude σa au sens du cours ?", num: 120, unite: "MPa", dec: 0, tol: 0.005,
+        etapes: [["{{σ_a = σ_{max} − σ_{min}}}", "150 − 30 = 120 MPa"]], pieges: [[60, "divisé par 2 : le cours prend l'étendue complète."], [180, "somme au lieu de différence."]], e: "C'est cette valeur qu'on place sur la courbe S–N." },
+      { q: "Une barre passe de 120 MPa en traction à 40 MPa en compression à chaque cycle. Quel est le rapport R ?", num: -1 / 3, dec: 2, tol: 0.02,
+        etapes: [["Signes", "σmax = +120, σmin = −40"], ["{{R = σ_{min}/σ_{max}}}", "−40 / 120 = −0,33"]], pieges: [[1 / 3, "compression prise positive."], [-3, "rapport inversé."]], e: "R négatif : le cycle change de signe." },
+      { q: "Un cycle a R = −1. Que décrit-il ?", o: ["une alternance symétrique : +σ puis −σ", "une traction qui va de 0 à σ, sans compression", "une contrainte constante, sans cycle", "une compression qui va de 0 à −σ seulement"], r: 0,
+        oe: ["Exact : σmin = −σmax.", "Piège : c'est R = 0.", "Piège : c'est R = 1.", "Piège : R serait alors indéfini ou nul selon le sens."], e: "Cas de l'essai de flexion rotative." }
+    ],
+    diag: { q: "σmax = 200 MPa, σmin = 50 MPa (traction). Amplitude σa (cours) ?", o: ["150 MPa", "75 MPa", "250 MPa", "0,25"], r: 0,
+      p: ["", "divisé par 2.", "somme.", "c'est R."], e: "200 − 50 = 150 MPa." }
+  }
+  ]};
+})());
+
+/* ===================== Module 30 — Calculs : aluminium (v26) ===================== */
+MODULES.push((() => {
+  const n = CALC.n, k = 200 / 70, kh = Math.cbrt(k);
+  return {
+  id: "calc-aluminium",
+  partie: "calculs",
+  titre: "Calculs : aluminium contre acier, et soudure",
+  resume: "Flèche d'une poutre d'aluminium par rapport à l'acier, dimensions et masse pour la même rigidité, et perte de résistance dans la zone affectée thermiquement d'une soudure.",
+  sources: "diapos « Aluminium » (GCI-1000, d'après CSA S157-2017) ; δ = P L³ / 48 E I",
+  sections: [
+  {
+    titre: "Même rigidité : flèche, hauteur et masse",
+    anim: CALC.anim("Bande de calcul : rapport des modules, flèche, puis dimensions pour la même flèche", [["Modules", "E acier / E alu = 200 / 70 = 2,86"], ["Même section", "flèche alu = 2,86 × flèche acier"], ["Même flèche, b constante", "I ∝ h³ → h × ∛2,86 = h × 1,42"], ["Masse", "aire × 1,42 et ρ × 2700/7850"], ["Résultat", "≈ la moitié de la masse de l'acier"]]),
+    renvoi: [["aluminium-alliages", 3]], renvoiTexte: "La théorie et l'exemple",
+    texte: [
+      "La flèche {{δ = P L^3 / (48 E I)}} est inversement proportionnelle à {{E I}}. À section égale, l'aluminium (70 GPa) fléchit {{200/70 ≈ 2,86}} fois plus que l'acier. Pour la même flèche, il faut {{E I}} égal : I × 2,86.",
+      "Avec {{I = b h^3 / 12}} : en élargissant (h constante), b × 2,86 ; en augmentant la hauteur (b constante), {{h × ∛{2,86} ≈ h × 1,42}}. La masse suit l'aire × la masse volumique : {{1,42 × 2700 / 7850 ≈ 0,49}}."
+    ],
+    tableau: CALC.methode([
+      ["Rapport des rigidités", "{{E_{acier} / E_{alu} = 200 / 70 = 2,86}}", "70/200 (on obtient une flèche plus petite)"],
+      ["Même section", "{{δ_{alu} = 2,86 δ_{acier}}}", "× 3 en arrondissant trop tôt"],
+      ["Même flèche, en largeur", "{{b × 2,86}} (I ∝ b)", "—"],
+      ["Même flèche, en hauteur", "{{h × 2,86^{1/3} = h × 1,42}} (I ∝ h³)", "racine carrée (1,69)"],
+      ["Masse", "rapport des aires × {{2700/7850}}", "oublier que l'aire a augmenté"]
+    ]),
+    cle: { label: "À retenir", html: "{{δ ∝ 1/(E I)}} · même section : δ × 2,86 · même flèche : b × 2,86 ou h × 1,42 · masse ≈ × 0,49 (h × 1,42)" },
+    quiz: [
+      { q: "Une poutre d'acier fléchit de 6 mm sous sa charge. Quelle serait la flèche d'une poutre d'aluminium de même section ?", num: 6 * k, unite: "mm", dec: 1, tol: 0.01,
+        etapes: [["δ ∝ 1/E", `{{δ_{alu} = 6 × 200 / 70}} = ${n(6 * k, 2)} mm`]], pieges: [[6 / k, "rapport inversé."], [18, "× 3 au lieu de × 2,86."]], e: "≈ 17 mm : souvent inacceptable en service." },
+      { q: "Pour retrouver la flèche de la poutre d'acier de 200 mm de hauteur, en gardant la largeur, quelle hauteur doit avoir la poutre d'aluminium ?", num: 200 * kh, unite: "mm", dec: 0, tol: 0.01,
+        etapes: [["I doit être × 2,86", "{{I ∝ h^3}}"], ["Hauteur", `200 × ∛2,86 = 200 × ${n(kh, 3)} = ${n(200 * kh, 0)} mm`]], pieges: [[200 * k, "I proportionnel à h au lieu de h³."], [200 * Math.sqrt(k), "racine carrée au lieu de cubique."]], e: "≈ 284 mm : +42 %." },
+      { q: "La poutre d'acier pèse 100 kg. Combien pèse la poutre d'aluminium de même largeur et de même flèche (h × 1,42) ?", num: 100 * kh * 2700 / 7850, unite: "kg", dec: 0, tol: 0.02,
+        etapes: [["Aire × 1,42", "le volume aussi"], ["Masse volumique × 2700/7850", `100 × ${n(kh, 3)} × 0,344 = ${n(100 * kh * 2700 / 7850, 1)} kg`]], pieges: [[100 * 2700 / 7850, "aire inchangée : la poutre est plus haute."], [100 * k * 2700 / 7850, "aire × 2,86 (option en largeur)."]], e: "≈ la moitié : l'aluminium gagne en poids, à rigidité égale." },
+      { q: "Pour la même flèche, pourquoi augmenter la hauteur plutôt que la largeur d'une poutre d'aluminium ?", o: ["I varie avec h³ : h × 1,42 suffit au lieu de b × 2,86", "I varie avec h² : h × 1,69 suffit au lieu de b × 2,86", "E augmente avec la hauteur de la poutre", "I varie avec h³ : h × 2,86 suffit au lieu de b × 1,42"], r: 0,
+        oe: ["Exact : ∛2,86 = 1,42.", "Piège : I = b h³/12, pas h².", "Piège : E est une propriété du matériau.", "Piège : rapports inversés."], e: "La hauteur est le levier le plus efficace pour la rigidité en flexion." }
+    ],
+    diag: { q: "À section égale, combien de fois plus une poutre d'aluminium fléchit-elle qu'une poutre d'acier ?", o: ["≈ 2,9", "≈ 0,35", "≈ 1,4", "≈ 8,2"], r: 0,
+      p: ["", "rapport inversé.", "c'est le facteur sur h pour la même flèche.", "rapport au carré."], e: "200 / 70 ≈ 2,86." }
+  },
+  {
+    titre: "Soudure : résistance dans la zone affectée thermiquement",
+    anim: CALC.anim("Bande de calcul : la zone affectée thermiquement gouverne la résistance d'une pièce soudée", [["6061-T6", "Fy métal de base = 240 MPa"], ["ZAT (soudé)", "Fy ≈ 105 MPa"], ["Perte", "(240 − 105) / 240 = 56 %"], ["Pièce soudée", "P = A · Fy ZAT"], ["Résultat", "la ZAT gouverne"]]),
+    renvoi: [["aluminium-alliages", 4]], renvoiTexte: "La théorie",
+    texte: [
+      "Au-delà d'environ 350 °C, l'aluminium perd son traitement thermique ou son écrouissage : autour de la soudure, la <strong>zone affectée thermiquement</strong> (ZAT) est beaucoup plus faible. Exemple du cours : 6061-T6, Fy = 240 MPa dans le métal de base, ≈ 105 MPa dans la ZAT.",
+      "Une pièce tendue soudée plastifie dans sa ZAT : {{P = A · F_{y,ZAT}}}. Perte relative : {{(F_y − F_{y,ZAT}) / F_y}}."
+    ],
+    tableau: CALC.methode([
+      ["Repérer la ZAT", "toute section qui traverse la soudure ou sa zone chauffée", "calculer avec le métal de base"],
+      ["Résistance", "{{P = A F_{y,ZAT}}}", "—"],
+      ["Perte", "{{(F_y − F_{y,ZAT}) / F_y}}", "diviser par la valeur de la ZAT"]
+    ]),
+    cle: { label: "À retenir", html: "6061-T6 : Fy 240 → ≈ 105 MPa dans la ZAT (−56 %) · pièce soudée : {{P = A F_{y,ZAT}}}" },
+    quiz: [
+      { q: "Un plat de 6061-T6 de 1200 mm² est soudé en travers. Quelle traction le fait plastifier dans la ZAT ({{F_{y,ZAT} ≈ 105}} MPa) ?", num: 126, unite: "kN", dec: 0, tol: 0.005,
+        etapes: [["{{P = A F_{y,ZAT}}}", "1200 × 105 = 126 000 N = 126 kN"]], pieges: [[288, "Fy du métal de base (240 MPa) : la soudure l'a affaibli."]], e: "Moins de la moitié de la résistance du plat non soudé." },
+      { q: "Quelle perte de limite élastique (en %) la soudure cause-t-elle dans un 6061-T6 (240 → 105 MPa) ?", num: 56.25, unite: "%", dec: 0, tol: 0.01,
+        etapes: [["Perte", "(240 − 105) / 240 = 0,5625 = 56 %"]], pieges: [[128.6, "divisé par 105."], [43.75, "on a calculé ce qui reste (105/240)."]], e: "D'où le soudage par friction-malaxage, qui chauffe moins." }
+    ],
+    diag: { q: "Une barre de 6061-T6 (A = 500 mm²) est soudée. Résistance à la plastification ?", o: ["≈ 52 kN", "≈ 120 kN", "≈ 68 kN", "≈ 5,2 kN"], r: 0,
+      p: ["", "Fy du métal de base.", "on a pris 135 MPa (la différence).", "erreur de puissance de 10."], e: "500 × 105 = 52 500 N." }
+  }
+  ]};
+})());
+
+/* ===================== Module 31 — Calculs : bois (v26) ===================== */
+MODULES.push((() => {
+  const n = CALC.n, rad = d => d * Math.PI / 180;
+  const C = r => (1 - r / 1530) * 100, rw = 450 * 1.15 / (1 + 0.45 * 0.15);
+  const M0 = 30.6 / 1.2, M12 = M0 * 1.12;
+  const hk = (fp, fo, a) => fp * fo / (fp * Math.sin(rad(a)) ** 2 + fo * Math.cos(rad(a)) ** 2);
+  const h20 = hk(40, 5, 20), h20x = 40 * 5 / (40 * Math.cos(rad(20)) ** 2 + 5 * Math.sin(rad(20)) ** 2), h45 = hk(40, 5, 45);
+  const EL = 1.35 * 500 * 5000 ** 2 / 1e6;
+  return {
+  id: "calc-bois",
+  partie: "calculs",
+  titre: "Calculs : bois (densité, humidité, retrait, Hankinson, Guitard)",
+  resume: "Masse volumique et porosité, teneur en eau et masse d'une pièce, retrait partiel sous le PSF, résistance à un angle du fil (Hankinson), effet de l'humidité sur la rigidité (Guitard) et classement par ultrasons.",
+  sources: "diapos « Le bois : matériau de construction », section 4 (M. Oudjene, GCI-1000) ; Natterer et al. (2001), Hankinson (1921), Guitard (1987)",
+  sections: [
+  {
+    titre: "Masse volumique et porosité",
+    anim: CALC.anim("Bande de calcul : masse volumique anhydre, puis volume des pores", [["Données", "M₀ = 3,6 kg · V₀ = 0,008 m³"], ["Anhydre", "ρ₀ = 3,6 / 0,008 = 450 kg/m³"], ["Paroi", "ρc ≈ 1530 kg/m³"], ["Pores", "C = (1 − 450/1530) × 100"], ["Résultat", "C ≈ 70,6 % de vides"]]),
+    renvoi: [["bois-proprietes", 1]], renvoiTexte: "La théorie et les formules",
+    texte: [
+      "{{ρ_0 = M_0 / V_0}} (bois anhydre) ; porosité {{C = (1 − ρ_0 / ρ_c) × 100 %}} avec {{ρ_c ≈ 1530}} kg/m³ pour toutes les essences ; à l'état humide (sous le PSF) : {{ρ_w = ρ_0 (1 + w/100) / (1 + β_v w/100)}}.",
+      "Contrôle rapide : un bois plus dense a moins de vides ; {{ρ_w}} est un peu plus grand que {{ρ_0}} (la masse gagne plus que le volume)."
+    ],
+    tableau: CALC.methode([
+      ["ρ₀", "{{M_0 / V_0}}, masse et volume <strong>anhydres</strong>", "mélanger masse humide et volume sec"],
+      ["Porosité", "{{C = (1 − ρ_0 / 1530) × 100}}", "{{ρ_0 / 1530}} : c'est la part de matière, pas de vides"],
+      ["ρw", "{{ρ_0 (1 + w/100)/(1 + β_v w/100)}}", "oublier le gonflement en bas"]
+    ]),
+    cle: { label: "À retenir", html: "{{ρ_0 = M_0/V_0}} · {{C = (1 − ρ_0/1530) × 100}} · {{ρ_w = ρ_0 (1 + w/100)/(1 + β_v w/100)}}" },
+    quiz: [
+      { q: "Une pièce anhydre pèse 3,6 kg pour un volume de 0,008 m³. Quelle est sa porosité C ?", num: C(450), unite: "%", dec: 1, tol: 0.005,
+        etapes: [["ρ₀", "3,6 / 0,008 = 450 kg/m³"], ["C", `(1 − 450/1530) × 100 = ${n(C(450), 1)} %`]], pieges: [[100 - C(450), "c'est la part de matière ligneuse."]], e: "Proche de l'épicéa (400 kg/m³, 73 %)." },
+      { q: "Ce bois ({{ρ_0 = 450}} kg/m³) est à {{w = 15}} % ; on prend {{β_v = 0,45}} (valeur choisie pour l'exercice). Quelle est sa masse volumique {{ρ_w}} ?", num: rw, unite: "kg/m³", dec: 0, tol: 0.005,
+        etapes: [["Haut", "1 + 15/100 = 1,15"], ["Bas", "1 + 0,45 × 0,15 = 1,0675"], ["ρw", `450 × 1,15 / 1,0675 = ${n(rw, 1)} kg/m³`]], pieges: [[450 * 1.15, "gonflement oublié (dénominateur)."]], e: "+8 % seulement, pas +15 % : le volume gonfle aussi." },
+      { q: "Quelle porosité a un bois de ρ₀ = 765 kg/m³ ?", o: ["50 %", "2 %", "765 %", "33 %"], r: 0,
+        oe: ["Exact : 765 / 1530 = 0,5.", "Piège : 1530 / 765.", "Piège : ρ₀ pris comme un pourcentage.", "Piège : on a divisé 765 par 2300 (béton)."], e: "La moitié du volume est de la paroi." }
+    ],
+    diag: { q: "Porosité d'un épicéa de ρ₀ = 400 kg/m³ (ρc ≈ 1530) ?", o: ["≈ 74 %", "≈ 26 %", "≈ 40 %", "≈ 60 %"], r: 0,
+      p: ["", "part de matière.", "ρ₀ lu comme %.", "valeur sans calcul."], e: "(1 − 400/1530) × 100 ≈ 73,9 % (les diapos : 73 %)." }
+  },
+  {
+    titre: "Teneur en eau et masse d'une pièce",
+    anim: CALC.anim("Bande de calcul : teneur en eau rapportée à la masse anhydre", [["Pesées", "humide 12,6 kg · anhydre 10,5 kg"], ["Eau", "12,6 − 10,5 = 2,1 kg"], ["Teneur en eau", "w = 2,1 / 10,5"], ["Résultat 1", "w = 20 %"], ["Masse à 12 %", "M = M₀ (1 + 0,12) = 11,76 kg"]]),
+    renvoi: [["bois-proprietes", 2]], renvoiTexte: "La théorie",
+    texte: [
+      "{{w = (M_w − M_0) / M_0}} : l'eau sur la masse <strong>sèche</strong>, d'où des w de plus de 100 % pour un bois vert. À l'inverse : {{M_w = M_0 (1 + w)}} et {{M_0 = M_w / (1 + w)}}.",
+      "Pour passer d'une teneur en eau à une autre, on revient toujours à la masse anhydre : {{M_2 = M_1 × (1 + w_2) / (1 + w_1)}}."
+    ],
+    tableau: CALC.methode([
+      ["w", "{{(M_w − M_0) / M_0}}", "diviser par la masse humide"],
+      ["Masse sèche", "{{M_0 = M_w / (1 + w)}}", "{{M_w × (1 − w)}}"],
+      ["Changer de w", "{{M_2 = M_0 (1 + w_2)}}", "soustraire directement les points de %"]
+    ]),
+    cle: { label: "À retenir", html: "{{w = (M_w − M_0)/M_0}} · {{M_0 = M_w/(1 + w)}} · on repasse toujours par {{M_0}}" },
+    quiz: [
+      { q: "Une planche pèse 12,6 kg ; séchée à l'étuve, 10,5 kg. Quelle est sa teneur en eau ?", num: 20, unite: "%", dec: 1, tol: 0.005,
+        etapes: [["Eau", "12,6 − 10,5 = 2,1 kg"], ["w", "2,1 / 10,5 = 0,20 = 20 %"]], pieges: [[2.1 / 12.6 * 100, "divisé par la masse humide."]], e: "Sous le PSF (30 %) : elle se rétractera en séchant." },
+      { q: "Une poutre pèse 30,6 kg à w = 20 %. Combien pèsera-t-elle une fois sèche à l'équilibre de 12 % ?", num: M12, unite: "kg", dec: 2, tol: 0.003,
+        etapes: [["Masse anhydre", `30,6 / 1,20 = ${n(M0, 2)} kg`], ["À 12 %", `${n(M0, 2)} × 1,12 = ${n(M12, 2)} kg`]], pieges: [[30.6 * 0.92, "8 points de % retirés de la masse humide."], [30.6 * 0.8 * 1.12, "{{M_0 = M_w (1 − w)}} : faux, il faut diviser par (1 + w)."]], e: "On repasse par la masse anhydre." },
+      { q: "Un bois vert a w = 120 %. Qu'est-ce que ça veut dire ?", o: ["il contient 1,2 fois sa masse sèche en eau", "il contient plus d'eau que de volume : c'est impossible", "120 % de sa masse humide est de l'eau", "il est à 4 fois son point de saturation des fibres en eau liée"], r: 0,
+        oe: ["Exact : w se rapporte à la masse sèche.", "Piège : w est un rapport de masses, il peut dépasser 100 %.", "Piège : par rapport à la masse humide, ce serait moins de 100 %.", "Piège : au-dessus du PSF, le surplus est de l'eau libre."], e: "Bois sur pied : 80 à 500 %." }
+    ],
+    diag: { q: "M₀ = 10 kg, Mw = 11,5 kg. Teneur en eau ?", o: ["15 %", "13 %", "115 %", "1,5 %"], r: 0,
+      p: ["", "÷ la masse humide.", "Mw/M₀ en %.", "pas de × 100."], e: "1,5 / 10 = 15 %." }
+  },
+  {
+    titre: "Retrait partiel sous le PSF",
+    anim: CALC.anim("Bande de calcul : seule la partie sous le PSF fait du retrait", [["Données", "β tot = 8 % · de 50 % à 12 %"], ["Au-dessus du PSF", "de 50 à 30 % : aucun retrait"], ["Sous le PSF", "(30 − 12) / 30 = 0,6"], ["Retrait", "β = 8 % × 0,6"], ["Résultat", "β = 4,8 %"]]),
+    renvoi: [["bois-proprietes", 3]], renvoiTexte: "La théorie et la formule",
+    texte: [
+      "Le retrait total {{β_{tot}}} se fait entre le PSF (≈ 30 %) et 0 %. Si le bois sèche jusqu'à {{w_f}} : {{β = β_{tot} × (PSF − w_f) / PSF}}. S'il part déjà sous le PSF : {{β = β_{tot} × (w_i − w_f) / PSF}}.",
+      "Le PSF reste toujours au dénominateur ; au-dessus du PSF, rien ne bouge. Retrait dimensionnel = β × dimension (largeur, épaisseur), avec le β de la bonne direction (tangentiel > radial ≫ longitudinal)."
+    ],
+    tableau: CALC.methode([
+      ["Point de départ", "si {{w_i > 30 %}}, on compte à partir de 30 %", "compter depuis w initial"],
+      ["Fraction", "{{(w_{départ} − w_f) / 30}}", "diviser par w initial"],
+      ["Retrait", "{{β = β_{tot} × fraction}} ; dimension × β", "β de la mauvaise direction"]
+    ]),
+    cle: { label: "À retenir", html: "{{β = β_{tot} (PSF − w_f)/PSF}} · au-dessus du PSF : rien · PSF toujours en bas" },
+    quiz: [
+      { q: "Retrait tangentiel total {{β_{tot} = 8}} %. Une pièce sèche de 50 % à 12 %. Quel retrait tangentiel ?", num: 4.8, unite: "%", dec: 1, tol: 0.005,
+        etapes: [["50 → 30 % : eau libre", "aucun retrait"], ["Fraction", "(30 − 12) / 30 = 0,6"], ["β", "8 × 0,6 = 4,8 %"]], pieges: [[8 * 38 / 50, "compté depuis 50 % et divisé par 50."], [8 * 38 / 30, "compté depuis 50 % au lieu du PSF."]], e: "Les 20 premiers points d'humidité ne changent rien aux dimensions." },
+      { q: "Une planche de 200 mm de largeur (direction tangentielle, {{β_{tot} = 7,5}} %) sèche de 25 % à 10 %. De combien de mm rétrécit-elle ?", num: 200 * 0.075 * 15 / 30, unite: "mm", dec: 1, tol: 0.005,
+        etapes: [["Déjà sous le PSF", "β = 7,5 × (25 − 10) / 30 = 3,75 %"], ["Retrait", "200 × 0,0375 = 7,5 mm"]], pieges: [[200 * 0.075 * 15 / 25, "divisé par 25 (w initial) au lieu du PSF."], [200 * 0.075 * 20 / 30, "(30 − 10) : le bois partait déjà de 25 %."]], e: "Presque 1 cm : d'où le jeu dans les assemblages." },
+      { q: "Une pièce sèche de 60 % à 35 %. Quel retrait subit-elle ?", o: ["aucun : elle reste au-dessus du PSF", "β tot × 25/30", "β tot × 25/60", "β tot × 5/30"], r: 0,
+        oe: ["Exact : seule l'eau libre part.", "Piège : il n'y a pas de retrait au-dessus du PSF.", "Piège : même erreur, avec w initial en bas.", "Piège : 35 % est encore au-dessus du PSF."], e: "Au-dessus de 30 %, le volume ne change pas." }
+    ],
+    diag: { q: "β tot = 9 %, séchage de 30 % à 15 %. Retrait ?", o: ["4,5 %", "9 %", "2,7 %", "6,0 %"], r: 0,
+      p: ["", "retrait total.", "9 × 0,3.", "9 × 20/30."], e: "9 × 15/30 = 4,5 %." }
+  },
+  {
+    titre: "Hankinson : résistance à un angle du fil",
+    anim: CALC.anim("Bande de calcul : formule de Hankinson à 20°", [["Données", "f∥ = 40 · f⊥ = 5 MPa · α = 20°"], ["sin² et cos²", "sin²20° = 0,117 · cos²20° = 0,883"], ["Haut", "40 × 5 = 200"], ["Bas", "40 × 0,117 + 5 × 0,883 = 9,09"], ["Résultat", "f₂₀ ≈ 22 MPa"]]),
+    renvoi: [["bois-proprietes", 4]], renvoiTexte: "La théorie et la formule",
+    texte: [
+      "{{f_α = f_∥ f_⊥ / (f_∥ sin^2α + f_⊥ cos^2α)}}. Le {{sin^2}} va avec {{f_∥}} : à α = 0°, il reste {{f_∥}} ; à 90°, {{f_⊥}}.",
+      "La calculatrice doit être en <strong>degrés</strong>. La résistance chute très vite : à 20° seulement, on perd près de la moitié de {{f_∥}}."
+    ],
+    tableau: CALC.methode([
+      ["Calculatrice", "mode degrés", "radians"],
+      ["sin² et cos²", "élever au carré après le sinus", "sin(α²)"],
+      ["Dénominateur", "{{f_∥ sin^2α + f_⊥ cos^2α}}", "sin et cos inversés"],
+      ["Vérifier", "{{f_⊥ ≤ f_α ≤ f_∥}}", "—"]
+    ]),
+    cle: { label: "À retenir", html: "{{f_α = f_∥ f_⊥/(f_∥ sin^2α + f_⊥ cos^2α)}} · α = 0 → {{f_∥}} · α = 90° → {{f_⊥}}" },
+    quiz: [
+      { q: "Compression : {{f_∥ = 40}} MPa, {{f_⊥ = 5}} MPa. Quelle résistance pour une charge à 20° du fil ?", num: h20, unite: "MPa", dec: 1, tol: 0.01,
+        etapes: [["sin² 20° et cos² 20°", "0,117 et 0,883"], ["Haut", "40 × 5 = 200"], ["Bas", `40 × 0,117 + 5 × 0,883 = ${n(40 * Math.sin(rad(20)) ** 2 + 5 * Math.cos(rad(20)) ** 2, 2)}`], ["f₂₀", `${n(h20, 1)} MPa`]], pieges: [[h20x, "sin et cos inversés : on obtient une valeur proche de f⊥."], [40 - (35 * 20 / 90), "interpolation linéaire entre 0° et 90°."]], e: "Déjà −45 % à 20°." },
+      { q: "Même bois, charge à 45°. Résistance ?", num: h45, unite: "MPa", dec: 2, tol: 0.01,
+        etapes: [["sin² 45° = cos² 45° = 0,5", "bas = 0,5 × (40 + 5) = 22,5"], ["f₄₅", `200 / 22,5 = ${n(h45, 2)} MPa`]], pieges: [[22.5, "moyenne de f∥ et f⊥."]], e: "Bien plus près de f⊥ que de f∥." },
+      { q: "Que donne la formule de Hankinson à α = 0° ?", o: ["f∥, la résistance parallèle au fil", "f⊥, la résistance perpendiculaire", "la moyenne de f∥ et f⊥", "zéro, car sin 0° = 0"], r: 0,
+        oe: ["Exact : sin² = 0, cos² = 1 → f∥ f⊥ / f⊥.", "Piège : c'est à 90°.", "Piège : la formule ne donne jamais une simple moyenne.", "Piège : le sin² est au dénominateur, pas en facteur."], e: "Charge dans le fil : résistance maximale." }
+    ],
+    diag: { q: "Hankinson à α = 90° donne :", o: ["f⊥", "f∥", "0", "f∥ × f⊥"], r: 0,
+      p: ["", "c'est à 0°.", "le dénominateur ne s'annule pas.", "c'est seulement le numérateur."], e: "sin² 90° = 1, cos² = 0 → f∥ f⊥ / f∥ = f⊥." }
+  },
+  {
+    titre: "Guitard (humidité et rigidité) et ultrasons",
+    anim: CALC.anim("Bande de calcul : rigidité selon l'humidité, puis module par ultrasons", [["Guitard", "E_L = E_L,12 [1 − 0,015 (w − 12)]"], ["w = 16 %", "12 000 × 0,94 = 11 280 MPa"], ["En travers", "0,030 au lieu de 0,015"], ["Ultrasons", "E_L = 1,35 ρ v²"], ["Résultat", "500 kg/m³, 5000 m/s → 16 875 MPa"]]),
+    renvoi: [["bois-proprietes", 5]], renvoiTexte: "La théorie et les formules",
+    texte: [
+      "Guitard (6 à 20 %) : {{E_L = E_{L,12} [1 − 0,015 (w − 12)]}} ; pour {{E_R}}, {{E_T}} et G, 0,030. Sous 12 %, (w − 12) est négatif : la rigidité <strong>augmente</strong>. Une flèche varie comme 1/E.",
+      "Ultrasons : {{E_L = 1,35 · ρ · v_L^2}}, avec ρ en kg/m³ et v en m/s : le résultat est en Pa (÷ 10⁶ pour des MPa)."
+    ],
+    tableau: CALC.methode([
+      ["Écart", "{{w − 12}} (négatif sous 12 %)", "le signe oublié"],
+      ["Coefficient", "0,015 dans le fil (L) ; 0,030 en travers (R, T, G)", "inverser"],
+      ["Flèche", "{{δ_2/δ_1 = E_1/E_2}}", "même pourcentage que E"],
+      ["Ultrasons", "{{E_L = 1,35 ρ v^2}} en Pa", "oublier 1,35 ou le carré"]
+    ]),
+    cle: { label: "À retenir", html: "{{E_L = E_{L,12}[1 − 0,015 (w − 12)]}} (0,030 en travers) · {{E_L = 1,35 ρ v_L^2}} (Pa)" },
+    quiz: [
+      { q: "{{E_{L,12} = 12 000}} MPa. Quel {{E_L}} à w = 16 % ?", num: 11280, unite: "MPa", dec: 0, tol: 0.004,
+        etapes: [["Crochet", "1 − 0,015 × (16 − 12) = 0,94"], ["E_L", "12 000 × 0,94 = 11 280 MPa"]], pieges: [[12000 * 0.88, "coefficient 0,030 (celui de E_R, E_T, G)."], [12000 * 1.06, "signe inversé."]], e: "−6 % dans le fil." },
+      { q: "{{E_{R,12} = 800}} MPa. Quel {{E_R}} à w = 8 % ?", num: 896, unite: "MPa", dec: 0, tol: 0.004,
+        etapes: [["Crochet (0,030 en travers)", "1 − 0,030 × (8 − 12) = 1,12"], ["E_R", "800 × 1,12 = 896 MPa"]], pieges: [[800 * 0.88, "signe de (w − 12) oublié : sous 12 %, la rigidité monte."], [800 * 1.06, "coefficient 0,015 (dans le fil)."]], e: "Plus sec = plus rigide." },
+      { q: "Classement par ultrasons : ρ = 500 kg/m³, {{v_L = 5000}} m/s. Quel {{E_L}} en MPa ?", num: EL, unite: "MPa", dec: 0, tol: 0.005,
+        etapes: [["{{v^2}}", "5000² = 25 × 10⁶ m²/s²"], ["{{E_L = 1,35 ρ v^2}}", "1,35 × 500 × 25 × 10⁶ = 16,9 × 10⁹ Pa"], ["En MPa", `${n(EL, 0)} MPa`]], pieges: [[500 * 25e6 / 1e6, "1,35 oublié."], [1.35 * 500 * 5000 / 1e6, "v non élevée au carré."]], e: "≈ 17 GPa : un bois raide." },
+      { q: "L'humidité fait baisser E de 9 %. De combien augmente la flèche sous la même charge ?", o: ["≈ 9,9 %", "≈ 9,0 %", "≈ 8,3 %", "≈ 18 %"], r: 0,
+        oe: ["Exact : 1/0,91 − 1 = 0,099.", "Piège : la flèche varie en 1/E, pas en −E.", "Piège : 1 − 0,91/… à l'envers.", "Piège : doublé (coefficient 0,030)."], e: "δ ∝ 1/E." }
+    ],
+    diag: { q: "Guitard : E_L,12 = 10 000 MPa, w = 18 %. E_L ?", o: ["9100 MPa", "8200 MPa", "10 900 MPa", "9850 MPa"], r: 0,
+      p: ["", "coefficient 0,030.", "signe inversé.", "0,015 sans multiplier par (w − 12)."], e: "10 000 × (1 − 0,015 × 6) = 9100 MPa." }
+  }
+  ]};
+})());
+
 /* Thème « matériaux » : cour à matériaux d'un chantier. Échantillons de matières (granulats, béton, pavés, enrobé, acier,
    aluminium, bois, plan), scène de chantier dessinée à l'accueil, étiquettes d'échantillon. SVG produits ici, aucun fichier externe.
    N'agit que sur l'apparence. Palette conseillée : "materiaux".
@@ -7339,7 +8445,7 @@ const THEME = (() => {
 
 /* Thème « matériaux » : une matière par partie (pastilles), et une matière par sujet (bande des cartes, dalle et fond de page du sujet) */
 const DECOR = THEME.decor({
-  matieres: { base: "plan", constituants: "granulats", durci: "beton", chantier: "paves", enrobes: "enrobe", acier: "acier", aluminium: "aluminium", bois: "bois", durable: "vegetal" },
+  matieres: { base: "plan", constituants: "granulats", durci: "beton", chantier: "paves", enrobes: "enrobe", acier: "acier", aluminium: "aluminium", bois: "bois", durable: "vegetal", calculs: "plan" },
   sujets: {
     "notions-base": "plan", "beton-ensemble": "beton", "ciment": "ciment", "granulats": "granulats", "adjuvants": "bulles",
     "proprietes-mecaniques": "cylindres", "changements-volume": "fissure", "durabilite": "rouille",
@@ -7347,7 +8453,9 @@ const DECOR = THEME.decor({
     "acier-fabrication": "fusion", "acier-composition": "acier", "acier-proprietes": "tole",
     "aluminium-fabrication": "bauxite", "aluminium-alliages": "aluminium",
     "bois-construction": "bois", "bois-proprietes": "cernes", "bois-pathologie": "vermoulu",
-    "durable-piliers": "vegetal", "durable-circulaire": "recycle"
+    "durable-piliers": "vegetal", "durable-circulaire": "recycle",
+    "calc-mecanique": "plan", "calc-granulats": "granulats", "calc-dosage": "granulats", "calc-durci": "cylindres",
+    "calc-enrobes": "enrobe", "calc-acier": "tole", "calc-aluminium": "aluminium", "calc-bois": "cernes"
   }
 });
 
@@ -7389,6 +8497,10 @@ const TXT = Object.assign({
   multiConsigne: "Il peut y avoir une, plusieurs ou toutes les réponses exactes : juge chaque énoncé séparément. Juste seulement si tu coches toutes les bonnes et aucune mauvaise.",
   multiFauxType: "☑ Choix multiple · cochez le ou les énoncés faux",
   multiFauxConsigne: "Coche tous les énoncés FAUX : il peut y en avoir un, plusieurs ou tous. Un seul mot qui cloche (« toujours », « seulement », une cause inversée) suffit à rendre un énoncé faux.",
+  calcType: "🧮 Calcul · écris ta réponse",
+  calcConsigne: "Fais le calcul sur papier, puis écris ton résultat (une estimation compte aussi) : la correction montre la démarche et repère les erreurs typiques.",
+  calcPlace: "Ton résultat",
+  calcInsiste: "Écris un nombre, même approximatif : c'est en essayant qu'on repère son erreur. Bloqué ? Clique encore pour voir la démarche.",
   vfType: "⚖️ Vrai ou faux · énoncé par énoncé",
   vfConsigne: "Juge chaque énoncé. Un seul mot qui cloche (« toujours », « seulement », une cause inversée) suffit à le rendre faux : lis-le jusqu'au bout."
 }, COURSE.textes || {});
@@ -7476,11 +8588,11 @@ function vfEnChoix(q) {
 function questionEl(item, onDone) {
   if (item.q.vf && item.q.forme) item = Object.assign({}, item, { q: vfEnChoix(item.q) });
   const { q, id } = item, multi = !!q.o && Array.isArray(q.r);
-  const box = el("div", { class: "q" + (q.o ? (multi ? " q-multi" : "") : q.vf ? " q-vf" : q.a ? " q-a" : " q-rappel") });
-  const type = q.o ? (multi ? (q.cible === "faux" ? TXT.multiFauxType : TXT.multiType) : aDesMulti() ? TXT.uniqueType : null) : q.vf ? TXT.vfType : q.a ? (q.liste ? TXT.listeType : TXT.assocType) : TXT.rappelType;
+  const box = el("div", { class: "q" + (q.o ? (multi ? " q-multi" : "") : q.vf ? " q-vf" : q.a ? " q-a" : q.num != null ? " q-num" : " q-rappel") });
+  const type = q.o ? (multi ? (q.cible === "faux" ? TXT.multiFauxType : TXT.multiType) : aDesMulti() ? TXT.uniqueType : null) : q.vf ? TXT.vfType : q.a ? (q.liste ? TXT.listeType : TXT.assocType) : q.num != null ? TXT.calcType : TXT.rappelType;
   const etiquette = [type, q.source].filter(Boolean).join(" · ");   // source : ex. « tiré du quiz du prof »
   if (etiquette) box.append(el("div", { class: "q-type" }, etiquette));   // types à identifier d'un coup d'œil
-  box.append(el("div", { class: "q-text" }, q.a && q.liste ? q.liste.q : q.q));
+  box.append(el("div", { class: "q-text" }, q.num != null ? maths(q.q) : q.a && q.liste ? q.liste.q : q.q));
   const fb = el("div", { class: "q-fb", hidden: "" });
   const sansConf = !avecConf(item.diag);
   const record = (ok, p) => {
@@ -7669,6 +8781,30 @@ function questionEl(item, onDone) {
       });
       box.append(etape1, fb);
     } else box.append(...partieAssoc, fb);
+  } else if (q.num != null) {
+    /* v26 : calcul à réponse numérique { q, num, unite, tol (relative, 0,02 par défaut), abs (tolérance absolue), donnees, etapes, pieges: [[valeur, "l'erreur"]], e }
+       on écrit son résultat ; correction : juste si dans la tolérance, erreur typique reconnue (pieges), puis démarche pas à pas */
+    const fmt = v => fr(v, q.dec != null ? q.dec : Math.abs(v) >= 100 ? 0 : Math.abs(v) >= 10 ? 1 : Math.abs(v) >= 1 ? 2 : 3);
+    const proche = (x, v) => Math.abs(x - v) <= Math.max(Math.abs(v) * (q.tol != null ? q.tol : 0.02), q.abs || 0, 1e-12);
+    const lire = t => { const x = parseFloat(String(t).replace(/[\s\u00a0\u202f]/g, "").replace(",", ".").replace(/[^0-9eE+.\-−]/g, "").replace("−", "-")); return isFinite(x) ? x : null; };
+    const ligne = el("div", { class: "q-num-l" });
+    const inp = el("input", { type: "text", inputmode: "decimal", class: "q-ecrit q-num-in", placeholder: TXT.calcPlace, "aria-label": "Ton résultat" + (q.unite ? " en " + q.unite.replace(/<[^>]+>/g, "") : "") });
+    ligne.append(inp); if (q.unite) ligne.append(el("span", { class: "q-num-u" }, maths(q.unite)));
+    const insiste = el("p", { class: "q-insiste", hidden: "" }, TXT.calcInsiste);
+    let averti = false;
+    const row = confRow((c, r) => {
+      const x = lire(inp.value);
+      if (x == null && !averti && COURSE.rappelInsiste !== false) { averti = true; insiste.hidden = false; inp.focus(); return; }
+      insiste.remove(); r.remove(); inp.readOnly = true;
+      const ok = x != null && proche(x, q.num), pg = !ok && x != null && (q.pieges || []).find(([v]) => proche(x, v));
+      const dem = q.etapes ? `<div class="ex-dem"><b>Démarche</b><ol>${q.etapes.map(t => Array.isArray(t) ? `<li><span class="ex-quoi">${maths(t[0])}</span><span class="ex-calc-l">${maths(t[1])}</span></li>` : `<li>${maths(t)}</li>`).join("")}</ol></div>` : "";
+      fb.hidden = false;
+      fb.innerHTML = `${verdict(ok, c)}<b class="${ok ? "ok" : "no"}">${ok ? "Exact." : x == null ? "Voici la réponse." : "Non."} Réponse : ${fmt(q.num)}${q.unite ? " " + maths(q.unite) : ""}.</b>`
+        + (pg ? `<span class="piege">Erreur typique : ${maths(pg[1])}</span>` : "") + dem + (q.e ? `<p class="q-num-e">${maths(q.e)}</p>` : "") + noteConf(c);
+      record(ok, c);
+    }, "Ta confiance ?", "Vérifier");
+    inp.addEventListener("keydown", ev => { if (ev.key === "Enter") { const b = row.querySelector(".conf-ok"); if (b) b.click(); } });
+    box.append(el("p", { class: "q-consigne" }, TXT.calcConsigne), ligne, insiste, row, fb);
   } else {
     /* rappel libre : formuler une réponse (même une supposition), confiance, réponse, puis auto-évaluation */
     const ecrit = el("textarea", { class: "q-ecrit", rows: 2, placeholder: TXT.rappelPlace, "aria-label": "Ta réponse" });
